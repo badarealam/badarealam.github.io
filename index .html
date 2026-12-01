@@ -1,0 +1,3256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Interactive 3D RF & Electromagnetic Metasurfaces Lab Portfolio — Badar e Alam (BS EE, MSEE Researcher at GIKI).">
+    <meta name="theme-color" content="#090d12">
+    <title>Badar e Alam | 3D RF & Electromagnetics Lab Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            user-select: none;
+            -webkit-user-select: none;
+            overflow: hidden;
+            background-color: #090d12;
+            font-family: 'Inter', sans-serif;
+            color: #e2e8f0;
+        }
+        #canvas-container {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+        }
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .hud-pill {
+            background: rgba(13, 19, 28, 0.88);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+        .hud-btn {
+            transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s, box-shadow 0.2s;
+        }
+        .hud-btn:hover {
+            background: rgba(56, 189, 248, 0.16);
+            color: #38bdf8;
+        }
+        .hud-btn.active {
+            background: rgba(16, 185, 129, 0.22);
+            border-color: rgba(16, 185, 129, 0.6);
+            color: #34d399;
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.25);
+        }
+        #tooltip {
+            pointer-events: none;
+            transition: opacity 0.15s ease, transform 0.15s ease;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.6);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(56, 189, 248, 0.4);
+            border-radius: 3px;
+        }
+
+        /* ---- Performance / accessibility additions ---- */
+        #detail-modal, #detail-modal *, .tv-overlay, .tv-overlay * {
+            user-select: text;
+            -webkit-user-select: text;
+        }
+        @media (pointer: coarse), (max-width: 767px) {
+            .hud-pill {
+                backdrop-filter: none;
+                -webkit-backdrop-filter: none;
+                background: rgba(13, 19, 28, 0.94);
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .animate-ping { animation: none !important; }
+            .animate-spin { animation-duration: 2.4s !important; }
+        }
+        #loader-msg a, #loader-msg button {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(52, 211, 153, 0.45);
+            color: #34d399;
+            background: rgba(16, 185, 129, 0.1);
+            cursor: pointer;
+        }
+
+        /* ---- Plain text version of the portfolio ---- */
+        .tv-overlay {
+            position: fixed; inset: 0; z-index: 60; display: block;
+            overflow-y: auto; background: #090d12; color: #cbd5e1;
+            -webkit-overflow-scrolling: touch;
+        }
+        .tv-overlay[hidden] { display: none; }
+        .tv-wrap { max-width: 820px; margin: 0 auto; padding: 20px 20px 80px; line-height: 1.65; }
+        .tv-bar { position: sticky; top: 0; padding: 12px 0; background: #090d12; z-index: 1; }
+        .tv-back {
+            font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #34d399;
+            padding: 8px 14px; border: 1px solid rgba(52, 211, 153, 0.45); border-radius: 10px;
+            background: rgba(16, 185, 129, 0.1); cursor: pointer;
+        }
+        .tv-notice {
+            margin: 8px 0 18px; padding: 12px 14px; border-radius: 10px; font-size: 14px;
+            color: #fcd34d; background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.35);
+        }
+        .tv-wrap p { margin-bottom: 10px; }
+        .tv-h1 { font-size: 30px; font-weight: 700; color: #f8fafc; margin-top: 6px; }
+        .tv-role { font-family: 'JetBrains Mono', monospace; color: #38bdf8; margin: 4px 0 10px; font-size: 14px; }
+        .tv-h2 {
+            font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase;
+            color: #34d399; margin: 34px 0 12px; padding-bottom: 6px; border-bottom: 1px solid #1e293b;
+        }
+        .tv-card { padding: 14px 16px; margin-bottom: 12px; border-radius: 12px; background: rgba(15, 23, 42, 0.75); border: 1px solid #1e293b; }
+        .tv-card h3 { color: #f1f5f9; font-weight: 600; font-size: 16px; }
+        .tv-meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #94a3b8; margin-bottom: 4px; }
+        .tv-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+        .tv-tag {
+            font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 2px 8px; border-radius: 6px;
+            color: #6ee7b7; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+        .tv-quote { border-left: 2px solid #fbbf24; padding-left: 12px; margin: 8px 0; color: #fde68a; font-style: italic; }
+        .tv-link { color: #38bdf8; text-decoration: underline; }
+        .tv-metrics { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+        .tv-metric { padding: 8px 14px; border-radius: 10px; background: rgba(15, 23, 42, 0.75); border: 1px solid #1e293b; }
+        .tv-metric b { display: block; font-size: 20px; color: #f8fafc; }
+        .tv-metric span { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #94a3b8; }
+        .tv-skill { margin: 8px 0; font-size: 14px; }
+        .tv-bar-bg { height: 6px; border-radius: 3px; background: #1e293b; margin-top: 4px; overflow: hidden; }
+        .tv-bar-fg { height: 100%; background: #10b981; }
+    </style>
+    <style id="tw-compiled">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.visible{visibility:visible}.static{position:static}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.bottom-4{bottom:1rem}.left-1\/2{left:50%}.left-4{left:1rem}.right-4{right:1rem}.top-4{top:1rem}.top-\[84px\]{top:84px}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.my-2{margin-top:.5rem;margin-bottom:.5rem}.my-3{margin-top:.75rem;margin-bottom:.75rem}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mt-2{margin-top:.5rem}.mt-6{margin-top:1.5rem}.block{display:block}.flex{display:flex}.grid{display:grid}.inline-flex{display:inline-flex}.hidden{display:none}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.h-14{height:3.5rem}.h-16{height:4rem}.h-2\.5{height:.625rem}.h-3\.5{height:.875rem}.h-56{height:14rem}.max-h-72{max-height:18rem}.h-full{height:100%}.max-h-\[70vh\]{max-height:70vh}.w-16{width:4rem}.w-2\.5{width:.625rem}.w-3\.5{width:.875rem}.w-\[95vw\]{width:95vw}.w-full{width:100%}.max-w-5xl{max-width:64rem}.max-w-xl{max-width:36rem}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes ping{75%,to{transform:scale(2);opacity:0}}.animate-ping{animation:ping 1s cubic-bezier(0,0,.2,1) infinite}@keyframes spin{to{transform:rotate(1turn)}}.animate-spin{animation:spin 1s linear infinite}.resize{resize:both}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-l-2{border-left-width:2px}.border-amber-400{--tw-border-opacity:1;border-color:rgb(251 191 36/var(--tw-border-opacity,1))}.border-amber-500\/30{border-color:rgba(245,158,11,.3)}.border-emerald-500\/20{border-color:rgba(16,185,129,.2)}.border-emerald-500\/30{border-color:rgba(16,185,129,.3)}.border-emerald-500\/40{border-color:rgba(16,185,129,.4)}.border-sky-400\/30{border-color:rgba(56,189,248,.3)}.border-sky-500\/30{border-color:rgba(14,165,233,.3)}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1))}.border-transparent{border-color:transparent}.border-t-emerald-400{--tw-border-opacity:1;border-top-color:rgb(52 211 153/var(--tw-border-opacity,1))}.bg-\[\#090d12\]{--tw-bg-opacity:1;background-color:rgb(9 13 18/var(--tw-bg-opacity,1))}.bg-amber-500\/10{background-color:rgba(245,158,11,.1)}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-500\/15{background-color:rgba(16,185,129,.15)}.bg-sky-500\/10{background-color:rgba(14,165,233,.1)}.bg-slate-800\/80{background-color:rgba(30,41,59,.8)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-slate-900\/70{background-color:rgba(15,23,42,.7)}.bg-slate-950\/85{background-color:rgba(2,6,23,.85)}.bg-slate-950\/90{background-color:rgba(2,6,23,.9)}.object-cover{-o-object-fit:cover;object-fit:cover}.p-1{padding:.25rem}.p-2{padding:.5rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.pb-3{padding-bottom:.75rem}.pl-3{padding-left:.75rem}.pr-1{padding-right:.25rem}.pt-2{padding-top:.5rem}.text-center{text-align:center}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity,1))}.text-amber-200\/90{color:rgba(253,230,138,.9)}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252/var(--tw-text-opacity,1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.opacity-0{opacity:0}.opacity-75{opacity:.75}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-2xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-700{transition-duration:.7s}.hover\:bg-emerald-400:hover{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.focus\:border-emerald-400:focus{--tw-border-opacity:1;border-color:rgb(52 211 153/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}@media (min-width:640px){.sm\:flex{display:flex}}@media (min-width:768px){.md\:top-\[68px\]{top:68px}.md\:flex{display:flex}}</style>
+
+    <!-- Import Map for Three.js ES Modules -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body>
+    <!-- 3D WebGL Viewport -->
+    <div id="canvas-container"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loader" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#090d12] transition-opacity duration-700">
+        <div class="w-16 h-16 border-4 border-emerald-500/20 border-t-emerald-400 rounded-full animate-spin mb-4"></div>
+        <div class="mono text-emerald-400 text-sm tracking-widest uppercase">Initializing RF Workbench...</div>
+        <div class="text-slate-500 text-xs mt-2 mono">Calibrating 5.00 GSa/s Oscilloscope & Green Mountain Vista</div>
+        <div id="loader-msg" class="hidden mt-6 flex-col items-center gap-3 text-center px-6"></div>
+    </div>
+    <noscript><div style="position:fixed;inset:0;z-index:70;background:#090d12;color:#cbd5e1;padding:40px;font-family:sans-serif">This portfolio is an interactive 3D experience and needs JavaScript. Please enable it and reload.</div></noscript>
+
+    <!-- Top Left Status Badge -->
+    <div class="fixed top-4 left-4 z-20 flex items-center gap-3 hud-pill px-4 py-2.5 rounded-xl">
+        <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+        </span>
+        <div>
+            <div class="mono text-xs font-bold tracking-wider text-slate-100">BADAR E ALAM // RF & METASURFACES LAB</div>
+            <div id="status-subtext" class="mono text-[10px] text-emerald-400">CH1: 5.80 GHz • TRIG'D • CLICK SCOPE TO INTERACT</div>
+        </div>
+    </div>
+
+    <!-- Top Right Controls Help -->
+    <div class="fixed top-4 right-4 z-20 hidden md:flex items-center gap-3 hud-pill px-4 py-2 rounded-xl text-xs text-slate-400 mono">
+        <span><strong class="text-slate-200">LMB:</strong> Orbit / Click</span>
+        <span class="text-slate-600">|</span>
+        <span><strong class="text-slate-200">Scroll:</strong> Zoom / Page Scroll</span>
+        <span class="text-slate-600">|</span>
+        <span><strong class="text-slate-200">RMB:</strong> Pan</span>
+    </div>
+
+    <!-- Responsive Top-Right Utility Controls (Weather, Ambient Audio, Accessible Text View) -->
+    <div class="fixed z-20 top-[84px] right-4 md:top-[68px] flex items-center gap-2">
+        <button id="btn-weather" type="button" class="hud-pill hud-btn px-3 py-1.5 rounded-lg text-[11px] mono text-slate-300">WX: CLEAR</button>
+        <button id="btn-sound" type="button" class="hud-pill hud-btn px-3 py-1.5 rounded-lg text-[11px] mono text-slate-300">SOUND: OFF</button>
+        <button id="btn-textview" type="button" class="hud-pill hud-btn px-3 py-1.5 rounded-lg text-[11px] mono text-slate-300" aria-haspopup="dialog">TEXT VIEW</button>
+    </div>
+
+    <!-- Plain-text version (also the fallback when WebGL / the CDN is unavailable) -->
+    <div id="text-view" class="tv-overlay" role="dialog" aria-modal="true" aria-label="Text version of the portfolio" hidden></div>
+
+    <!-- Floating Hover Tooltip -->
+    <div id="tooltip" class="fixed z-30 opacity-0 px-3 py-1.5 rounded-lg hud-pill mono text-xs text-sky-300 shadow-lg">
+        Inspect Instrument
+    </div>
+
+    <!-- Bottom Interactive HUD Navigation Bar -->
+    <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-20 w-[95vw] max-w-5xl">
+        <div class="hud-pill rounded-2xl p-2 flex flex-wrap items-center justify-between gap-2">
+            <!-- Camera / Scene Mode Switcher -->
+            <div class="flex items-center gap-1.5 bg-slate-900/70 p-1 rounded-xl border border-slate-800">
+                <button id="btn-cam-overview" class="hud-btn active px-3 py-1.5 rounded-lg text-xs font-medium mono flex items-center gap-1.5 border border-transparent">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                    RF Lab
+                </button>
+                <button id="btn-cam-scope" class="hud-btn px-3 py-1.5 rounded-lg text-xs font-medium mono flex items-center gap-1.5 border border-transparent">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    Focus Scope
+                </button>
+                <button id="btn-cam-hobbies" class="hud-btn px-3 py-1.5 rounded-lg text-xs font-medium mono flex items-center gap-1.5 border border-transparent text-amber-300">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                    Hobbies Study
+                </button>
+                <button id="btn-cam-travel" class="hud-btn hidden px-3 py-1.5 rounded-lg text-xs font-medium mono flex items-center gap-1.5 border border-transparent text-emerald-300">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    Travel Wall
+                </button>
+            </div>
+
+            <!-- Oscilloscope Page Softkey Shortcuts -->
+            <div id="scope-tabs-bar" class="flex items-center gap-1 overflow-x-auto transition-opacity">
+                <button data-tab="HOME" class="tab-btn hud-btn active px-3 py-1.5 rounded-lg text-xs font-medium mono border border-transparent">F1:HOME</button>
+                <button data-tab="ABOUT" class="tab-btn hud-btn px-3 py-1.5 rounded-lg text-xs font-medium mono border border-transparent">F2:ABOUT</button>
+                <button data-tab="WORK" class="tab-btn hud-btn px-3 py-1.5 rounded-lg text-xs font-medium mono border border-transparent">F3:WORK</button>
+                <button data-tab="RESEARCH" class="tab-btn hud-btn px-3 py-1.5 rounded-lg text-xs font-medium mono border border-transparent">F4:RESEARCH</button>
+                <button data-tab="CONTACT" class="tab-btn hud-btn px-3 py-1.5 rounded-lg text-xs font-medium mono border border-transparent">F5:CONTACT</button>
+            </div>
+
+            <!-- Quick Instrument & Environment Controls -->
+            <div class="hidden sm:flex items-center gap-2">
+                <button id="btn-waveform" class="hud-btn px-3 py-1.5 rounded-lg text-xs font-medium mono text-amber-300 border border-amber-500/30 bg-amber-500/10">
+                    SIG: <span id="waveform-label">SINE</span>
+                </button>
+                <button id="btn-sky-mood" class="hud-btn px-3 py-1.5 rounded-lg text-xs font-medium mono text-sky-300 border border-sky-500/30 bg-sky-500/10">
+                    SKY: <span id="sky-label">ALPINE DAY</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Detail Modal -->
+    <div id="detail-modal" role="dialog" aria-modal="true" aria-label="Details" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-950/90 p-4">
+        <div class="hud-pill max-w-xl w-full rounded-2xl p-6 border border-sky-400/30 shadow-2xl relative">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+                <span id="modal-tag" class="mono text-xs font-bold uppercase tracking-wider text-emerald-400">SPECIFICATION</span>
+                <button id="modal-close" class="text-slate-400 hover:text-white mono text-xs px-2.5 py-1 rounded bg-slate-800/80 border border-slate-700">ESC / CLOSE ✕</button>
+            </div>
+            <div id="modal-body" class="space-y-4 text-sm text-slate-300 max-h-[70vh] overflow-y-auto pr-1"></div>
+        </div>
+    </div>
+
+    <script>
+        /* Portfolio content lives in a classic script so the plain-text view works even if the 3D scene fails to load. */
+        window.PORTFOLIO_DATA = {
+            profile: {
+                name: 'BADAR E ALAM',
+                role: 'BS EE  |  MSEE Researcher @ GIKI — Electromagnetic Metasurfaces & RF',
+                tagline: 'Engineering reconfigurable & chipless electromagnetic metasurfaces, embedded PCB hardware, and AI-driven digital twins.',
+                bio: 'Electrical Engineer (BS EE) currently pursuing an MS in Electrical Engineering (MSEE) at Ghulam Ishaq Khan Institute (GIKI). My research and engineering span CST electromagnetic simulation, varactor-based RIS & chipless wearable metasurfaces, multi-layer PCB design (Altium, KiCad, EasyEDA Pro), Fusion 360 3D CAD, embedded C/C++ firmware, and Python machine learning.',
+                metrics: [
+                    { label: 'MANUSCRIPTS', value: '3' },
+                    { label: 'AWARDS', value: '10+' },
+                    { label: 'PROTOTYPES', value: '12+' },
+                    { label: 'DEGREE', value: 'MSEE' }
+                ],
+                skills: [
+                    { name: 'EM Metasurfaces & CST Studio Suite', level: 0.95 },
+                    { name: 'PCB Design (Altium, KiCad, EasyEDA Pro)', level: 0.90 },
+                    { name: 'Embedded Systems & C / C++', level: 0.89 },
+                    { name: 'Python, Machine Learning & AI', level: 0.88 },
+                    { name: '3D CAD & Enclosures (Fusion 360)', level: 0.84 }
+                ]
+            },
+            projects: [
+                {
+                    id: 'PRJ-01',
+                    title: '7.8 GHz Varactor-Tuned RIS Beamforming & Nulling Controller',
+                    tags: ['CST Studio', '32-Ch DAC', 'PCB Design', 'RF Metasurface'],
+                    summary: '32-column (208 mm) varactor reconfigurable intelligent surface with MCU + dual 16-ch DAC bias network achieving 47.4 dB Bob-to-Eve contrast.',
+                    details: 'Designed a fabricable 7.8 GHz varactor RIS unit cell (6.5 mm pitch) characterized across 23 CST states. Engineered the hardware bias pipeline (MCU → 2× 16-ch 0–15 V DAC → RC filter → 32 column bias lines) and LUT-aware optimizer, delivering −3.3 dB main beam at −20° while carving a ≤ −51 dB null across 0±3°.'
+                },
+                {
+                    id: 'PRJ-02',
+                    title: 'Chest-Mounted Chipless Batteryless Sweat & Respiration Sensor',
+                    tags: ['CST Simulation', 'Python', 'Chipless RFID', 'PUF Auth'],
+                    summary: 'Authentication-aware passive electromagnetic biosensor placed on the chest to monitor sweat cortisol/biomarkers and breathing rate.',
+                    details: 'Simulated a conformal chest-mounted chipless, batteryless metasurface resonator in CST Studio Suite coupled with Python spectral-feature extraction. Simultaneously captures physiological stress response from sweat dielectric shifts, chest-wall respiration dynamics, and physical-layer EM authentication signatures.'
+                },
+                {
+                    id: 'PRJ-03',
+                    title: 'Industrial Motor Fault Prognostics & Thermal Digital Twin',
+                    tags: ['Python', 'Deep Learning', 'Digital Twin', 'Thermal AI'],
+                    summary: 'AI-driven predictive maintenance framework combining vibration/current fault classification, thermal hotspot forecasting, and live digital twin.',
+                    details: 'Developed multi-modal machine learning models in Python for early industrial motor fault detection and transient thermal prognostic estimation, synchronized with a real-time digital twin dashboard for remaining useful life (RUL) tracking.'
+                },
+                {
+                    id: 'PRJ-04',
+                    title: 'Multi-Layer Embedded Hardware & Custom 3D Enclosures',
+                    tags: ['Altium / KiCad', 'EasyEDA Pro', 'C/C++', 'Fusion 360'],
+                    summary: 'End-to-end custom PCBs, microcontroller firmware, and precision 3D-printed mechanical assemblies for RF & sensor testbeds.',
+                    details: 'Full hardware product cycle from schematic capture and impedance-controlled PCB layout in Altium Designer, KiCad, and EasyEDA Pro to bare-metal/RTOS C/C++ firmware and custom Fusion 360 mechanical housings.'
+                }
+            ],
+            research: [
+                {
+                    id: 'MS-01',
+                    year: '2026 • IN SUBMISSION',
+                    journal: 'Manuscript Under Review // Physical-Layer Security & RIS',
+                    title: 'Look-Up-Table-Aware Eavesdropper Sector Nulling with a Fabricable Varactor Reconfigurable Intelligent Surface Unit Cell at 7.8 GHz',
+                    abstract: 'Presents a fabricable 32-column varactor RIS at 7.8 GHz driven by an MCU and dual 16-channel 0–15 V DAC bias architecture. Using a 23-state CST look-up-table-aware optimizer, the array steers a −3.3 dB beam toward Bob (−20°) while suppressing passive eavesdropper sector (0±3°) leakage to ≤ −51 dB—achieving 47.4 dB contrast vs. 26.1 dB for nearest-state quantization.'
+                },
+                {
+                    id: 'MS-02',
+                    year: '2026 • IN SUBMISSION',
+                    journal: 'Manuscript Under Review // Wearable Chipless EM Biosensors',
+                    title: 'Authentication-Aware Chipless Batteryless Electromagnetic Biosensor for Sweat Stress Biomarker & Respiration Monitoring',
+                    abstract: 'Introduces a chest-mounted, battery-free chipless metasurface sensor validated through full-wave CST electromagnetic simulations and Python signal processing. Decouples sweat-induced permittivity variations (physiological stress) and respiratory chest-wall motion while embedding a hardware-intrinsic electromagnetic authentication fingerprint.'
+                },
+                {
+                    id: 'MS-03',
+                    year: '2026 • IN SUBMISSION',
+                    journal: 'Manuscript Under Review // Industrial AI & Prognostics',
+                    title: 'AI-Based Industrial Motor Fault Prediction, Thermal Prognostics, and Real-Time Digital Twin Framework',
+                    abstract: 'Proposes an integrated deep-learning architecture for early electromechanical fault diagnosis and multi-node thermal prognostic modeling in industrial induction motors, coupled with a physics-informed digital twin for predictive maintenance.'
+                }
+            ],
+            contact: {
+                email: 'badar.bsee826@iiu.edu.pk',
+                location: 'GIKI — Faculty of Electrical Engineering',
+                github: 'badarealam.github.io/Professional_Portfolio',
+                scholar: 'scholar.google.com'
+            },
+            hobbies: [
+                {
+                    id: 'BOOK-POETRY',
+                    category: 'POETRY',
+                    title: 'The Divan of Rumi & Selected Ghazal Verse',
+                    author: 'Jalal al-Din Rumi / Ghalib',
+                    color: '#7f1d1d',
+                    accent: '#fbbf24',
+                    quote: '“You are not a drop in the ocean. You are the entire ocean in a drop.”',
+                    notes: 'Collected classical Persian and Urdu mystical poetry—exploring rhythm, meter, and the quiet contemplation of nature and human longing.'
+                },
+                {
+                    id: 'BOOK-PHILOSOPHY',
+                    category: 'PHILOSOPHY',
+                    title: 'Meditations & Critique of Pure Reason',
+                    author: 'Marcus Aurelius & Immanuel Kant',
+                    color: '#1e3a8a',
+                    accent: '#93c5fd',
+                    quote: '“Two things fill the mind with ever new and increasing admiration: the starry heavens above me and the moral law within me.”',
+                    notes: 'Stoic reflections on inner stillness paired with epistemology—how human perception structures space, time, and scientific inquiry.'
+                },
+                {
+                    id: 'BOOK-LITERATURE',
+                    category: 'LITERATURE',
+                    title: 'Ficciones & The Glass Bead Game',
+                    author: 'Jorge Luis Borges & Hermann Hesse',
+                    color: '#064e3b',
+                    accent: '#6ee7b7',
+                    quote: '“I have always imagined that Paradise will be a kind of library.”',
+                    notes: 'Philosophical fiction weaving mathematics, music, infinite libraries, and the synthesis of art and rigorous science.'
+                },
+                {
+                    id: 'BOOK-IQBAL',
+                    category: 'PHILOSOPHY & SELF',
+                    title: 'Stray Reflections',
+                    author: 'Allama Muhammad Iqbal',
+                    color: '#065f46',
+                    accent: '#fde68a',
+                    quote: '“Nations are born in the hearts of poets; they prosper and die in the hands of politicians.”',
+                    notes: 'Allama Iqbal’s intimate 1910 notebook of aphorisms on Khudi (selfhood), creativity, science, empire, and the awakening of the human spirit.'
+                }
+            ],
+            expeditions: [
+                {
+                    id: 'EXP-01',
+                    title: 'Premkot — Where Winds Whisper & Pines Converse',
+                    location: 'Premkot • Himalayan Mountain Sanctuary',
+                    date: 'WINTER EXPEDITION',
+                    imageUrl: 'premkot-1.jpg',
+                    gallery: [
+                        { src: 'premkot-1.jpg', caption: 'Quiet footprints winding through fresh alpine powder beneath towering pines' },
+                        { src: 'premkot-2.jpg', caption: 'Standing atop the untouched snow ridge overlooking the pine-clad slopes of Premkot' },
+                        { src: 'premkot-3.jpg', caption: 'Snow-blanketed rooftops veiled in drifting winter mist' },
+                        { src: 'premkot-4.jpg', caption: 'Crimson twilight glowing behind the forested ridge at dusk' }
+                    ],
+                    palette: ['#0f172a', '#1e3a8a', '#bae6fd', '#f8fafc'],
+                    story: 'Nestled in the quiet lap of snow-crowned mountains, Premkot is a sanctuary where the alpine wind whispers ancient verses through tall pines, where silver-frosted trees seem to converse in the stillness, and where warm, pure-hearted people welcome every traveler like kin.'
+                },
+                {
+                    id: 'EXP-02',
+                    title: 'Emerald Alpine Meadows & Pine Ridge',
+                    location: 'Deosai & Northern Highlands • 4,114m',
+                    date: 'SUMMER TRAVERSE',
+                    imageUrl: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80',
+                    palette: ['#064e3b', '#15803d', '#4ade80', '#bae6fd'],
+                    story: 'Crossing sweeping high-altitude emerald plateaus where wildflower valleys meet distant mist-veiled mountain chains far from any city light pollution.'
+                },
+                {
+                    id: 'EXP-03',
+                    title: 'Glacial Turquoise Tarn & Pass',
+                    location: 'Naltar & Hunza Valley • 3,950m',
+                    date: 'SPRING ASCENT',
+                    imageUrl: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80',
+                    palette: ['#0f766e', '#0d9488', '#2dd4bf', '#e0f2fe'],
+                    story: 'Early morning ascent above cedar timberline overlooking crystal-clear glacial meltwater lakes reflecting the surrounding emerald slopes.'
+                },
+                {
+                    id: 'EXP-04',
+                    title: 'Sunset Ridge Above the Cloud Sea',
+                    location: 'Margalla & Pir Panjal Foothills • 3,200m',
+                    date: 'SOLSTICE CAMP',
+                    imageUrl: 'https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=900&q=80',
+                    palette: ['#431407', '#9a3412', '#f59e0b', '#fef3c7'],
+                    story: 'Setting up an overnight ridge camp above a sea of valley mist to capture golden-hour light sweeping across the distant green ranges.'
+                }
+            ]
+        };
+
+        (function () {
+            var D = window.PORTFOLIO_DATA;
+            var tv = document.getElementById('text-view');
+            var openBtn = document.getElementById('btn-textview');
+            var lastFocus = null;
+
+            function el(tag, cls, text) {
+                var n = document.createElement(tag);
+                if (cls) n.className = cls;
+                if (text != null) n.textContent = text;
+                return n;
+            }
+            function section(title) {
+                var sec = el('section');
+                sec.appendChild(el('h2', 'tv-h2', title));
+                return sec;
+            }
+            function link(href, text) {
+                var a = el('a', 'tv-link', text);
+                a.href = href;
+                a.rel = 'noopener noreferrer';
+                if (href.indexOf('http') === 0) a.target = '_blank';
+                return a;
+            }
+            function tags(list) {
+                var box = el('div', 'tv-tags');
+                list.forEach(function (t) { box.appendChild(el('span', 'tv-tag', t)); });
+                return box;
+            }
+
+            function build() {
+                if (tv.dataset.built) return;
+                tv.dataset.built = '1';
+                var wrap = el('div', 'tv-wrap');
+
+                var bar = el('div', 'tv-bar');
+                var back = el('button', 'tv-back', '\u2190 Back to 3D lab');
+                back.type = 'button';
+                back.id = 'tv-back';
+                back.addEventListener('click', close);
+                bar.appendChild(back);
+                wrap.appendChild(bar);
+
+                var notice = el('p', 'tv-notice');
+                notice.id = 'tv-notice';
+                notice.hidden = true;
+                wrap.appendChild(notice);
+
+                var p = D.profile;
+                wrap.appendChild(el('h1', 'tv-h1', p.name));
+                wrap.appendChild(el('div', 'tv-role', p.role));
+                wrap.appendChild(el('p', null, p.tagline));
+                wrap.appendChild(el('p', null, p.bio));
+
+                var metrics = el('div', 'tv-metrics');
+                p.metrics.forEach(function (m) {
+                    var box = el('div', 'tv-metric');
+                    box.appendChild(el('b', null, m.value));
+                    box.appendChild(el('span', null, m.label));
+                    metrics.appendChild(box);
+                });
+                wrap.appendChild(metrics);
+
+                var skills = section('Skills');
+                p.skills.forEach(function (sk) {
+                    var row = el('div', 'tv-skill');
+                    row.appendChild(el('div', null, sk.name));
+                    var bg = el('div', 'tv-bar-bg');
+                    var fg = el('div', 'tv-bar-fg');
+                    fg.style.width = Math.round(sk.level * 100) + '%';
+                    bg.appendChild(fg);
+                    row.appendChild(bg);
+                    skills.appendChild(row);
+                });
+                wrap.appendChild(skills);
+
+                var work = section('Work & projects');
+                D.projects.forEach(function (pr) {
+                    var card = el('div', 'tv-card');
+                    card.appendChild(el('div', 'tv-meta', pr.id));
+                    card.appendChild(el('h3', null, pr.title));
+                    card.appendChild(el('p', null, pr.summary));
+                    card.appendChild(el('p', null, pr.details));
+                    card.appendChild(tags(pr.tags));
+                    work.appendChild(card);
+                });
+                wrap.appendChild(work);
+
+                var res = section('Research');
+                D.research.forEach(function (pub) {
+                    var card = el('div', 'tv-card');
+                    card.appendChild(el('div', 'tv-meta', pub.year + ' \u2022 ' + pub.journal));
+                    card.appendChild(el('h3', null, pub.title));
+                    card.appendChild(el('p', null, pub.abstract));
+                    res.appendChild(card);
+                });
+                wrap.appendChild(res);
+
+                var books = section('Reading');
+                D.hobbies.forEach(function (b) {
+                    var card = el('div', 'tv-card');
+                    card.appendChild(el('div', 'tv-meta', b.category + ' \u2022 ' + b.author));
+                    card.appendChild(el('h3', null, b.title));
+                    card.appendChild(el('div', 'tv-quote', b.quote));
+                    card.appendChild(el('p', null, b.notes));
+                    books.appendChild(card);
+                });
+                wrap.appendChild(books);
+
+                var trips = section('Expeditions');
+                D.expeditions.forEach(function (x) {
+                    var card = el('div', 'tv-card');
+                    card.appendChild(el('div', 'tv-meta', x.date + ' \u2022 ' + x.location));
+                    card.appendChild(el('h3', null, x.title));
+                    card.appendChild(el('p', null, x.story));
+                    trips.appendChild(card);
+                });
+                wrap.appendChild(trips);
+
+                var contact = section('Contact');
+                var c = D.contact;
+                var cp = el('p');
+                cp.appendChild(link('mailto:' + c.email, c.email));
+                contact.appendChild(cp);
+                contact.appendChild(el('p', null, c.location));
+                var gp = el('p'); gp.appendChild(link('https://' + c.github, c.github)); contact.appendChild(gp);
+                var sp = el('p'); sp.appendChild(link('https://' + c.scholar, c.scholar)); contact.appendChild(sp);
+                wrap.appendChild(contact);
+
+                tv.appendChild(wrap);
+            }
+
+            function open(message) {
+                build();
+                lastFocus = document.activeElement;
+                var notice = document.getElementById('tv-notice');
+                notice.hidden = !message;
+                notice.textContent = message || '';
+                document.getElementById('tv-back').hidden = !!window.__noWebGL;
+                tv.hidden = false;
+                tv.scrollTop = 0;
+                window.__textViewOpen = true;
+                var target = window.__noWebGL ? tv : document.getElementById('tv-back');
+                if (!window.__noWebGL) target.focus({ preventScroll: true });
+            }
+            function close() {
+                if (window.__noWebGL) return;
+                tv.hidden = true;
+                window.__textViewOpen = false;
+                if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+            }
+            window.__labTextView = { open: open, close: close };
+
+            openBtn.addEventListener('click', function () { open(); });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && !tv.hidden) close();
+            });
+
+            var hasGL2 = false;
+            try { hasGL2 = !!document.createElement('canvas').getContext('webgl2'); } catch (err) { hasGL2 = false; }
+            if (!hasGL2) {
+                window.__noWebGL = true;
+                var ld = document.getElementById('loader');
+                if (ld) ld.remove();
+                open('Your browser or device does not support WebGL 2, so the 3D lab cannot run. Here is the full portfolio as text.');
+            } else {
+                setTimeout(function () {
+                    if (window.__labReady) return;
+                    var box = document.getElementById('loader-msg');
+                    if (!box) return;
+                    box.className = 'flex mt-6 flex-col items-center gap-3 text-center px-6';
+                    box.innerHTML = '';
+                    box.appendChild(el('div', 'text-slate-400 text-xs mono', 'Taking longer than expected \u2014 a script or font may be blocked.'));
+                    var row = el('div', 'flex gap-3');
+                    var a = el('button', null, 'Open text version');
+                    a.type = 'button';
+                    a.addEventListener('click', function () { open(); });
+                    var b = el('button', null, 'Reload');
+                    b.type = 'button';
+                    b.addEventListener('click', function () { location.reload(); });
+                    row.appendChild(a); row.appendChild(b);
+                    box.appendChild(row);
+                }, 12000);
+            }
+        })();
+    </script>
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+        import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+        import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+        import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+        import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+        import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+        import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+
+        if (window.__noWebGL) throw new Error('WebGL 2 unavailable - plain-text view is shown instead.');
+
+        await Promise.race([
+            Promise.all([
+                '400 19px "Inter"', '600 22px "Inter"', 'bold 42px "Inter"',
+                '400 18px "JetBrains Mono"', '500 18px "JetBrains Mono"', 'bold 20px "JetBrains Mono"'
+            ].map((f) => document.fonts.load(f).catch(() => []))),
+            new Promise((r) => setTimeout(r, 2500))
+        ]);
+
+        const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // =========================================================================
+        // 1. PORTFOLIO DATA & OSCILLOSCOPE STATE
+        // =========================================================================
+        const PORTFOLIO_DATA = window.PORTFOLIO_DATA;
+
+        const STATE = {
+            amp: 1, tdiv: 1, trig: 0, afgRate: 1,
+            activeTab: 'HOME',
+            waveform: 'SINE',
+            waveforms: ['SINE', 'SQUARE', 'AM_MOD', 'CHIRP'],
+            psuEnabled: true,
+            scopeRunning: true,
+            scrollOffset: 0,
+            maxScroll: 0,
+            cameraMode: 'OVERVIEW',
+            skyMood: 'DAY',
+            hobbiesActive: false
+        };
+
+        // =========================================================================
+        // 2. THREE.JS SCENE, CAMERA, RENDERER & LIGHTING
+        // =========================================================================
+        const container = document.getElementById('canvas-container');
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x9bc5e4);
+        scene.fog = new THREE.FogExp2(0x9bc5e4, 0.0042);
+
+        const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 600);
+        camera.position.set(0.35, 2.35, 6.45);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
+
+        const MAX_DPR = Math.min(window.devicePixelRatio || 1, isCoarsePointer ? 1.5 : 2);
+        const QUALITY_TIERS = [
+            { dpr: MAX_DPR, bloom: true },
+            { dpr: Math.min(MAX_DPR, 1.5), bloom: true },
+            { dpr: Math.min(MAX_DPR, 1.25), bloom: false },
+            { dpr: Math.min(MAX_DPR, 0.85), bloom: false }
+        ];
+        let qualityTier = 0;
+
+        renderer.setPixelRatio(QUALITY_TIERS[0].dpr);
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.shadowMap.autoUpdate = false;
+        renderer.shadowMap.needsUpdate = true;
+        let shadowRefresh = 6;
+        function requestShadowUpdate() { shadowRefresh = 4; }
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.0;
+        container.appendChild(renderer.domElement);
+
+        // Post-Processing Composer
+        const composer = new EffectComposer(renderer);
+        if (renderer.extensions.has('EXT_color_buffer_float') && renderer.capabilities.maxSamples >= 4) {
+            composer.renderTarget1.samples = 4;
+            composer.renderTarget2.samples = 4;
+        }
+        const renderPass = new RenderPass(scene, camera);
+        composer.addPass(renderPass);
+
+        const bloomPass = new UnrealBloomPass(
+            new THREE.Vector2(window.innerWidth, window.innerHeight),
+            0.26,
+            0.55,
+            0.86
+        );
+        composer.addPass(bloomPass);
+
+        const filmPass = new ShaderPass({
+            uniforms: { tDiffuse: { value: null }, time: { value: 0 }, vig: { value: 0.34 }, grain: { value: 0.03 }, ca: { value: 0.0012 } },
+            vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+            fragmentShader: `uniform sampler2D tDiffuse; uniform float time, vig, grain, ca; varying vec2 vUv;
+                float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233)) + time) * 43758.5453); }
+                void main(){
+                    vec2 c = vUv - 0.5; float d = dot(c, c); vec2 o = c * d * ca * 8.0;
+                    vec4 s = texture2D(tDiffuse, vUv);
+                    vec3 col = vec3(texture2D(tDiffuse, vUv + o).r, s.g, texture2D(tDiffuse, vUv - o).b);
+                    col *= 1.0 - vig * smoothstep(0.1, 0.75, d * 2.2);
+                    col += (h(vUv * 1000.0) - 0.5) * grain * (1.0 - clamp(dot(col, vec3(0.33)), 0.0, 1.0) * 0.5);
+                    gl_FragColor = vec4(col, s.a);
+                }`
+        });
+        composer.addPass(filmPass);
+        const outputPass = new OutputPass();
+        composer.addPass(outputPass);
+
+        const pmremGenerator = new THREE.PMREMGenerator(renderer);
+        scene.environment = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
+        scene.environmentIntensity = 0.85;
+
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.06;
+        controls.minDistance = 1.45;
+        controls.maxDistance = 10.5;
+        controls.maxPolarAngle = Math.PI * 0.56;
+        controls.minPolarAngle = Math.PI * 0.16;
+        controls.target.set(0, 0.95, 0);
+
+        const CAM_PRESETS = {
+            OVERVIEW: { pos: new THREE.Vector3(0.35, 2.35, 6.45), target: new THREE.Vector3(0, 0.95, 0) },
+            SCOPE: { pos: new THREE.Vector3(-0.22, 1.12, 3.65), target: new THREE.Vector3(-0.22, 1.04, 0.25) },
+            SCOPE_READ: { pos: new THREE.Vector3(-0.62, 1.12, 3.02), target: new THREE.Vector3(-0.62, 1.08, 0.65) },
+            HOBBIES: { pos: new THREE.Vector3(0.15, 1.85, 5.25), target: new THREE.Vector3(0.0, 0.65, 0.45) },
+            TRAVEL: { pos: new THREE.Vector3(-1.35, 1.65, 0.85), target: new THREE.Vector3(-6.8, 1.45, 0.85) }
+        };
+        let isAutoTransitioning = true;
+        const desiredCamPos = CAM_PRESETS.OVERVIEW.pos.clone();
+        const desiredTarget = CAM_PRESETS.OVERVIEW.target.clone();
+
+        const ambientLight = new THREE.AmbientLight(0xbbe1fa, 0.85);
+        scene.add(ambientLight);
+        scene.add(new THREE.HemisphereLight(0xbfe3ff, 0x3a2a1c, 0.32));
+
+        const sunLight = new THREE.DirectionalLight(0xfff4e0, 2.6);
+        sunLight.position.set(28, 36, -65);
+        sunLight.castShadow = true;
+        sunLight.shadow.mapSize.set(2048, 2048);
+        sunLight.shadow.camera.near = 1;
+        sunLight.shadow.camera.far = 160;
+        sunLight.shadow.camera.left = -12;
+        sunLight.shadow.camera.right = 12;
+        sunLight.shadow.camera.top = 12;
+        sunLight.shadow.camera.bottom = -12;
+        sunLight.shadow.bias = -0.0005;
+        sunLight.shadow.normalBias = 0.03;
+        scene.add(sunLight);
+
+        const deskLampLight = new THREE.SpotLight(0xfff7ed, 5.5, 14, Math.PI / 4, 0.55, 1.1);
+        deskLampLight.position.set(2.3, 4.1, 2.2);
+        deskLampLight.target.position.set(-0.2, 0.5, 0.4);
+        deskLampLight.castShadow = true;
+        deskLampLight.shadow.mapSize.set(1024, 1024);
+        deskLampLight.shadow.normalBias = 0.02;
+        deskLampLight.shadow.bias = -0.0004;
+        scene.add(deskLampLight);
+        scene.add(deskLampLight.target);
+
+        const rimLight = new THREE.DirectionalLight(0x7dd3fc, 0.85);
+        rimLight.position.set(-4.5, 3.5, 5.5);
+        scene.add(rimLight);
+
+        const scopeScreenGlow = new THREE.PointLight(0x10b981, 0.65, 2.8);
+        scopeScreenGlow.position.set(-0.2, 1.1, 1.2);
+        scene.add(scopeScreenGlow);
+
+        const studyLampGlow = new THREE.PointLight(0xf59e0b, 0.0, 5.5);
+        studyLampGlow.position.set(-1.95, 1.15, 0.35);
+        scene.add(studyLampGlow);
+
+        // =========================================================================
+        // 3. PROCEDURAL PBR TEXTURES & MATERIALS
+        // =========================================================================
+        function createNoiseBumpTexture(baseHex, variance = 16, size = 256) {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            const c = new THREE.Color(baseHex);
+            const rBase = Math.floor(c.r * 255);
+            const gBase = Math.floor(c.g * 255);
+            const bBase = Math.floor(c.b * 255);
+
+            const imgData = ctx.createImageData(size, size);
+            for (let i = 0; i < imgData.data.length; i += 4) {
+                const n = (Math.random() - 0.5) * variance;
+                imgData.data[i] = Math.min(255, Math.max(0, rBase + n));
+                imgData.data[i + 1] = Math.min(255, Math.max(0, gBase + n));
+                imgData.data[i + 2] = Math.min(255, Math.max(0, bBase + n));
+                imgData.data[i + 3] = 255;
+            }
+            ctx.putImageData(imgData, 0, 0);
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+            tex.repeat.set(4, 4);
+            return tex;
+        }
+
+        function createBrushedMetalTexture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 256;
+            canvas.height = 256;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#d1d5db';
+            ctx.fillRect(0, 0, 256, 256);
+            for (let y = 0; y < 256; y++) {
+                const shade = 195 + Math.floor(Math.random() * 35);
+                ctx.fillStyle = `rgb(${shade},${shade + 2},${shade + 5})`;
+                ctx.fillRect(0, y, 256, 1);
+            }
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+            return tex;
+        }
+
+        function createAgedWoodWallTexture() {
+            const wCanvas = document.createElement('canvas');
+            wCanvas.width = 1024;
+            wCanvas.height = 1024;
+            const wCtx = wCanvas.getContext('2d');
+
+            wCtx.fillStyle = '#2d1c12';
+            wCtx.fillRect(0, 0, 1024, 1024);
+
+            const planks = 14;
+            const plankW = 1024 / planks;
+
+            for (let p = 0; p < planks; p++) {
+                const x0 = p * plankW;
+                const toneShift = (Math.random() - 0.5) * 26;
+                const r = Math.min(255, Math.max(25, 76 + toneShift));
+                const g = Math.min(255, Math.max(18, 49 + toneShift * 0.7));
+                const b = Math.min(255, Math.max(12, 32 + toneShift * 0.5));
+
+                wCtx.fillStyle = `rgb(${Math.floor(r)}, ${Math.floor(g)}, ${Math.floor(b)})`;
+                wCtx.fillRect(x0 + 2, 0, plankW - 4, 1024);
+
+                for (let gLine = 0; gLine < 38; gLine++) {
+                    const gx = x0 + 3 + Math.random() * (plankW - 6);
+                    wCtx.strokeStyle = Math.random() > 0.45
+                        ? 'rgba(20, 11, 6, 0.28)'
+                        : 'rgba(130, 88, 56, 0.16)';
+                    wCtx.lineWidth = 1 + Math.random() * 1.6;
+                    wCtx.beginPath();
+                    wCtx.moveTo(gx, 0);
+                    wCtx.bezierCurveTo(
+                        gx + (Math.random() - 0.5) * 9, 340,
+                        gx + (Math.random() - 0.5) * 9, 680,
+                        gx + (Math.random() - 0.5) * 5, 1024
+                    );
+                    wCtx.stroke();
+                }
+
+                if (Math.random() > 0.45) {
+                    const ky = 120 + Math.random() * 780;
+                    const kx = x0 + 18 + Math.random() * (plankW - 36);
+                    wCtx.fillStyle = 'rgba(18, 9, 5, 0.55)';
+                    wCtx.beginPath();
+                    wCtx.ellipse(kx, ky, 4.5, 13, 0.08, 0, Math.PI * 2);
+                    wCtx.fill();
+                }
+
+                wCtx.fillStyle = '#140b06';
+                wCtx.fillRect(x0, 0, 2.5, 1024);
+                wCtx.fillStyle = 'rgba(165, 118, 78, 0.14)';
+                wCtx.fillRect(x0 + 2.5, 0, 1.5, 1024);
+            }
+
+            const tex = new THREE.CanvasTexture(wCanvas);
+            tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+            tex.repeat.set(2, 1.5);
+            tex.colorSpace = THREE.SRGBColorSpace;
+            return tex;
+        }
+
+        const esdMatTex = createNoiseBumpTexture('#18242e', 14, 512);
+        const chassisBumpTex = createNoiseBumpTexture('#cbd5e1', 20, 256);
+        const brushedMetalTex = createBrushedMetalTexture();
+        const agedWoodWallTex = createAgedWoodWallTexture();
+
+        const matBenchWood = new THREE.MeshStandardMaterial({ color: 0x3f2a1d, roughness: 0.62, metalness: 0.08 });
+        const matESDMat = new THREE.MeshStandardMaterial({
+            color: 0x1a2834,
+            map: esdMatTex,
+            bumpMap: esdMatTex,
+            bumpScale: 0.004,
+            roughness: 0.72,
+            metalness: 0.08
+        });
+        const matChassisMetal = new THREE.MeshStandardMaterial({
+            color: 0xd8dee6,
+            map: brushedMetalTex,
+            bumpMap: chassisBumpTex,
+            bumpScale: 0.003,
+            roughness: 0.36,
+            metalness: 0.65
+        });
+        const matDarkBezel = new THREE.MeshStandardMaterial({
+            color: 0x1b222c,
+            bumpMap: chassisBumpTex,
+            bumpScale: 0.004,
+            roughness: 0.52,
+            metalness: 0.25
+        });
+        const matKnobRubber = new THREE.MeshStandardMaterial({ color: 0x11161d, roughness: 0.85, metalness: 0.1 });
+        const matChrome = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.18, metalness: 0.92 });
+        const matGoldConnector = new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.25, metalness: 0.9 });
+        const matAntiqueBrass = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.32, metalness: 0.85 });
+
+        const interactables = [];
+
+        // =========================================================================
+        // 4. DISTANT GREEN MOUNTAIN PANORAMA & SKY VISTA
+        // =========================================================================
+        const skyUniforms = {
+            topColor: { value: new THREE.Color(0x2563eb) },
+            horizonColor: { value: new THREE.Color(0xbae6fd) },
+            sunColor: { value: new THREE.Color(0xfffbeb) },
+            sunDirection: { value: new THREE.Vector3(28, 36, -65).normalize() }
+        };
+
+        const skyDome = new THREE.Mesh(
+            new THREE.SphereGeometry(280, 32, 20),
+            new THREE.ShaderMaterial({
+                side: THREE.BackSide,
+                depthWrite: false,
+                uniforms: skyUniforms,
+                vertexShader: `
+                    varying vec3 vWorldPosition;
+                    void main() {
+                        vec4 worldPosition = modelMatrix * vec4(position, 1.0);
+                        vWorldPosition = worldPosition.xyz;
+                        gl_Position = projectionMatrix * viewMatrix * worldPosition;
+                    }
+                `,
+                fragmentShader: `
+                    uniform vec3 topColor;
+                    uniform vec3 horizonColor;
+                    uniform vec3 sunColor;
+                    uniform vec3 sunDirection;
+                    varying vec3 vWorldPosition;
+                    void main() {
+                        vec3 dir = normalize(vWorldPosition);
+                        float h = clamp(dir.y * 1.45 + 0.12, 0.0, 1.0);
+                        vec3 col = mix(horizonColor, topColor, pow(h, 0.65));
+                        float sunAmt = max(dot(dir, sunDirection), 0.0);
+                        col += sunColor * pow(sunAmt, 38.0) * 0.65;
+                        col += sunColor * pow(sunAmt, 6.0) * 0.16;
+                        gl_FragColor = vec4(col, 1.0);
+                    }
+                `
+            })
+        );
+        scene.add(skyDome);
+
+        function createGreenMountainRange(width, depth, maxPeak, zPos, seedOffset, baseColorHex, ridgeColorHex, mistHex, mistFactor) {
+            const geom = new THREE.PlaneGeometry(width, depth, 120, 44);
+            geom.rotateX(-Math.PI / 2);
+
+            const pos = geom.attributes.position;
+            const colors = new Float32Array(pos.count * 3);
+
+            const cBase = new THREE.Color(baseColorHex);
+            const cRidge = new THREE.Color(ridgeColorHex);
+            const cMist = new THREE.Color(mistHex);
+
+            for (let i = 0; i < pos.count; i++) {
+                const x = pos.getX(i);
+                const z = pos.getZ(i);
+
+                const ridge1 = Math.sin(x * 0.014 + seedOffset) * Math.cos(z * 0.028 + seedOffset * 0.6);
+                const ridge2 = Math.sin(x * 0.036 - seedOffset * 1.4) * Math.sin(z * 0.055 + 0.9) * 0.45;
+                const ridge3 = Math.cos(x * 0.082 + z * 0.09 + seedOffset * 2.1) * 0.2;
+                const detail = Math.sin(x * 0.19 + z * 0.17) * 0.07;
+
+                const normZ = (z + depth * 0.5) / depth;
+                const backEnvelope = Math.sin(Math.min(1, Math.max(0, normZ)) * Math.PI);
+
+                let h = (ridge1 + ridge2 + ridge3 + detail + 0.65) * maxPeak * (0.3 + 0.7 * backEnvelope);
+                h = Math.max(-2.0, h);
+                pos.setY(i, h);
+
+                const elevRatio = Math.min(1, Math.max(0, h / (maxPeak * 1.08)));
+                const vCol = cBase.clone().lerp(cRidge, elevRatio);
+                vCol.lerp(cMist, mistFactor * (1.0 - elevRatio * 0.35));
+
+                colors[i * 3] = vCol.r;
+                colors[i * 3 + 1] = vCol.g;
+                colors[i * 3 + 2] = vCol.b;
+            }
+
+            geom.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+            geom.computeVertexNormals();
+
+            const mat = new THREE.MeshStandardMaterial({
+                vertexColors: true,
+                roughness: 0.94,
+                metalness: 0.01
+            });
+
+            const mesh = new THREE.Mesh(geom, mat);
+            mesh.position.set(0, -14.5, zPos);
+            scene.add(mesh);
+            return mesh;
+        }
+
+        createGreenMountainRange(340, 72, 22, -115, 0.7, 0x15472a, 0x2d7a47, 0x9bc5e4, 0.16);
+        createGreenMountainRange(380, 78, 30, -165, 2.2, 0x1c5937, 0x3b8c58, 0x9bc5e4, 0.32);
+        createGreenMountainRange(430, 86, 38, -220, 4.1, 0x256b47, 0x4ca16b, 0x9bc5e4, 0.50);
+        createGreenMountainRange(490, 94, 48, -280, 5.9, 0x2f7857, 0x5fb07f, 0x9bc5e4, 0.68);
+        createGreenMountainRange(560, 105, 58, -345, 7.6, 0x3c8469, 0x76bfa0, 0x9bc5e4, 0.84);
+
+        const clouds = [];
+        const cloudMat = new THREE.MeshStandardMaterial({
+            color: 0xffffff,
+            roughness: 1.0,
+            transparent: true,
+            opacity: 0.76
+        });
+
+        for (let c = 0; c < 14; c++) {
+            const cloudGroup = new THREE.Group();
+            const puffs = 4 + Math.floor(Math.random() * 4);
+            for (let p = 0; p < puffs; p++) {
+                const radius = 2.8 + Math.random() * 3.8;
+                const puff = new THREE.Mesh(new THREE.SphereGeometry(radius, 12, 10), cloudMat);
+                puff.position.set(p * 3.4 - puffs * 1.4, (Math.random() - 0.5) * 1.2, (Math.random() - 0.5) * 2.2);
+                puff.scale.set(1.5, 0.55, 1.0);
+                cloudGroup.add(puff);
+            }
+            cloudGroup.position.set(
+                (Math.random() - 0.5) * 260,
+                16 + Math.random() * 14,
+                -110 - Math.random() * 130
+            );
+            scene.add(cloudGroup);
+            clouds.push({ mesh: cloudGroup, speed: 0.35 + Math.random() * 0.45 });
+        }
+
+        function createArchitecturalFloorTexture() {
+            const fCanvas = document.createElement('canvas');
+            fCanvas.width = 512;
+            fCanvas.height = 512;
+            const fCtx = fCanvas.getContext('2d');
+            fCtx.fillStyle = '#181e26';
+            fCtx.fillRect(0, 0, 512, 512);
+            const tile = 128;
+            for (let y = 0; y < 512; y += tile) {
+                for (let x = 0; x < 512; x += tile) {
+                    fCtx.fillStyle = ((x + y) / tile) % 2 === 0 ? '#1b222c' : '#161c24';
+                    fCtx.fillRect(x + 2, y + 2, tile - 4, tile - 4);
+                }
+            }
+            const tex = new THREE.CanvasTexture(fCanvas);
+            tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+            tex.repeat.set(8, 6);
+            tex.colorSpace = THREE.SRGBColorSpace;
+            return tex;
+        }
+
+        const matWallDark = new THREE.MeshStandardMaterial({ color: 0x161d26, roughness: 0.78, metalness: 0.14 });
+        const matMullion = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.32, metalness: 0.85 });
+
+        const roomFloor = new THREE.Mesh(
+            new THREE.BoxGeometry(22, 0.3, 16),
+            new THREE.MeshStandardMaterial({ map: createArchitecturalFloorTexture(), roughness: 0.48, metalness: 0.12 })
+        );
+        roomFloor.position.set(0, -2.88, 1.5);
+        roomFloor.receiveShadow = true;
+        scene.add(roomFloor);
+
+        const sunBeamMat = new THREE.MeshBasicMaterial({
+            color: 0xfffbeb,
+            transparent: true,
+            opacity: 0.032,
+            depthWrite: false,
+            side: THREE.DoubleSide,
+            blending: THREE.AdditiveBlending
+        });
+        [-3.2, 2.8].forEach(bx => {
+            const beam = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 9.5), sunBeamMat);
+            beam.position.set(bx, 1.4, -1.8);
+            beam.rotation.set(-0.55, 0.18, 0.12);
+            scene.add(beam);
+        });
+
+        const dustCount = 140;
+        const dustGeom = new THREE.BufferGeometry();
+        const dustPositions = new Float32Array(dustCount * 3);
+        for (let i = 0; i < dustCount; i++) {
+            dustPositions[i * 3] = (Math.random() - 0.5) * 14;
+            dustPositions[i * 3 + 1] = -1.5 + Math.random() * 6.0;
+            dustPositions[i * 3 + 2] = -4.8 + Math.random() * 9.0;
+        }
+        dustGeom.setAttribute('position', new THREE.BufferAttribute(dustPositions, 3));
+        const dustMotes = new THREE.Points(
+            dustGeom,
+            new THREE.PointsMaterial({
+                color: 0xfef3c7,
+                size: 0.032,
+                transparent: true,
+                opacity: 0.45,
+                depthWrite: false
+            })
+        );
+        scene.add(dustMotes);
+
+        const roomCeiling = new THREE.Mesh(new THREE.BoxGeometry(22, 0.3, 16), matWallDark);
+        roomCeiling.position.set(0, 6.2, 1.5);
+        scene.add(roomCeiling);
+
+        const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.4, 9.5, 16), matWallDark);
+        leftWall.position.set(-7.6, 1.7, 1.5);
+        scene.add(leftWall);
+
+        const rightWall = new THREE.Mesh(new THREE.BoxGeometry(0.4, 9.5, 16), matWallDark);
+        rightWall.position.set(7.6, 1.7, 1.5);
+        scene.add(rightWall);
+
+        const windowZ = -5.4;
+        const lowerParapet = new THREE.Mesh(new THREE.BoxGeometry(15.6, 1.85, 0.35), matWallDark);
+        lowerParapet.position.set(0, -1.9, windowZ);
+        scene.add(lowerParapet);
+
+        const windowSill = new THREE.Mesh(new THREE.BoxGeometry(15.6, 0.12, 0.52), matMullion);
+        windowSill.position.set(0, -0.95, windowZ);
+        scene.add(windowSill);
+
+        const windowHeader = new THREE.Mesh(new THREE.BoxGeometry(15.6, 0.25, 0.45), matMullion);
+        windowHeader.position.set(0, 5.85, windowZ);
+        scene.add(windowHeader);
+
+        [-7.2, -3.6, 0.0, 3.6, 7.2].forEach(mx => {
+            const mullion = new THREE.Mesh(new THREE.BoxGeometry(0.14, 6.9, 0.28), matMullion);
+            mullion.position.set(mx, 2.45, windowZ);
+            scene.add(mullion);
+        });
+
+        const transomBar = new THREE.Mesh(new THREE.BoxGeometry(14.5, 0.1, 0.22), matMullion);
+        transomBar.position.set(0, 4.35, windowZ);
+        scene.add(transomBar);
+
+        const windowGlass = new THREE.Mesh(
+            new THREE.PlaneGeometry(14.4, 6.8),
+            new THREE.MeshPhysicalMaterial({
+                color: 0xe0f2fe,
+                transparent: true,
+                opacity: 0.07,
+                roughness: 0.06,
+                metalness: 0.05,
+                reflectivity: 0.85,
+                depthWrite: false
+            })
+        );
+        windowGlass.position.set(0, 2.45, windowZ + 0.02);
+        scene.add(windowGlass);
+
+        // =========================================================================
+        // 5. SCENE A: RF & ELECTRONICS WORKBENCH (labSceneGroup)
+        // =========================================================================
+        const labSceneGroup = new THREE.Group();
+        scene.add(labSceneGroup);
+
+        const deskTop = new THREE.Mesh(new THREE.BoxGeometry(8.6, 0.22, 3.8), matBenchWood);
+        deskTop.position.set(0, -0.11, 0.2);
+        deskTop.receiveShadow = true;
+        deskTop.castShadow = true;
+        labSceneGroup.add(deskTop);
+
+        const deskTrim = new THREE.Mesh(
+            new THREE.BoxGeometry(8.64, 0.06, 3.84),
+            new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4, metalness: 0.7 })
+        );
+        deskTrim.position.set(0, -0.02, 0.2);
+        labSceneGroup.add(deskTrim);
+
+        [[-3.9, -1.4], [3.9, -1.4], [-3.9, 1.8], [3.9, 1.8]].forEach(([lx, lz]) => {
+            const leg = new THREE.Mesh(
+                new THREE.BoxGeometry(0.16, 2.6, 0.16),
+                new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5, metalness: 0.8 })
+            );
+            leg.position.set(lx, -1.5, lz);
+            labSceneGroup.add(leg);
+        });
+
+        const esdMat = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.025, 2.8), matESDMat);
+        esdMat.position.set(0, 0.012, 0.35);
+        esdMat.receiveShadow = true;
+        labSceneGroup.add(esdMat);
+
+        const esdSnap = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.015, 16), matGoldConnector);
+        esdSnap.position.set(-3.3, 0.03, 1.55);
+        labSceneGroup.add(esdSnap);
+
+        // -------------------------------------------------------------------------
+        // 5A. INTERACTIVE DIGITAL STORAGE OSCILLOSCOPE (DSO)
+        // -------------------------------------------------------------------------
+        const scopeCanvas = document.createElement('canvas');
+        scopeCanvas.width = 1280;
+        scopeCanvas.height = 800;
+        const sCtx = scopeCanvas.getContext('2d');
+
+        const scopeTexture = new THREE.CanvasTexture(scopeCanvas);
+        scopeTexture.colorSpace = THREE.SRGBColorSpace;
+        scopeTexture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+
+        function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+            const words = text.split(' ');
+            let line = '';
+            let curY = y;
+            for (let n = 0; n < words.length; n++) {
+                const testLine = line + words[n] + ' ';
+                const metrics = ctx.measureText(testLine);
+                if (metrics.width > maxWidth && n > 0) {
+                    ctx.fillText(line.trim(), x, curY);
+                    line = words[n] + ' ';
+                    curY += lineHeight;
+                } else {
+                    line = testLine;
+                }
+            }
+            ctx.fillText(line.trim(), x, curY);
+            return curY + lineHeight;
+        }
+
+        function drawWaveformTrace(time) {
+            const gx = 36, gy = 68, gw = 1208, gh = 640;
+
+            sCtx.strokeStyle = 'rgba(56, 189, 248, 0.13)';
+            sCtx.lineWidth = 1;
+            const cols = 12, rows = 8;
+            for (let c = 0; c <= cols; c++) {
+                const x = gx + (gw / cols) * c;
+                sCtx.beginPath();
+                sCtx.moveTo(x, gy);
+                sCtx.lineTo(x, gy + gh);
+                sCtx.stroke();
+            }
+            for (let r = 0; r <= rows; r++) {
+                const y = gy + (gh / rows) * r;
+                sCtx.beginPath();
+                sCtx.moveTo(gx, y);
+                sCtx.lineTo(gx + gw, y);
+                sCtx.stroke();
+            }
+
+            sCtx.strokeStyle = 'rgba(56, 189, 248, 0.28)';
+            const speed = STATE.scopeRunning ? time * 5.2 : 1.2;
+            const isHome = STATE.activeTab === 'HOME';
+            const amp1 = (isHome ? 155 : 44) * STATE.amp;
+            const baseY1 = isHome ? gy + gh * 0.50 - STATE.trig : gy + gh * 0.83;
+
+            sCtx.save();
+            sCtx.beginPath();
+            sCtx.strokeStyle = isHome ? 'rgba(52, 211, 153, 0.96)' : 'rgba(52, 211, 153, 0.36)';
+            sCtx.lineWidth = isHome ? 3.8 : 2.2;
+            sCtx.shadowColor = '#10b981';
+            sCtx.shadowBlur = isHome ? 16 : 6;
+
+            let lastX = gx, lastY = baseY1;
+            for (let px = 0; px <= gw; px += 3) {
+                const nx = (px / gw) * STATE.tdiv;
+                let yVal = 0;
+                if (STATE.waveform === 'SINE') {
+                    yVal = Math.sin(nx * Math.PI * 10 - speed);
+                } else if (STATE.waveform === 'SQUARE') {
+                    yVal = Math.sign(Math.sin(nx * Math.PI * 8 - speed)) * 0.85;
+                } else if (STATE.waveform === 'AM_MOD') {
+                    const carrier = Math.sin(nx * Math.PI * 36 - speed * 2.5);
+                    const mod = 0.5 + 0.5 * Math.sin(nx * Math.PI * 4 - speed * 0.6);
+                    yVal = carrier * mod;
+                } else if (STATE.waveform === 'CHIRP') {
+                    const freq = 4 + nx * 24;
+                    yVal = Math.sin(nx * Math.PI * freq - speed * 1.8);
+                }
+                const py = baseY1 - yVal * amp1;
+                lastX = gx + px;
+                lastY = py;
+                if (px === 0) sCtx.moveTo(lastX, lastY);
+                else sCtx.lineTo(lastX, lastY);
+            }
+            sCtx.stroke();
+            if (isHome) {
+                sCtx.fillStyle = '#a7f3d0';
+                sCtx.beginPath();
+                sCtx.arc(lastX, lastY, 5.5, 0, Math.PI * 2);
+                sCtx.fill();
+            }
+            sCtx.restore();
+
+            if (isHome && STATE.psuEnabled) {
+                sCtx.save();
+                sCtx.beginPath();
+                sCtx.strokeStyle = 'rgba(56, 189, 248, 0.82)';
+                sCtx.lineWidth = 2.6;
+                sCtx.shadowColor = '#38bdf8';
+                sCtx.shadowBlur = 12;
+                for (let px = 0; px <= gw; px += 4) {
+                    const nx = px / gw;
+                    const yVal = Math.cos(nx * Math.PI * 6 - speed * 0.75) * 0.62;
+                    const py = (gy + gh * 0.54) - yVal * 110;
+                    if (px === 0) sCtx.moveTo(gx + px, py);
+                    else sCtx.lineTo(gx + px, py);
+                }
+                sCtx.stroke();
+                sCtx.restore();
+            }
+        }
+
+        const screenClickableRects = [];
+
+        function renderOscilloscopeScreen(time) {
+            screenClickableRects.length = 0;
+            const W = 1280, H = 800;
+
+            sCtx.fillStyle = '#07111a';
+            sCtx.fillRect(0, 0, W, H);
+
+            // Top Telemetry Status Bar
+            sCtx.fillStyle = '#0d1b28';
+            sCtx.fillRect(0, 0, W, 54);
+            sCtx.strokeStyle = '#1e3a52';
+            sCtx.lineWidth = 2;
+            sCtx.beginPath();
+            sCtx.moveTo(0, 54);
+            sCtx.lineTo(W, 54);
+            sCtx.stroke();
+
+            sCtx.fillStyle = '#10b981';
+            sCtx.font = 'bold 20px "JetBrains Mono", monospace';
+            sCtx.fillText('KEYSIGHT // DSOX-9000A', 32, 34);
+
+            sCtx.fillStyle = STATE.scopeRunning ? '#34d399' : '#f59e0b';
+            sCtx.fillRect(340, 14, 110, 28);
+            sCtx.fillStyle = '#051018';
+            sCtx.font = 'bold 17px "JetBrains Mono", monospace';
+            sCtx.fillText(STATE.scopeRunning ? "TRIG'D" : 'STOPPED', 355, 34);
+
+            sCtx.fillStyle = '#94a3b8';
+            sCtx.font = '18px "JetBrains Mono", monospace';
+            sCtx.fillText(`5.00 GSa/s   |   MODE: ${STATE.waveform}   |   PSU: ${STATE.psuEnabled ? '5.00V ON' : 'OFF'}`, 480, 34);
+
+            drawWaveformTrace(time);
+
+            if (STATE.activeTab !== 'HOME') {
+                sCtx.fillStyle = 'rgba(7, 17, 26, 0.78)';
+                sCtx.fillRect(46, 76, 1188, 622);
+                sCtx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+                sCtx.lineWidth = 2;
+                sCtx.strokeRect(46, 76, 1188, 622);
+            }
+
+            const contentX = 80;
+            if (STATE.activeTab === 'HOME') {
+                STATE.maxScroll = 0;
+                sCtx.fillStyle = 'rgba(7, 17, 26, 0.54)';
+                sCtx.fillRect(68, 86, 750, 224);
+                sCtx.strokeStyle = 'rgba(52, 211, 153, 0.45)';
+                sCtx.lineWidth = 2;
+                sCtx.strokeRect(68, 86, 750, 224);
+
+                sCtx.fillStyle = '#34d399';
+                sCtx.font = 'bold 18px "JetBrains Mono", monospace';
+                sCtx.fillText('// SYSTEM READY — INTERACTIVE PORTFOLIO OSCILLOSCOPE', 94, 122);
+
+                sCtx.fillStyle = '#f8fafc';
+                sCtx.font = 'bold 42px "Inter", sans-serif';
+                sCtx.fillText(PORTFOLIO_DATA.profile.name, 94, 172);
+
+                sCtx.fillStyle = '#38bdf8';
+                sCtx.font = '600 18px "JetBrains Mono", monospace';
+                sCtx.fillText(PORTFOLIO_DATA.profile.role, 94, 206);
+
+                sCtx.fillStyle = '#cbd5e1';
+                sCtx.font = '18px "Inter", sans-serif';
+                wrapText(sCtx, PORTFOLIO_DATA.profile.tagline, 94, 242, 700, 26);
+
+                sCtx.fillStyle = 'rgba(13, 27, 40, 0.72)';
+                sCtx.fillRect(850, 86, 360, 224);
+                sCtx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+                sCtx.strokeRect(850, 86, 360, 224);
+
+                sCtx.fillStyle = '#38bdf8';
+                sCtx.font = 'bold 17px "JetBrains Mono", monospace';
+                sCtx.fillText('SIGNAL MEASUREMENTS', 875, 120);
+
+                const liveFreq = STATE.waveform === 'CHIRP' ? '1.2-8.4 GHz' : `${(7.80 * STATE.tdiv).toFixed(2)} GHz`;
+                const liveVpp = `${(3.32 * STATE.amp).toFixed(2)} V`;
+                const meas = [
+                    ['Freq(1):', liveFreq],
+                    ['Vpp(1):', liveVpp],
+                    ['RIS Contrast:', '47.4 dB'],
+                    ['Null Depth:', '<= -51 dB']
+                ];
+                meas.forEach(([k, v], idx) => {
+                    const my = 158 + idx * 36;
+                    sCtx.fillStyle = '#94a3b8';
+                    sCtx.font = '18px "JetBrains Mono", monospace';
+                    sCtx.fillText(k, 875, my);
+                    sCtx.fillStyle = '#34d399';
+                    sCtx.font = 'bold 18px "JetBrains Mono", monospace';
+                    sCtx.fillText(v, 1025, my);
+                });
+
+                drawSpectrum(time);
+
+                sCtx.fillStyle = '#fbbf24';
+                sCtx.font = 'bold 17px "JetBrains Mono", monospace';
+                sCtx.fillText('TIP: Drag knobs to tune signal • Click F1–F5 or Hobbies card to explore', 68, 690);
+
+            } else if (STATE.activeTab === 'ABOUT') {
+                STATE.maxScroll = 0;
+                sCtx.fillStyle = '#34d399';
+                sCtx.font = 'bold 26px "JetBrains Mono", monospace';
+                sCtx.fillText('01 // ENGINEER PROFILE & ACADEMIC BACKGROUND', contentX, 120);
+
+                sCtx.fillStyle = '#e2e8f0';
+                sCtx.font = '19px "Inter", sans-serif';
+                wrapText(sCtx, PORTFOLIO_DATA.profile.bio, contentX, 158, 1110, 27);
+
+                PORTFOLIO_DATA.profile.metrics.forEach((m, idx) => {
+                    const bx = contentX + idx * 282;
+                    const by = 252;
+                    sCtx.fillStyle = '#0f2132';
+                    sCtx.fillRect(bx, by, 260, 96);
+                    sCtx.strokeStyle = '#10b981';
+                    sCtx.lineWidth = 2;
+                    sCtx.strokeRect(bx, by, 260, 96);
+
+                    sCtx.fillStyle = '#34d399';
+                    sCtx.font = 'bold 34px "JetBrains Mono", monospace';
+                    sCtx.fillText(m.value, bx + 24, by + 48);
+
+                    sCtx.fillStyle = '#94a3b8';
+                    sCtx.font = 'bold 15px "JetBrains Mono", monospace';
+                    sCtx.fillText(m.label, bx + 24, by + 78);
+                });
+
+                sCtx.fillStyle = '#38bdf8';
+                sCtx.font = 'bold 20px "JetBrains Mono", monospace';
+                sCtx.fillText('CORE RESEARCH & ENGINEERING STACK', contentX, 392);
+
+                PORTFOLIO_DATA.profile.skills.forEach((sk, idx) => {
+                    const sy = 420 + idx * 48;
+                    sCtx.fillStyle = '#f1f5f9';
+                    sCtx.font = '18px "Inter", sans-serif';
+                    sCtx.fillText(sk.name, contentX, sy + 18);
+
+                    const barX = 530, barW = 570, barH = 18;
+                    sCtx.fillStyle = '#1e293b';
+                    sCtx.fillRect(barX, sy + 3, barW, barH);
+                    sCtx.fillStyle = '#10b981';
+                    sCtx.fillRect(barX, sy + 3, barW * sk.level, barH);
+
+                    sCtx.fillStyle = '#34d399';
+                    sCtx.font = 'bold 17px "JetBrains Mono", monospace';
+                    sCtx.fillText(`${Math.round(sk.level * 100)}%`, barX + barW + 18, sy + 18);
+                });
+
+            } else if (STATE.activeTab === 'WORK') {
+                STATE.maxScroll = 240;
+                sCtx.fillStyle = '#34d399';
+                sCtx.font = 'bold 28px "JetBrains Mono", monospace';
+                sCtx.fillText('02 // HARDWARE & SYSTEMS ENGINEERING PROJECTS (CLICK CARD TO INSPECT)', contentX, 126);
+
+                sCtx.save();
+                sCtx.beginPath();
+                sCtx.rect(60, 148, 1160, 535);
+                sCtx.clip();
+
+                PORTFOLIO_DATA.projects.forEach((proj, idx) => {
+                    const cardY = 160 + idx * 175 - STATE.scrollOffset;
+                    const cardH = 156;
+                    sCtx.fillStyle = '#0d1e2e';
+                    sCtx.fillRect(contentX, cardY, 1110, cardH);
+                    sCtx.strokeStyle = '#38bdf8';
+                    sCtx.lineWidth = 2;
+                    sCtx.strokeRect(contentX, cardY, 1110, cardH);
+
+                    sCtx.fillStyle = '#38bdf8';
+                    sCtx.font = 'bold 17px "JetBrains Mono", monospace';
+                    sCtx.fillText(`[${proj.id}]`, contentX + 22, cardY + 34);
+
+                    sCtx.fillStyle = '#f8fafc';
+                    sCtx.font = 'bold 23px "Inter", sans-serif';
+                    sCtx.fillText(proj.title, contentX + 125, cardY + 35);
+
+                    sCtx.fillStyle = '#cbd5e1';
+                    sCtx.font = '18px "Inter", sans-serif';
+                    wrapText(sCtx, proj.summary, contentX + 22, cardY + 70, 920, 26);
+
+                    let tagX = contentX + 22;
+                    proj.tags.forEach(t => {
+                        sCtx.fillStyle = 'rgba(16, 185, 129, 0.18)';
+                        const tw = sCtx.measureText(t).width + 24;
+                        sCtx.fillRect(tagX, cardY + 114, tw, 28);
+                        sCtx.fillStyle = '#34d399';
+                        sCtx.font = 'bold 15px "JetBrains Mono", monospace';
+                        sCtx.fillText(t, tagX + 12, cardY + 133);
+                        tagX += tw + 12;
+                    });
+
+                    sCtx.fillStyle = '#10b981';
+                    sCtx.fillRect(contentX + 955, cardY + 52, 130, 46);
+                    sCtx.fillStyle = '#04120c';
+                    sCtx.font = 'bold 16px "JetBrains Mono", monospace';
+                    sCtx.fillText('INSPECT >', contentX + 975, cardY + 81);
+
+                    if (cardY + cardH > 148 && cardY < 683) {
+                        screenClickableRects.push({
+                            x: contentX,
+                            y: Math.max(148, cardY),
+                            w: 1110,
+                            h: Math.min(cardH, 683 - cardY),
+                            action: () => openDetailModal('PROJECT ARCHITECTURE // ' + proj.id, proj.title, proj.details, proj.tags)
+                        });
+                    }
+                });
+                sCtx.restore();
+
+            } else if (STATE.activeTab === 'RESEARCH') {
+                STATE.maxScroll = 140;
+                sCtx.fillStyle = '#34d399';
+                sCtx.font = 'bold 28px "JetBrains Mono", monospace';
+                sCtx.fillText('03 // RESEARCH MANUSCRIPTS IN SUBMISSION (CLICK TO READ ABSTRACT)', contentX, 126);
+
+                sCtx.save();
+                sCtx.beginPath();
+                sCtx.rect(60, 148, 1160, 535);
+                sCtx.clip();
+
+                PORTFOLIO_DATA.research.forEach((pub, idx) => {
+                    const py = 160 + idx * 185 - STATE.scrollOffset;
+                    const ph = 166;
+                    sCtx.fillStyle = '#0e1f2f';
+                    sCtx.fillRect(contentX, py, 1110, ph);
+                    sCtx.strokeStyle = '#34d399';
+                    sCtx.lineWidth = 2;
+                    sCtx.strokeRect(contentX, py, 1110, ph);
+
+                    sCtx.fillStyle = '#fbbf24';
+                    sCtx.font = 'bold 17px "JetBrains Mono", monospace';
+                    sCtx.fillText(`${pub.year}  •  ${pub.journal}`, contentX + 24, py + 34);
+
+                    sCtx.fillStyle = '#f8fafc';
+                    sCtx.font = 'bold 21px "Inter", sans-serif';
+                    sCtx.fillText(pub.title, contentX + 24, py + 68);
+
+                    sCtx.fillStyle = '#94a3b8';
+                    sCtx.font = '17px "Inter", sans-serif';
+                    wrapText(sCtx, pub.abstract, contentX + 24, py + 100, 1050, 24);
+
+                    if (py + ph > 148 && py < 683) {
+                        screenClickableRects.push({
+                            x: contentX,
+                            y: Math.max(148, py),
+                            w: 1110,
+                            h: Math.min(ph, 683 - py),
+                            action: () => openDetailModal(`${pub.journal} (${pub.year})`, pub.title, pub.abstract, ['Manuscript In Submission', 'Full Abstract'])
+                        });
+                    }
+                });
+                sCtx.restore();
+
+            } else if (STATE.activeTab === 'CONTACT') {
+                STATE.maxScroll = 0;
+                sCtx.fillStyle = '#34d399';
+                sCtx.font = 'bold 28px "JetBrains Mono", monospace';
+                sCtx.fillText('04 // DIRECT TELEMETRY & RESEARCH COLLABORATION', contentX, 126);
+
+                const channels = [
+                    { label: 'DIRECT EMAIL', val: PORTFOLIO_DATA.contact.email },
+                    { label: 'INSTITUTE', val: PORTFOLIO_DATA.contact.location },
+                    { label: 'PORTFOLIO / GITHUB', val: PORTFOLIO_DATA.contact.github },
+                    { label: 'GOOGLE SCHOLAR', val: PORTFOLIO_DATA.contact.scholar }
+                ];
+
+                channels.forEach((ch, idx) => {
+                    const cy = 175 + idx * 86;
+                    sCtx.fillStyle = '#0e1f2f';
+                    sCtx.fillRect(contentX, cy, 680, 68);
+                    sCtx.strokeStyle = '#38bdf8';
+                    sCtx.lineWidth = 1.5;
+                    sCtx.strokeRect(contentX, cy, 680, 68);
+
+                    sCtx.fillStyle = '#38bdf8';
+                    sCtx.font = 'bold 16px "JetBrains Mono", monospace';
+                    sCtx.fillText(ch.label, contentX + 22, cy + 27);
+
+                    sCtx.fillStyle = '#f8fafc';
+                    sCtx.font = '20px "JetBrains Mono", monospace';
+                    sCtx.fillText(ch.val, contentX + 22, cy + 53);
+                });
+
+                const btnX = 800, btnY = 175, btnW = 390, btnH = 326;
+                sCtx.fillStyle = 'rgba(16, 185, 129, 0.14)';
+                sCtx.fillRect(btnX, btnY, btnW, btnH);
+                sCtx.strokeStyle = '#10b981';
+                sCtx.lineWidth = 3;
+                sCtx.strokeRect(btnX, btnY, btnW, btnH);
+
+                sCtx.fillStyle = '#34d399';
+                sCtx.font = 'bold 24px "JetBrains Mono", monospace';
+                sCtx.fillText('TRANSMIT MESSAGE', btnX + 55, btnY + 75);
+
+                sCtx.fillStyle = '#cbd5e1';
+                sCtx.font = '18px "Inter", sans-serif';
+                wrapText(sCtx, 'Click here to open the direct lab uplink form and send a collaboration proposal or technical inquiry.', btnX + 35, btnY + 125, 320, 28);
+
+                sCtx.fillStyle = '#10b981';
+                sCtx.fillRect(btnX + 55, btnY + 235, 280, 54);
+                sCtx.fillStyle = '#04120c';
+                sCtx.font = 'bold 19px "JetBrains Mono", monospace';
+                sCtx.fillText('OPEN UPLINK FORM >', btnX + 82, btnY + 269);
+
+                screenClickableRects.push({
+                    x: btnX,
+                    y: btnY,
+                    w: btnW,
+                    h: btnH,
+                    action: () => openContactModal()
+                });
+            }
+
+            // Bottom Softkey Tabs Bar inside Scope Screen
+            const tabs = ['HOME', 'ABOUT', 'WORK', 'RESEARCH', 'CONTACT'];
+            const tabY = 720, tabH = 66, tabW = 232, gap = 14;
+            tabs.forEach((tabName, idx) => {
+                const tx = 36 + idx * (tabW + gap);
+                const isActive = STATE.activeTab === tabName;
+                sCtx.fillStyle = isActive ? '#10b981' : '#0f2133';
+                sCtx.fillRect(tx, tabY, tabW, tabH);
+                sCtx.strokeStyle = isActive ? '#6ee7b7' : '#264663';
+                sCtx.lineWidth = 2;
+                sCtx.strokeRect(tx, tabY, tabW, tabH);
+
+                sCtx.fillStyle = isActive ? '#04130d' : '#94a3b8';
+                sCtx.font = 'bold 16px "JetBrains Mono", monospace';
+                sCtx.fillText(`F${idx + 1}`, tx + 16, tabY + 26);
+
+                sCtx.fillStyle = isActive ? '#04130d' : '#f1f5f9';
+                sCtx.font = 'bold 21px "JetBrains Mono", monospace';
+                sCtx.fillText(tabName, tx + 16, tabY + 52);
+
+                screenClickableRects.push({
+                    x: tx,
+                    y: tabY,
+                    w: tabW,
+                    h: tabH,
+                    action: () => switchScopeTab(tabName)
+                });
+            });
+
+            scopeTexture.needsUpdate = true;
+        }
+
+        // Build 3D Oscilloscope Hardware Group
+        const scopeGroup = new THREE.Group();
+        scopeGroup.position.set(-0.2, 0.025, 0.15);
+        labSceneGroup.add(scopeGroup);
+
+        const scopeBody = new THREE.Mesh(new THREE.BoxGeometry(3.55, 2.05, 1.05), matChassisMetal);
+        scopeBody.position.set(0, 1.05, 0);
+        scopeBody.castShadow = true;
+        scopeBody.receiveShadow = true;
+        scopeGroup.add(scopeBody);
+
+        const frontZ = 0.53;
+        const scopeFrontPanel = new THREE.Mesh(new THREE.BoxGeometry(3.48, 1.98, 0.08), matDarkBezel);
+        scopeFrontPanel.position.set(0, 1.05, frontZ);
+        scopeGroup.add(scopeFrontPanel);
+
+        const screenFrame = new THREE.Mesh(
+            new THREE.BoxGeometry(2.48, 1.58, 0.06),
+            new THREE.MeshStandardMaterial({ color: 0x090d14, roughness: 0.3, metalness: 0.5 })
+        );
+        screenFrame.position.set(-0.42, 1.08, frontZ + 0.03);
+        scopeGroup.add(screenFrame);
+
+        const screenMesh = new THREE.Mesh(
+            new THREE.PlaneGeometry(2.38, 1.48),
+            new THREE.MeshBasicMaterial({ map: scopeTexture })
+        );
+        screenMesh.position.set(-0.42, 1.08, frontZ + 0.065);
+        screenMesh.userData = {
+            type: 'SCOPE_SCREEN',
+            name: 'Interactive Oscilloscope Display'
+        };
+        scopeGroup.add(screenMesh);
+        interactables.push(screenMesh);
+
+        const scopeGlassOverlay = new THREE.Mesh(
+            new THREE.PlaneGeometry(2.38, 1.48),
+            new THREE.MeshPhysicalMaterial({
+                color: 0xffffff,
+                transparent: true,
+                opacity: 0.04,
+                roughness: 0.08,
+                metalness: 0.05,
+                clearcoat: 1.0,
+                clearcoatRoughness: 0.08,
+                depthWrite: false
+            })
+        );
+        scopeGlassOverlay.position.set(-0.42, 1.08, frontZ + 0.068);
+        scopeGroup.add(scopeGlassOverlay);
+
+        [[-1.45, -0.38], [1.45, -0.38], [-1.45, 0.38], [1.45, 0.38]].forEach(([fx, fz]) => {
+            const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 0.05, 16), matKnobRubber);
+            foot.position.set(fx, 0.015, fz);
+            scopeGroup.add(foot);
+        });
+
+        // 5 Physical Softkey Buttons below Screen (F1..F5)
+        const softkeyTabs = ['HOME', 'ABOUT', 'WORK', 'RESEARCH', 'CONTACT'];
+        const softkeyMeshes = [];
+        softkeyTabs.forEach((tName, idx) => {
+            const kx = -1.36 + idx * 0.47;
+            const keyMesh = new THREE.Mesh(
+                new THREE.BoxGeometry(0.32, 0.075, 0.06),
+                new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.4, metalness: 0.3, emissive: 0x10b981, emissiveIntensity: 0 })
+            );
+            keyMesh.position.set(kx, 0.22, frontZ + 0.045);
+            keyMesh.userData = {
+                type: 'SOFTKEY',
+                tab: tName,
+                name: `Softkey F${idx + 1}: ${tName}`
+            };
+            scopeGroup.add(keyMesh);
+            interactables.push(keyMesh);
+            softkeyMeshes.push(keyMesh);
+        });
+
+        function addKnob(parent, x, y, z, radius, accentHex, label) {
+            const knobGroup = new THREE.Group();
+            knobGroup.position.set(x, y, z);
+
+            const base = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius * 1.08, 0.09, 24), matKnobRubber);
+            base.rotation.x = Math.PI / 2;
+            knobGroup.add(base);
+
+            const cap = new THREE.Mesh(
+                new THREE.CylinderGeometry(radius * 0.72, radius * 0.72, 0.095, 24),
+                new THREE.MeshStandardMaterial({ color: accentHex, roughness: 0.35, metalness: 0.3 })
+            );
+            cap.rotation.x = Math.PI / 2;
+            knobGroup.add(cap);
+
+            const indicator = new THREE.Mesh(
+                new THREE.BoxGeometry(radius * 0.16, radius * 0.42, 0.02),
+                new THREE.MeshBasicMaterial({ color: 0xf8fafc })
+            );
+            indicator.position.set(0, radius * 0.42, 0.052);
+            knobGroup.add(indicator);
+
+            knobGroup.userData = { type: 'KNOB', name: label };
+            base.userData = { type: 'KNOB', name: label };
+            cap.userData = { type: 'KNOB', name: label };
+            indicator.userData = { type: 'KNOB', name: label };
+            parent.add(knobGroup);
+            interactables.push(base, cap, indicator);
+            return knobGroup;
+        }
+
+        addKnob(scopeGroup, 1.12, 1.66, frontZ + 0.06, 0.11, 0x10b981, 'Vertical Scale (Drag Up/Down)');
+        addKnob(scopeGroup, 1.48, 1.66, frontZ + 0.06, 0.11, 0x38bdf8, 'Horizontal Timebase (Drag Up/Down)');
+        addKnob(scopeGroup, 1.12, 1.24, frontZ + 0.06, 0.085, 0xfbbf24, 'Trigger Level (Drag Up/Down)');
+        addKnob(scopeGroup, 1.48, 1.24, frontZ + 0.06, 0.085, 0x94a3b8, 'Waveform Selector Dial (Drag)');
+
+        const runBtn = new THREE.Mesh(
+            new THREE.BoxGeometry(0.26, 0.11, 0.06),
+            new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x10b981, emissiveIntensity: 0.65, roughness: 0.3 })
+        );
+        runBtn.position.set(1.30, 1.92, frontZ + 0.045);
+        runBtn.userData = { type: 'RUN_STOP', name: 'Toggle Oscilloscope RUN / STOP' };
+        scopeGroup.add(runBtn);
+        interactables.push(runBtn);
+
+        [0.98, 1.19, 1.40, 1.61].forEach((bx, idx) => {
+            const ringColors = [0xfbbf24, 0x10b981, 0x38bdf8, 0xf43f5e];
+            const ring = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.065, 0.065, 0.03, 20),
+                new THREE.MeshStandardMaterial({ color: ringColors[idx], roughness: 0.4 })
+            );
+            ring.rotation.x = Math.PI / 2;
+            ring.position.set(bx, 0.25, frontZ + 0.045);
+            scopeGroup.add(ring);
+
+            const bnc = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.11, 20), matChrome);
+            bnc.rotation.x = Math.PI / 2;
+            bnc.position.set(bx, 0.25, frontZ + 0.08);
+            scopeGroup.add(bnc);
+        });
+
+        // -------------------------------------------------------------------------
+        // 5B. ARBITRARY FUNCTION GENERATOR (Left Side of Workbench)
+        // -------------------------------------------------------------------------
+        const afgCanvas = document.createElement('canvas');
+        afgCanvas.width = 512;
+        afgCanvas.height = 256;
+        const aCtx = afgCanvas.getContext('2d');
+        const afgTexture = new THREE.CanvasTexture(afgCanvas);
+        afgTexture.colorSpace = THREE.SRGBColorSpace;
+
+        function renderAFGScreen(time) {
+            aCtx.fillStyle = '#091522';
+            aCtx.fillRect(0, 0, 512, 256);
+            aCtx.strokeStyle = '#38bdf8';
+            aCtx.lineWidth = 4;
+            aCtx.strokeRect(6, 6, 500, 244);
+
+            aCtx.fillStyle = '#38bdf8';
+            aCtx.font = 'bold 24px "JetBrains Mono", monospace';
+            aCtx.fillText(`CH1: ${STATE.waveform}`, 24, 46);
+
+            aCtx.fillStyle = '#fbbf24';
+            aCtx.font = 'bold 42px "JetBrains Mono", monospace';
+            aCtx.fillText(`${(7.80 * STATE.afgRate).toFixed(3)} GHz`, 24, 108);
+
+            aCtx.fillStyle = '#94a3b8';
+            aCtx.font = '22px "JetBrains Mono", monospace';
+            aCtx.fillText('Ampl: 3.30 Vpp   Load: 50Ω', 24, 152);
+
+            aCtx.strokeStyle = '#34d399';
+            aCtx.lineWidth = 4;
+            aCtx.beginPath();
+            for (let x = 24; x < 480; x += 4) {
+                const t = (x / 460) * Math.PI * 6 * STATE.afgRate - time * 5;
+                let y = Math.sin(t);
+                if (STATE.waveform === 'SQUARE') y = Math.sign(y);
+                if (STATE.waveform === 'AM_MOD') y = Math.sin(t * 3) * (0.5 + 0.5 * Math.sin(t * 0.5));
+                if (STATE.waveform === 'CHIRP') y = Math.sin(t * (0.5 + (x / 460) * 2.2));
+                const py = 205 - y * 26;
+                if (x === 24) aCtx.moveTo(x, py);
+                else aCtx.lineTo(x, py);
+            }
+            aCtx.stroke();
+            afgTexture.needsUpdate = true;
+        }
+
+        const afgGroup = new THREE.Group();
+        afgGroup.position.set(-2.75, 0.025, 0.42);
+        afgGroup.rotation.y = 0.24;
+        labSceneGroup.add(afgGroup);
+
+        const afgChassis = new THREE.Mesh(new THREE.BoxGeometry(1.65, 0.85, 1.15), matChassisMetal);
+        afgChassis.position.y = 0.425;
+        afgChassis.castShadow = true;
+        afgChassis.userData = { type: 'AFG_CLICK', name: 'Arbitrary Function Generator (Click to Cycle Waveform)' };
+        afgGroup.add(afgChassis);
+        interactables.push(afgChassis);
+
+        const afgBezel = new THREE.Mesh(new THREE.BoxGeometry(1.58, 0.78, 0.06), matDarkBezel);
+        afgBezel.position.set(0, 0.425, 0.58);
+        afgGroup.add(afgBezel);
+
+        const afgScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.96, 0.48), new THREE.MeshBasicMaterial({ map: afgTexture }));
+        afgScreen.position.set(-0.22, 0.44, 0.615);
+        afgScreen.userData = { type: 'AFG_CLICK', name: 'Arbitrary Function Generator (Click to Cycle Waveform)' };
+        afgGroup.add(afgScreen);
+        interactables.push(afgScreen);
+
+        addKnob(afgGroup, 0.52, 0.54, 0.62, 0.11, 0x38bdf8, 'AFG Frequency / Modulation Dial (Drag)');
+
+        // -------------------------------------------------------------------------
+        // 5C. TRIPLE-OUTPUT DC BENCH POWER SUPPLY (Right Side of Workbench)
+        // -------------------------------------------------------------------------
+        const psuCanvas = document.createElement('canvas');
+        psuCanvas.width = 512;
+        psuCanvas.height = 256;
+        const pCtx = psuCanvas.getContext('2d');
+        const psuTexture = new THREE.CanvasTexture(psuCanvas);
+        psuTexture.colorSpace = THREE.SRGBColorSpace;
+
+        function renderPSUScreen() {
+            pCtx.fillStyle = '#070d14';
+            pCtx.fillRect(0, 0, 512, 256);
+            pCtx.strokeStyle = STATE.psuEnabled ? '#10b981' : '#475569';
+            pCtx.lineWidth = 4;
+            pCtx.strokeRect(6, 6, 500, 244);
+
+            pCtx.fillStyle = STATE.psuEnabled ? '#34d399' : '#64748b';
+            pCtx.font = 'bold 48px "JetBrains Mono", monospace';
+            pCtx.fillText(STATE.psuEnabled ? '05.00 V' : '00.00 V', 28, 86);
+
+            pCtx.fillStyle = STATE.psuEnabled ? '#38bdf8' : '#64748b';
+            pCtx.fillText(STATE.psuEnabled ? '01.42 A' : '00.00 A', 28, 158);
+
+            pCtx.fillStyle = STATE.psuEnabled ? '#10b981' : '#ef4444';
+            pCtx.fillRect(310, 36, 165, 44);
+            pCtx.fillStyle = '#04100a';
+            pCtx.font = 'bold 22px "JetBrains Mono", monospace';
+            pCtx.fillText(STATE.psuEnabled ? 'OUT: ON' : 'OUT: OFF', 332, 65);
+
+            pCtx.fillStyle = '#94a3b8';
+            pCtx.font = '20px "JetBrains Mono", monospace';
+            pCtx.fillText('CH2: 3.30V / 0.45A  [CV]', 28, 220);
+            psuTexture.needsUpdate = true;
+        }
+        renderPSUScreen();
+
+        const psuGroup = new THREE.Group();
+        psuGroup.position.set(2.55, 0.025, 0.35);
+        psuGroup.rotation.y = -0.25;
+        labSceneGroup.add(psuGroup);
+
+        const psuChassis = new THREE.Mesh(new THREE.BoxGeometry(1.55, 0.92, 1.25), matChassisMetal);
+        psuChassis.position.y = 0.46;
+        psuChassis.castShadow = true;
+        psuChassis.userData = { type: 'PSU_TOGGLE', name: 'DC Bench Power Supply (Click to Toggle Output)' };
+        psuGroup.add(psuChassis);
+        interactables.push(psuChassis);
+
+        const psuBezel = new THREE.Mesh(new THREE.BoxGeometry(1.48, 0.85, 0.06), matDarkBezel);
+        psuBezel.position.set(0, 0.46, 0.63);
+        psuGroup.add(psuBezel);
+
+        const psuScreen = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 0.52), new THREE.MeshBasicMaterial({ map: psuTexture }));
+        psuScreen.position.set(0, 0.56, 0.665);
+        psuScreen.userData = { type: 'PSU_TOGGLE', name: 'DC Bench Power Supply (Click to Toggle Output)' };
+        psuGroup.add(psuScreen);
+        interactables.push(psuScreen);
+
+        // -------------------------------------------------------------------------
+        // 5D. PROTOTYPE RF PCB & COAXIAL PROBES
+        // -------------------------------------------------------------------------
+        const pcbGroup = new THREE.Group();
+        pcbGroup.position.set(0.35, 0.05, 1.15);
+        pcbGroup.rotation.y = -0.14;
+        labSceneGroup.add(pcbGroup);
+
+        const pcbBoard = new THREE.Mesh(
+            new THREE.BoxGeometry(1.05, 0.022, 0.72),
+            new THREE.MeshStandardMaterial({ color: 0x065f46, roughness: 0.32, metalness: 0.25 })
+        );
+        pcbBoard.castShadow = true;
+        pcbBoard.userData = { type: 'PCB_INSPECT', name: '7.8 GHz Varactor RIS Bias & RF Prototype PCB' };
+        pcbGroup.add(pcbBoard);
+        interactables.push(pcbBoard);
+
+        const rfIC = new THREE.Mesh(
+            new THREE.BoxGeometry(0.24, 0.03, 0.24),
+            new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.4 })
+        );
+        rfIC.position.set(-0.1, 0.024, 0);
+        pcbGroup.add(rfIC);
+
+        const pcbLedMat = new THREE.MeshStandardMaterial({
+            color: 0x10b981,
+            emissive: 0x10b981,
+            emissiveIntensity: 1.8
+        });
+        const pcbLed = new THREE.Mesh(new THREE.SphereGeometry(0.022, 12, 12), pcbLedMat);
+        pcbLed.position.set(0.38, 0.028, 0.22);
+        pcbGroup.add(pcbLed);
+
+        const coaxCurve1 = new THREE.CatmullRomCurve3([
+            new THREE.Vector3(0.78, 0.28, 0.76),
+            new THREE.Vector3(0.95, 0.14, 1.05),
+            new THREE.Vector3(0.65, 0.07, 1.25),
+            new THREE.Vector3(0.28, 0.07, 1.15)
+        ]);
+        const coax1 = new THREE.Mesh(
+            new THREE.TubeGeometry(coaxCurve1, 28, 0.016, 8, false),
+            new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6 })
+        );
+        labSceneGroup.add(coax1);
+
+        // -------------------------------------------------------------------------
+        // 5E. INTERACTIVE "HOBBIES & READING" BENCH CARD
+        // -------------------------------------------------------------------------
+        const hobbyCardCanvas = document.createElement('canvas');
+        hobbyCardCanvas.width = 512;
+        hobbyCardCanvas.height = 320;
+        const hcCtx = hobbyCardCanvas.getContext('2d');
+
+        hcCtx.fillStyle = '#1c120c';
+        hcCtx.fillRect(0, 0, 512, 320);
+        hcCtx.strokeStyle = '#d97706';
+        hcCtx.lineWidth = 10;
+        hcCtx.strokeRect(12, 12, 488, 296);
+
+        hcCtx.fillStyle = '#fbbf24';
+        hcCtx.font = 'bold 22px "JetBrains Mono", monospace';
+        hcCtx.fillText('OFF-DUTY // LOUNGE & GALLERY', 36, 62);
+
+        hcCtx.fillStyle = '#fef3c7';
+        hcCtx.font = 'bold 38px "Inter", sans-serif';
+        hcCtx.fillText('Hobbies & Study', 36, 122);
+
+        hcCtx.fillStyle = '#d6d3d1';
+        hcCtx.font = '21px "Inter", sans-serif';
+        hcCtx.fillText('• Poetry, Literature & Philosophy', 36, 174);
+        hcCtx.fillText('• Premkot & Mountain Gallery', 36, 210);
+
+        hcCtx.fillStyle = '#d97706';
+        hcCtx.fillRect(36, 242, 440, 46);
+        hcCtx.fillStyle = '#1c120c';
+        hcCtx.font = 'bold 20px "JetBrains Mono", monospace';
+        hcCtx.fillText('CLICK TO ENTER STUDY ROOM >', 62, 272);
+
+        const hobbyCardTex = new THREE.CanvasTexture(hobbyCardCanvas);
+        hobbyCardTex.colorSpace = THREE.SRGBColorSpace;
+
+        const hobbyCardGroup = new THREE.Group();
+        hobbyCardGroup.position.set(-1.55, 0.04, 1.32);
+        hobbyCardGroup.rotation.y = 0.28;
+        labSceneGroup.add(hobbyCardGroup);
+
+        const hobbyCardBase = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.04, 0.62), matAntiqueBrass);
+        hobbyCardBase.rotation.x = -0.35;
+        hobbyCardBase.position.y = 0.16;
+        hobbyCardBase.castShadow = true;
+        hobbyCardGroup.add(hobbyCardBase);
+
+        const hobbyCardFace = new THREE.Mesh(
+            new THREE.PlaneGeometry(0.90, 0.57),
+            new THREE.MeshBasicMaterial({ map: hobbyCardTex })
+        );
+        hobbyCardFace.rotation.x = -0.35;
+        hobbyCardFace.position.set(0, 0.17, 0.022);
+        hobbyCardFace.userData = { type: 'HOBBIES_CARD', name: 'Enter Mountain Study & Travel Gallery' };
+        hobbyCardBase.userData = { type: 'HOBBIES_CARD', name: 'Enter Mountain Study & Travel Gallery' };
+        hobbyCardGroup.add(hobbyCardFace);
+        interactables.push(hobbyCardFace, hobbyCardBase);
+
+        // =========================================================================
+        // 6. SCENE B: MOUNTAIN STUDY & TRAVEL GALLERY (hobbiesSceneGroup)
+        // =========================================================================
+        const hobbiesSceneGroup = new THREE.Group();
+        hobbiesSceneGroup.visible = false;
+        scene.add(hobbiesSceneGroup);
+
+        const studyTableTop = new THREE.Mesh(
+            new THREE.BoxGeometry(6.8, 0.20, 3.3),
+            new THREE.MeshStandardMaterial({ color: 0x4a2c18, roughness: 0.42, metalness: 0.08 })
+        );
+        studyTableTop.position.set(0, -0.10, 0.35);
+        studyTableTop.castShadow = true;
+        studyTableTop.receiveShadow = true;
+        hobbiesSceneGroup.add(studyTableTop);
+
+        [[-3.0, -1.0], [3.0, -1.0], [-3.0, 1.7], [3.0, 1.7]].forEach(([tx, tz]) => {
+            const tLeg = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.11, 0.07, 2.6, 16),
+                new THREE.MeshStandardMaterial({ color: 0x3b2110, roughness: 0.45 })
+            );
+            tLeg.position.set(tx, -1.48, tz);
+            hobbiesSceneGroup.add(tLeg);
+        });
+
+        const rugCanvas = document.createElement('canvas');
+        rugCanvas.width = 512;
+        rugCanvas.height = 512;
+        const rCtx = rugCanvas.getContext('2d');
+        rCtx.fillStyle = '#5c1919';
+        rCtx.fillRect(0, 0, 512, 512);
+        rCtx.strokeStyle = '#d97706';
+        rCtx.lineWidth = 18;
+        rCtx.strokeRect(24, 24, 464, 464);
+        rCtx.strokeStyle = '#1e3a8a';
+        rCtx.lineWidth = 10;
+        rCtx.strokeRect(48, 48, 416, 416);
+        const rugTex = new THREE.CanvasTexture(rugCanvas);
+        rugTex.colorSpace = THREE.SRGBColorSpace;
+
+        const studyRug = new THREE.Mesh(
+            new THREE.PlaneGeometry(9.5, 6.8),
+            new THREE.MeshStandardMaterial({ map: rugTex, roughness: 0.92 })
+        );
+        studyRug.rotation.x = -Math.PI / 2;
+        studyRug.position.set(0, -2.72, 1.1);
+        hobbiesSceneGroup.add(studyRug);
+
+        const chairGroup = new THREE.Group();
+        chairGroup.position.set(-2.95, -2.72, 1.95);
+        chairGroup.rotation.y = 0.65;
+        hobbiesSceneGroup.add(chairGroup);
+
+        const matLeather = new THREE.MeshStandardMaterial({ color: 0x5c2d16, roughness: 0.46, metalness: 0.06 });
+        const chairSeat = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.24, 1.40), matLeather);
+        chairSeat.position.y = 1.15;
+        chairSeat.castShadow = true;
+        chairGroup.add(chairSeat);
+
+        const chairBack = new THREE.Mesh(new THREE.BoxGeometry(1.45, 1.35, 0.24), matLeather);
+        chairBack.position.set(0, 1.85, 0.58);
+        chairBack.rotation.x = -0.14;
+        chairBack.castShadow = true;
+        chairGroup.add(chairBack);
+
+        [[-0.62, -0.58], [0.62, -0.58], [-0.62, 0.58], [0.62, 0.58]].forEach(([cx, cz]) => {
+            const cLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.04, 1.1, 12), matBenchWood);
+            cLeg.position.set(cx, 0.55, cz);
+            chairGroup.add(cLeg);
+        });
+
+        const lampGroup = new THREE.Group();
+        lampGroup.position.set(-2.25, 0.0, 0.15);
+        hobbiesSceneGroup.add(lampGroup);
+
+        const lampBase = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 0.08, 24), matAntiqueBrass);
+        lampBase.position.y = 0.04;
+        lampGroup.add(lampBase);
+
+        const lampStem = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.035, 0.78, 16), matAntiqueBrass);
+        lampStem.position.y = 0.44;
+        lampGroup.add(lampStem);
+
+        const lampShade = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.18, 0.18, 0.52, 20, 1, false, 0, Math.PI),
+            new THREE.MeshStandardMaterial({
+                color: 0x059669,
+                emissive: 0x047857,
+                emissiveIntensity: 0.75,
+                roughness: 0.18
+            })
+        );
+        lampShade.rotation.z = Math.PI / 2;
+        lampShade.rotation.y = Math.PI / 2;
+        lampShade.position.set(0, 0.84, 0.05);
+        lampGroup.add(lampShade);
+
+        const astroGroup = new THREE.Group();
+        astroGroup.position.set(-1.35, 0.0, -0.35);
+        hobbiesSceneGroup.add(astroGroup);
+
+        const astroBase = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.24, 0.07, 24), matAntiqueBrass);
+        astroBase.position.y = 0.035;
+        astroGroup.add(astroBase);
+
+        const astroStand = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, 0.35, 12), matAntiqueBrass);
+        astroStand.position.y = 0.21;
+        astroGroup.add(astroStand);
+
+        const astroRings = new THREE.Group();
+        astroRings.position.y = 0.56;
+        astroGroup.add(astroRings);
+
+        [0.24, 0.19, 0.14].forEach((rad, rIdx) => {
+            const ring = new THREE.Mesh(new THREE.TorusGeometry(rad, 0.012, 12, 36), matAntiqueBrass);
+            ring.rotation.set(rIdx * 0.6, rIdx * 0.8, 0);
+            astroRings.add(ring);
+        });
+
+        // Interactive Hardcover Books (Poetry, Philosophy, Literature, Stray Reflections)
+        function createBookCoverTexture(book) {
+            const bCanvas = document.createElement('canvas');
+            bCanvas.width = 512;
+            bCanvas.height = 680;
+            const bCtx = bCanvas.getContext('2d');
+
+            bCtx.fillStyle = book.color;
+            bCtx.fillRect(0, 0, 512, 680);
+
+            bCtx.strokeStyle = book.accent;
+            bCtx.lineWidth = 10;
+            bCtx.strokeRect(24, 24, 464, 632);
+
+            bCtx.fillStyle = book.accent;
+            bCtx.font = 'bold 26px "JetBrains Mono", monospace';
+            bCtx.fillText(book.category, 54, 92);
+
+            bCtx.fillStyle = '#fef3c7';
+            bCtx.font = 'bold 38px Georgia, serif';
+            wrapText(bCtx, book.title, 54, 175, 400, 48);
+
+            bCtx.fillStyle = book.accent;
+            bCtx.font = 'italic 24px Georgia, serif';
+            wrapText(bCtx, book.author, 54, 470, 400, 32);
+
+            bCtx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+            bCtx.font = 'bold 18px "JetBrains Mono", monospace';
+            bCtx.fillText('CLICK TO READ EXCERPT >', 54, 615);
+
+            const tex = new THREE.CanvasTexture(bCanvas);
+            tex.colorSpace = THREE.SRGBColorSpace;
+            return tex;
+        }
+
+        const bookPositions = [
+            { x: -0.95, z: 0.45, ry: 0.14 },
+            { x: -0.22, z: 0.52, ry: 0.04 },
+            { x: 0.52, z: 0.48, ry: -0.06 },
+            { x: 1.25, z: 0.35, ry: -0.18 }
+        ];
+
+        PORTFOLIO_DATA.hobbies.forEach((book, idx) => {
+            const pos = bookPositions[idx];
+            const bGroup = new THREE.Group();
+            bGroup.position.set(pos.x, 0.055, pos.z);
+            bGroup.rotation.y = pos.ry;
+            hobbiesSceneGroup.add(bGroup);
+
+            const coverTex = createBookCoverTexture(book);
+            const coverMesh = new THREE.Mesh(
+                new THREE.BoxGeometry(0.62, 0.10, 0.90),
+                [
+                    new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.85 }),
+                    new THREE.MeshStandardMaterial({ color: book.color, roughness: 0.55 }),
+                    new THREE.MeshStandardMaterial({ map: coverTex, roughness: 0.48 }),
+                    new THREE.MeshStandardMaterial({ color: book.color, roughness: 0.55 }),
+                    new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.85 }),
+                    new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.85 })
+                ]
+            );
+            coverMesh.castShadow = true;
+            coverMesh.userData = {
+                type: 'BOOK_ITEM',
+                book: book,
+                name: `${book.category}: ${book.title}`
+            };
+            bGroup.add(coverMesh);
+            interactables.push(coverMesh);
+        });
+
+        // Ceramic Tea Cup & Rising Steam Wisps on Study Table
+        const cupMesh = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.15, 0.11, 0.22, 24),
+            new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.22 })
+        );
+        cupMesh.position.set(2.15, 0.11, 0.85);
+        cupMesh.castShadow = true;
+        hobbiesSceneGroup.add(cupMesh);
+
+        const teaLiquid = new THREE.Mesh(
+            new THREE.CircleGeometry(0.135, 20),
+            new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.15 })
+        );
+        teaLiquid.rotation.x = -Math.PI / 2;
+        teaLiquid.position.set(2.15, 0.215, 0.85);
+        hobbiesSceneGroup.add(teaLiquid);
+
+        const steamWisps = [];
+        for (let s = 0; s < 5; s++) {
+            const wisp = new THREE.Mesh(
+                new THREE.SphereGeometry(0.032, 8, 8),
+                new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.22, depthWrite: false })
+            );
+            wisp.position.set(2.15 + (s - 2) * 0.015, 0.28 + s * 0.09, 0.85);
+            hobbiesSceneGroup.add(wisp);
+            steamWisps.push({ mesh: wisp, offset: s * 1.25 });
+        }
+
+        // Return-to-Lab Desk Placard on Right Edge of Study Table
+        const returnCardCanvas = document.createElement('canvas');
+        returnCardCanvas.width = 512;
+        returnCardCanvas.height = 320;
+        const retCtx = returnCardCanvas.getContext('2d');
+        retCtx.fillStyle = '#0c1824';
+        retCtx.fillRect(0, 0, 512, 320);
+        retCtx.strokeStyle = '#10b981';
+        retCtx.lineWidth = 10;
+        retCtx.strokeRect(12, 12, 488, 296);
+        retCtx.fillStyle = '#34d399';
+        retCtx.font = 'bold 22px "JetBrains Mono", monospace';
+        retCtx.fillText('STATION 04 // WORKBENCH', 36, 64);
+        retCtx.fillStyle = '#f8fafc';
+        retCtx.font = 'bold 38px "Inter", sans-serif';
+        retCtx.fillText('Return to RF Lab', 36, 124);
+        retCtx.fillStyle = '#94a3b8';
+        retCtx.font = '21px "Inter", sans-serif';
+        retCtx.fillText('Inspect Oscilloscope, Signal', 36, 174);
+        retCtx.fillText('Generator & Research Papers', 36, 206);
+        retCtx.fillStyle = '#10b981';
+        retCtx.fillRect(36, 240, 440, 48);
+        retCtx.fillStyle = '#04120c';
+        retCtx.font = 'bold 20px "JetBrains Mono", monospace';
+        retCtx.fillText('< BACK TO OSCILLOSCOPE', 78, 271);
+
+        const returnCardTex = new THREE.CanvasTexture(returnCardCanvas);
+        returnCardTex.colorSpace = THREE.SRGBColorSpace;
+
+        const returnCardGroup = new THREE.Group();
+        returnCardGroup.position.set(2.45, 0.02, -0.25);
+        returnCardGroup.rotation.y = -0.35;
+        hobbiesSceneGroup.add(returnCardGroup);
+
+        const returnBase = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.04, 0.62), matAntiqueBrass);
+        returnBase.rotation.x = -0.35;
+        returnBase.position.y = 0.16;
+        returnCardGroup.add(returnBase);
+
+        const returnFace = new THREE.Mesh(
+            new THREE.PlaneGeometry(0.90, 0.57),
+            new THREE.MeshBasicMaterial({ map: returnCardTex })
+        );
+        returnFace.rotation.x = -0.35;
+        returnFace.position.set(0, 0.17, 0.022);
+        returnFace.userData = { type: 'RETURN_LAB', name: 'Return to RF & Electronics Lab' };
+        returnBase.userData = { type: 'RETURN_LAB', name: 'Return to RF & Electronics Lab' };
+        returnCardGroup.add(returnFace);
+        interactables.push(returnFace, returnBase);
+
+        // -------------------------------------------------------------------------
+        // 6B. TRAVEL & ADVENTURE GALLERY WALL (Left Wall in Mountain Study)
+        // -------------------------------------------------------------------------
+        function createExpeditionFallbackTexture(exp) {
+            const eCanvas = document.createElement('canvas');
+            eCanvas.width = 640;
+            eCanvas.height = 480;
+            const eCtx = eCanvas.getContext('2d');
+
+            const grad = eCtx.createLinearGradient(0, 0, 0, 320);
+            grad.addColorStop(0, exp.palette[0]);
+            grad.addColorStop(1, exp.palette[2]);
+            eCtx.fillStyle = grad;
+            eCtx.fillRect(0, 0, 640, 480);
+
+            eCtx.fillStyle = exp.palette[1];
+            eCtx.beginPath();
+            eCtx.moveTo(0, 360);
+            eCtx.lineTo(140, 170);
+            eCtx.lineTo(290, 290);
+            eCtx.lineTo(440, 140);
+            eCtx.lineTo(640, 330);
+            eCtx.lineTo(640, 480);
+            eCtx.lineTo(0, 480);
+            eCtx.closePath();
+            eCtx.fill();
+
+            eCtx.fillStyle = 'rgba(10, 16, 24, 0.78)';
+            eCtx.fillRect(0, 385, 640, 95);
+
+            eCtx.fillStyle = '#fbbf24';
+            eCtx.font = 'bold 18px "JetBrains Mono", monospace';
+            eCtx.fillText(exp.location, 24, 420);
+
+            eCtx.fillStyle = '#f8fafc';
+            eCtx.font = 'bold 24px "Inter", sans-serif';
+            eCtx.fillText(exp.title, 24, 454);
+
+            const tex = new THREE.CanvasTexture(eCanvas);
+            tex.colorSpace = THREE.SRGBColorSpace;
+            return tex;
+        }
+
+        const galleryBannerCanvas = document.createElement('canvas');
+        galleryBannerCanvas.width = 1024;
+        galleryBannerCanvas.height = 180;
+        const gbCtx = galleryBannerCanvas.getContext('2d');
+        gbCtx.fillStyle = 'rgba(22, 13, 8, 0.88)';
+        gbCtx.fillRect(0, 0, 1024, 180);
+        gbCtx.strokeStyle = '#d97706';
+        gbCtx.lineWidth = 6;
+        gbCtx.strokeRect(8, 8, 1008, 164);
+        gbCtx.fillStyle = '#fbbf24';
+        gbCtx.font = 'bold 26px "JetBrains Mono", monospace';
+        gbCtx.fillText('EXPEDITION ARCHIVE // TRAVEL & ADVENTURE LOGS', 46, 68);
+        gbCtx.fillStyle = '#e7e5e4';
+        gbCtx.font = '24px "Inter", sans-serif';
+        gbCtx.fillText('Click any framed photograph on the timber wall to inspect route notes & gallery', 46, 124);
+
+        const galleryBannerTex = new THREE.CanvasTexture(galleryBannerCanvas);
+        galleryBannerTex.colorSpace = THREE.SRGBColorSpace;
+
+        const galleryBanner = new THREE.Mesh(
+            new THREE.PlaneGeometry(4.8, 0.85),
+            new THREE.MeshBasicMaterial({ map: galleryBannerTex })
+        );
+        galleryBanner.position.set(-7.36, 3.25, 0.85);
+        galleryBanner.rotation.y = Math.PI / 2;
+        hobbiesSceneGroup.add(galleryBanner);
+
+        const texLoader = new THREE.TextureLoader();
+        texLoader.setCrossOrigin('anonymous');
+
+        const frameCoords = [
+            { y: 2.05, z: -0.55 },
+            { y: 2.05, z: 2.25 },
+            { y: 0.35, z: -0.55 },
+            { y: 0.35, z: 2.25 }
+        ];
+
+        const lazyPhotoLoads = [];
+        PORTFOLIO_DATA.expeditions.forEach((exp, idx) => {
+            const fc = frameCoords[idx];
+            const fGroup = new THREE.Group();
+            fGroup.position.set(-7.34, fc.y, fc.z);
+            fGroup.rotation.y = Math.PI / 2;
+            hobbiesSceneGroup.add(fGroup);
+
+            const outerFrame = new THREE.Mesh(
+                new THREE.BoxGeometry(2.15, 1.48, 0.09),
+                new THREE.MeshStandardMaterial({ color: 0x2b170c, roughness: 0.45 })
+            );
+            outerFrame.castShadow = true;
+            fGroup.add(outerFrame);
+
+            const brassTrim = new THREE.Mesh(new THREE.BoxGeometry(1.96, 1.30, 0.10), matAntiqueBrass);
+            fGroup.add(brassTrim);
+
+            const fallbackTex = createExpeditionFallbackTexture(exp);
+            const photoMat = new THREE.MeshBasicMaterial({ map: fallbackTex });
+
+            lazyPhotoLoads.push(() => texLoader.load(
+                exp.imageUrl,
+                (loadedTex) => {
+                    loadedTex.colorSpace = THREE.SRGBColorSpace;
+                    loadedTex.anisotropy = 4;
+                    photoMat.map = loadedTex;
+                    photoMat.needsUpdate = true;
+                },
+                undefined,
+                () => {}
+            ));
+
+            const photoPlane = new THREE.Mesh(new THREE.PlaneGeometry(1.86, 1.20), photoMat);
+            photoPlane.position.z = 0.055;
+            photoPlane.userData = {
+                type: 'EXPEDITION_PHOTO',
+                expedition: exp,
+                name: `Expedition Photo: ${exp.title}`
+            };
+            outerFrame.userData = {
+                type: 'EXPEDITION_PHOTO',
+                expedition: exp,
+                name: `Expedition Photo: ${exp.title}`
+            };
+            fGroup.add(photoPlane);
+            interactables.push(photoPlane, outerFrame);
+
+            const sconce = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.06, 0.14), matAntiqueBrass);
+            sconce.position.set(0, 0.82, 0.12);
+            fGroup.add(sconce);
+        });
+
+        // =========================================================================
+        // 7. SCENE SWITCHING, MODALS, RAYCASTING & HUD INTERACTIONS
+        // =========================================================================
+        const modal = document.getElementById('detail-modal');
+        const modalTag = document.getElementById('modal-tag');
+        const modalBody = document.getElementById('modal-body');
+
+        function showModal() {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.getElementById('modal-close').focus({ preventScroll: true });
+        }
+
+        function closeDetailModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('modal-close').addEventListener('click', closeDetailModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeDetailModal();
+        });
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeDetailModal();
+        });
+
+        function openDetailModal(tag, title, description, badges = []) {
+            modalTag.textContent = tag;
+            const badgeHtml = badges.map(b =>
+                `<span class="px-2.5 py-1 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 mono text-xs">${b}</span>`
+            ).join('');
+            modalBody.innerHTML = `
+                <h3 class="text-xl font-bold text-white">${title}</h3>
+                <p class="text-slate-300 leading-relaxed">${description}</p>
+                <div class="flex flex-wrap gap-2 pt-2">${badgeHtml}</div>
+            `;
+            showModal();
+        }
+
+        function openExpeditionModal(exp) {
+            modalTag.textContent = `${exp.date} // ${exp.location}`;
+            const photos = exp.gallery && exp.gallery.length
+                ? exp.gallery
+                : [{ src: exp.imageUrl, caption: exp.title }];
+            const isLocalAsset = photos[0].src.startsWith('assets/');
+
+            const thumbsHtml = photos.length > 1
+                ? `<div class="grid grid-cols-4 gap-2 my-3">${photos.map((ph, i) => `
+                    <button type="button" data-gal-idx="${i}" class="gal-thumb relative rounded-lg overflow-hidden border-2 ${i === 0 ? 'border-amber-400' : 'border-slate-700'} bg-slate-800 h-14 focus:outline-none">
+                        <img src="${ph.src}" alt="${ph.caption}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover" />
+                        <div style="display:none" class="w-full h-full items-center justify-center mono text-[10px] text-amber-300 px-1 text-center">PHOTO 0${i + 1}</div>
+                    </button>`).join('')}</div>`
+                : '';
+
+            const localLoaderHtml = isLocalAsset
+                ? `<div id="local-photo-bar" class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-xs">
+                    <span class="mono text-[11px] text-amber-200/90">Folder path: <code>assets/premkot-1.jpg … 4.jpg</code></span>
+                    <label class="cursor-pointer px-2.5 py-1 rounded bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-200 mono text-[11px]">
+                        Preview Photos From PC
+                        <input id="local-photo-input" type="file" accept="image/*" multiple class="hidden" />
+                    </label>
+                   </div>`
+                : '';
+
+            modalBody.innerHTML = `
+                <div class="relative rounded-xl overflow-hidden border border-amber-500/30 bg-slate-900 mb-2">
+                    <img id="exp-main-img" src="${photos[0].src}" alt="${exp.title}" onerror="this.style.display='none';document.getElementById('exp-img-fallback').style.display='flex'" class="w-full max-h-72 object-cover" />
+                    <div id="exp-img-fallback" style="display:none" class="w-full h-56 flex-col items-center justify-center p-6 text-center bg-slate-900">
+                        <div class="mono text-xs text-amber-400 mb-2">Photo not found - keep premkot-1.jpg … 4.jpg in the same folder as index.html</div>
+                        <div class="text-slate-400 text-xs max-w-md">File names are case-sensitive on GitHub Pages.</div>
+                    </div>
+                    <div id="exp-main-cap" class="px-3 py-1.5 bg-slate-950/85 text-amber-200/90 mono text-[11px]">${photos[0].caption}</div>
+                </div>
+                ${thumbsHtml}
+                <h3 class="text-xl font-bold text-amber-200">${exp.title}</h3>
+                <p class="text-slate-300 leading-relaxed">${exp.story}</p>
+                ${localLoaderHtml}
+            `;
+            showModal();
+
+            function selectPhoto(idx) {
+                const chosen = photos[idx];
+                const mainImg = document.getElementById('exp-main-img');
+                const mainFallback = document.getElementById('exp-img-fallback');
+                const mainCap = document.getElementById('exp-main-cap');
+                if (mainImg && chosen) {
+                    if (mainFallback) mainFallback.style.display = 'none';
+                    mainImg.style.display = 'block';
+                    mainImg.src = chosen.src;
+                    mainCap.textContent = chosen.caption;
+                }
+                modalBody.querySelectorAll('.gal-thumb').forEach((b, bIdx) => {
+                    b.classList.toggle('border-amber-400', bIdx === idx);
+                    b.classList.toggle('border-slate-700', bIdx !== idx);
+                });
+            }
+
+            modalBody.querySelectorAll('.gal-thumb').forEach((btn) => {
+                btn.addEventListener('click', () => selectPhoto(Number(btn.dataset.galIdx)));
+            });
+
+            const fileInput = document.getElementById('local-photo-input');
+            if (fileInput) {
+                fileInput.addEventListener('change', (ev) => {
+                    const files = Array.from(ev.target.files || []).slice(0, 4);
+                    if (!files.length) return;
+                    files.forEach((file, idx) => {
+                        const blobUrl = URL.createObjectURL(file);
+                        photos[idx].src = blobUrl;
+                        const thumbBtn = modalBody.querySelectorAll('.gal-thumb')[idx];
+                        if (thumbBtn) {
+                            const imgEl = thumbBtn.querySelector('img');
+                            const phEl = thumbBtn.querySelector('div');
+                            imgEl.src = blobUrl;
+                            imgEl.style.display = 'block';
+                            if (phEl) phEl.style.display = 'none';
+                        }
+                    });
+                    selectPhoto(0);
+                });
+            }
+        }
+
+        function openBookModal(book) {
+            modalTag.textContent = `READING ROOM // ${book.category}`;
+            modalBody.innerHTML = `
+                <h3 class="text-xl font-bold text-amber-200">${book.title}</h3>
+                <div class="mono text-xs text-amber-400">By ${book.author}</div>
+                <blockquote class="border-l-2 border-amber-400 pl-3 my-2 italic text-amber-200/90">${book.quote}</blockquote>
+                <p class="text-slate-300 leading-relaxed">${book.notes}</p>
+            `;
+            showModal();
+        }
+
+        function openContactModal() {
+            modalTag.textContent = 'DIRECT TELEMETRY // LAB UPLINK';
+            modalBody.innerHTML = `
+                <h3 class="text-xl font-bold text-white">Transmit Message to Badar e Alam</h3>
+                <p class="text-slate-400 text-xs">Messages are routed directly to <span class="text-emerald-300 mono">${PORTFOLIO_DATA.contact.email}</span>.</p>
+                <form id="uplink-form" class="space-y-3 pt-2">
+                    <input name="name" type="text" required placeholder="Your Name / Institution" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 text-xs mono focus:border-emerald-400 focus:outline-none" />
+                    <input name="email" type="email" required placeholder="Return Email Address" class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 text-xs mono focus:border-emerald-400 focus:outline-none" />
+                    <textarea name="message" rows="3" required placeholder="Message / Technical Collaboration Details..." class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-slate-200 text-xs mono focus:border-emerald-400 focus:outline-none"></textarea>
+                    <div class="flex items-center justify-between pt-2">
+                        <a href="mailto:${PORTFOLIO_DATA.contact.email}" class="mono text-xs text-sky-300 underline">Or open mail client (${PORTFOLIO_DATA.contact.email})</a>
+                        <button id="uplink-submit-btn" type="submit" class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold mono text-xs">SEND UPLINK &gt;</button>
+                    </div>
+                </form>
+            `;
+            showModal();
+            const form = document.getElementById('uplink-form');
+            const submitBtn = document.getElementById('uplink-submit-btn');
+            if (form) {
+                form.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const fd = new FormData(form);
+                    const senderName = String(fd.get('name') || '').trim();
+                    const senderEmail = String(fd.get('email') || '').trim();
+                    const msgText = String(fd.get('message') || '').trim();
+
+                    if (submitBtn) {
+                        submitBtn.disabled = true;
+                        submitBtn.textContent = 'TRANSMITTING...';
+                    }
+
+                    try {
+                        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(PORTFOLIO_DATA.contact.email)}`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Accept': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                name: senderName,
+                                email: senderEmail,
+                                _replyto: senderEmail,
+                                _subject: `RF Lab Portfolio Inquiry from ${senderName}`,
+                                message: msgText
+                            })
+                        });
+                        if (!res.ok) throw new Error('Relay unavailable');
+                        modalBody.innerHTML = `
+                            <div class="p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 mono text-xs space-y-2">
+                                <div>[ACK] TELEMETRY PACKET DELIVERED TO ${PORTFOLIO_DATA.contact.email}</div>
+                                <div class="text-slate-300">Thank you, ${senderName}. Your message has been transmitted directly to Badar e Alam.</div>
+                            </div>
+                        `;
+                    } catch (_) {
+                        const mailtoUrl = `mailto:${PORTFOLIO_DATA.contact.email}?subject=${encodeURIComponent('RF Lab Portfolio Inquiry from ' + senderName)}&body=${encodeURIComponent(`From: ${senderName} (${senderEmail})\n\n${msgText}`)}`;
+                        window.location.href = mailtoUrl;
+                        modalBody.innerHTML = `
+                            <div class="p-4 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-200 mono text-xs space-y-2">
+                                <div>[MAIL CLIENT LAUNCHED]</div>
+                                <div class="text-slate-300">Opened your default email client addressed to <span class="text-emerald-300">${PORTFOLIO_DATA.contact.email}</span> so your message can be sent immediately.</div>
+                            </div>
+                        `;
+                    }
+                });
+            }
+        }
+
+        // =========================================================================
+        // 8. CAMERA MODES, STUDY TRANSITIONS & HUD CONTROLS
+        // =========================================================================
+        let photosLoaded = false;
+        const btnCamOverview = document.getElementById('btn-cam-overview');
+        const btnCamScope = document.getElementById('btn-cam-scope');
+        const btnCamHobbies = document.getElementById('btn-cam-hobbies');
+        const btnCamTravel = document.getElementById('btn-cam-travel');
+        const scopeTabsBar = document.getElementById('scope-tabs-bar');
+        const statusSubtext = document.getElementById('status-subtext');
+
+        function updateStatusText() {
+            if (!statusSubtext) return;
+            if (STATE.hobbiesActive) {
+                statusSubtext.textContent = 'STUDY & EXPEDITION ARCHIVE • CLICK BOOKS OR WALL PHOTOS';
+            } else {
+                statusSubtext.textContent = `CH1: ${(7.80 * STATE.afgRate).toFixed(2)} GHz (${STATE.waveform}) • PAGE: ${STATE.activeTab} • CLICK SCOPE OR DRAG KNOBS`;
+            }
+        }
+
+        function setCameraMode(mode) {
+            STATE.cameraMode = mode;
+            const inStudy = mode === 'HOBBIES' || mode === 'TRAVEL';
+            STATE.hobbiesActive = inStudy;
+
+            labSceneGroup.visible = !inStudy;
+            hobbiesSceneGroup.visible = inStudy;
+            deskLampLight.intensity = inStudy ? 1.8 : 5.5;
+            studyLampGlow.intensity = inStudy ? 3.2 : 0.0;
+            scopeScreenGlow.intensity = inStudy ? 0.0 : 0.65;
+
+            if (inStudy && !photosLoaded) {
+                photosLoaded = true;
+                lazyPhotoLoads.forEach((fn) => fn());
+            }
+
+            [btnCamOverview, btnCamScope, btnCamHobbies, btnCamTravel].forEach((b) => b && b.classList.remove('active'));
+            if (mode === 'OVERVIEW') btnCamOverview.classList.add('active');
+            if (mode === 'SCOPE' || mode === 'SCOPE_READ') btnCamScope.classList.add('active');
+            if (mode === 'HOBBIES') btnCamHobbies.classList.add('active');
+            if (mode === 'TRAVEL') btnCamTravel.classList.add('active');
+
+            if (btnCamTravel) btnCamTravel.classList.toggle('hidden', !inStudy);
+            if (scopeTabsBar) scopeTabsBar.style.opacity = inStudy ? '0.35' : '1';
+
+            const preset = CAM_PRESETS[mode] || CAM_PRESETS.OVERVIEW;
+            desiredCamPos.copy(preset.pos);
+            desiredTarget.copy(preset.target);
+            isAutoTransitioning = true;
+            requestShadowUpdate();
+            updateStatusText();
+        }
+
+        function switchScopeTab(tabName) {
+            STATE.activeTab = tabName;
+            STATE.scrollOffset = 0;
+            setCameraMode(tabName === 'HOME' ? 'SCOPE' : 'SCOPE_READ');
+            document.querySelectorAll('.tab-btn').forEach((btn) => {
+                btn.classList.toggle('active', btn.dataset.tab === tabName);
+            });
+            softkeyMeshes.forEach((m) => {
+                m.material.emissiveIntensity = m.userData.tab === tabName ? 0.75 : 0.0;
+            });
+            renderOscilloscopeScreen(performance.now() * 0.001);
+            updateStatusText();
+            playClickTone(520);
+        }
+
+        btnCamOverview.addEventListener('click', () => { setCameraMode('OVERVIEW'); playClickTone(440); });
+        btnCamScope.addEventListener('click', () => { setCameraMode('SCOPE'); playClickTone(520); });
+        btnCamHobbies.addEventListener('click', () => { setCameraMode('HOBBIES'); playClickTone(390); });
+        btnCamTravel.addEventListener('click', () => { setCameraMode('TRAVEL'); playClickTone(460); });
+
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+            btn.addEventListener('click', () => switchScopeTab(btn.dataset.tab));
+        });
+
+        function cycleWaveform() {
+            const idx = (STATE.waveforms.indexOf(STATE.waveform) + 1) % STATE.waveforms.length;
+            STATE.waveform = STATE.waveforms[idx];
+            const lbl = document.getElementById('waveform-label');
+            if (lbl) lbl.textContent = STATE.waveform;
+            renderOscilloscopeScreen(performance.now() * 0.001);
+            renderAFGScreen(performance.now() * 0.001);
+            updateStatusText();
+            playClickTone(620);
+        }
+        document.getElementById('btn-waveform').addEventListener('click', cycleWaveform);
+
+        // Sky Mood Toggle (Alpine Day / Sunset Dusk)
+        let targetSkyT = 0;
+        let currentSkyT = 0;
+        const skyDay = { top: new THREE.Color(0x2563eb), hor: new THREE.Color(0xbae6fd), sun: new THREE.Color(0xfffbeb), fog: new THREE.Color(0x9bc5e4), sunInt: 2.6, ambInt: 0.85 };
+        const skyDusk = { top: new THREE.Color(0x1e1b4b), hor: new THREE.Color(0xf97316), sun: new THREE.Color(0xfbbf24), fog: new THREE.Color(0x7c2d12), sunInt: 1.4, ambInt: 0.55 };
+
+        document.getElementById('btn-sky-mood').addEventListener('click', () => {
+            STATE.skyMood = STATE.skyMood === 'DAY' ? 'DUSK' : 'DAY';
+            targetSkyT = STATE.skyMood === 'DUSK' ? 1 : 0;
+            const lbl = document.getElementById('sky-label');
+            if (lbl) lbl.textContent = STATE.skyMood === 'DUSK' ? 'MOUNTAIN DUSK' : 'ALPINE DAY';
+            playClickTone(360);
+        });
+
+        // Weather Snow Toggle
+        let snowEnabled = false;
+        const snowCount = 560;
+        const snowGeom = new THREE.BufferGeometry();
+        const snowPos = new Float32Array(snowCount * 3);
+        for (let i = 0; i < snowCount; i++) {
+            snowPos[i * 3] = (Math.random() - 0.5) * 80;
+            snowPos[i * 3 + 1] = Math.random() * 24 - 4;
+            snowPos[i * 3 + 2] = -8 - Math.random() * 45;
+        }
+        snowGeom.setAttribute('position', new THREE.BufferAttribute(snowPos, 3));
+        const snowPoints = new THREE.Points(
+            snowGeom,
+            new THREE.PointsMaterial({ color: 0xffffff, size: 0.3, transparent: true, opacity: 0.85, depthWrite: false })
+        );
+        snowPoints.visible = false;
+        scene.add(snowPoints);
+
+        document.getElementById('btn-weather').addEventListener('click', (e) => {
+            snowEnabled = !snowEnabled;
+            snowPoints.visible = snowEnabled;
+            e.target.textContent = snowEnabled ? 'WX: SNOW' : 'WX: CLEAR';
+            playClickTone(480);
+        });
+
+        // Procedural Web Audio Synthesizer (No External Sound URLs)
+        let audioCtx = null;
+        let soundOn = false;
+        function playClickTone(freq = 500) {
+            if (!soundOn) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.035, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.06);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.065);
+            } catch (_) {}
+        }
+
+        document.getElementById('btn-sound').addEventListener('click', (e) => {
+            soundOn = !soundOn;
+            e.target.textContent = soundOn ? 'SOUND: ON' : 'SOUND: OFF';
+            if (soundOn) playClickTone(660);
+            setAmbience(soundOn);
+        });
+
+        let ambGain = null;
+        function setAmbience(on) {
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (!ambGain) {
+                    ambGain = audioCtx.createGain(); ambGain.gain.value = 0; ambGain.connect(audioCtx.destination);
+                    const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * 2, audioCtx.sampleRate);
+                    const d = buf.getChannelData(0);
+                    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+                    const n = audioCtx.createBufferSource(); n.buffer = buf; n.loop = true;
+                    const lp = audioCtx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 380;
+                    const g = audioCtx.createGain(); g.gain.value = 0.05;
+                    n.connect(lp); lp.connect(g); g.connect(ambGain); n.start();
+                    const lfo = audioCtx.createOscillator(); lfo.frequency.value = 0.12;
+                    const lg = audioCtx.createGain(); lg.gain.value = 140; lfo.connect(lg); lg.connect(lp.frequency); lfo.start();
+                    const h = audioCtx.createOscillator(); h.frequency.value = 100;
+                    const hg = audioCtx.createGain(); hg.gain.value = 0.006; h.connect(hg); hg.connect(ambGain); h.start();
+                }
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                ambGain.gain.setTargetAtTime(on ? 0.6 : 0, audioCtx.currentTime, 0.1);
+            } catch (_) {}
+        }
+
+        // =========================================================================
+        // 9. RAYCASTING, KNOB DRAGGING, SCROLLING & SOARING BIRDS
+        // =========================================================================
+        const raycaster = new THREE.Raycaster();
+        const pointer = new THREE.Vector2();
+        const tooltip = document.getElementById('tooltip');
+        let hoveredObj = null;
+        let draggingKnob = null;
+        let dragStartY = 0;
+        let pointerDownPos = { x: 0, y: 0 };
+
+        function updatePointerNDC(clientX, clientY) {
+            pointer.x = (clientX / window.innerWidth) * 2 - 1;
+            pointer.y = -(clientY / window.innerHeight) * 2 + 1;
+        }
+
+        function getActiveInteractables() {
+            return interactables.filter((obj) => {
+                let p = obj;
+                while (p) {
+                    if (p.visible === false) return false;
+                    p = p.parent;
+                }
+                return true;
+            });
+        }
+
+        window.addEventListener('pointermove', (e) => {
+            if (window.__textViewOpen) return;
+            if (draggingKnob) {
+                const dy = dragStartY - e.clientY;
+                dragStartY = e.clientY;
+                const label = draggingKnob.userData.name || '';
+                if (label.includes('Vertical')) {
+                    STATE.amp = Math.min(1.6, Math.max(0.4, STATE.amp + dy * 0.006));
+                } else if (label.includes('Horizontal')) {
+                    STATE.tdiv = Math.min(2.2, Math.max(0.5, STATE.tdiv + dy * 0.007));
+                } else if (label.includes('Trigger')) {
+                    STATE.trig = Math.min(60, Math.max(-60, STATE.trig + dy * 0.4));
+                } else if (label.includes('AFG')) {
+                    STATE.afgRate = Math.min(1.8, Math.max(0.5, STATE.afgRate + dy * 0.005));
+                    updateStatusText();
+                } else if (Math.abs(dy) > 6) {
+                    cycleWaveform();
+                }
+                if (draggingKnob.parent) draggingKnob.parent.rotation.z += dy * 0.04;
+                renderOscilloscopeScreen(performance.now() * 0.001);
+                return;
+            }
+
+            updatePointerNDC(e.clientX, e.clientY);
+            raycaster.setFromCamera(pointer, camera);
+            const hits = raycaster.intersectObjects(getActiveInteractables(), false);
+            if (hits.length > 0) {
+                hoveredObj = hits[0].object;
+                document.body.style.cursor = hoveredObj.userData.type === 'KNOB' ? 'ns-resize' : 'pointer';
+                tooltip.textContent = hoveredObj.userData.name || 'Inspect';
+                tooltip.style.left = `${Math.min(window.innerWidth - 220, e.clientX + 14)}px`;
+                tooltip.style.top = `${Math.max(12, e.clientY - 32)}px`;
+                tooltip.style.opacity = '1';
+            } else {
+                hoveredObj = null;
+                document.body.style.cursor = 'grab';
+                tooltip.style.opacity = '0';
+            }
+        });
+
+        window.addEventListener('pointerdown', (e) => {
+            if (window.__textViewOpen || e.target !== renderer.domElement) return;
+            isAutoTransitioning = false;
+            pointerDownPos = { x: e.clientX, y: e.clientY };
+            updatePointerNDC(e.clientX, e.clientY);
+            raycaster.setFromCamera(pointer, camera);
+            const hits = raycaster.intersectObjects(getActiveInteractables(), false);
+            if (hits.length > 0 && hits[0].object.userData.type === 'KNOB') {
+                draggingKnob = hits[0].object;
+                dragStartY = e.clientY;
+                controls.enabled = false;
+            }
+        });
+
+        window.addEventListener('pointerup', (e) => {
+            if (draggingKnob) {
+                draggingKnob = null;
+                controls.enabled = true;
+                return;
+            }
+            if (window.__textViewOpen || e.target !== renderer.domElement) return;
+            const moveDist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+            if (moveDist > 6) return;
+
+            updatePointerNDC(e.clientX, e.clientY);
+            raycaster.setFromCamera(pointer, camera);
+            const hits = raycaster.intersectObjects(getActiveInteractables(), false);
+            if (!hits.length) return;
+
+            const hit = hits[0];
+            const data = hit.object.userData;
+
+            if (data.type === 'SCOPE_SCREEN') {
+                if (STATE.cameraMode === 'OVERVIEW') setCameraMode('SCOPE');
+                if (hit.uv) {
+                    const cx = hit.uv.x * 1280;
+                    const cy = (1 - hit.uv.y) * 800;
+                    for (const r of screenClickableRects) {
+                        if (cx >= r.x && cx <= r.x + r.w && cy >= r.y && cy <= r.y + r.h) {
+                            r.action();
+                            playClickTone(560);
+                            return;
+                        }
+                    }
+                }
+            } else if (data.type === 'SOFTKEY') {
+                switchScopeTab(data.tab);
+            } else if (data.type === 'RUN_STOP') {
+                STATE.scopeRunning = !STATE.scopeRunning;
+                runBtn.material.color.setHex(STATE.scopeRunning ? 0x10b981 : 0xf59e0b);
+                runBtn.material.emissive.setHex(STATE.scopeRunning ? 0x10b981 : 0xf59e0b);
+                renderOscilloscopeScreen(performance.now() * 0.001);
+                playClickTone(440);
+            } else if (data.type === 'AFG_CLICK') {
+                cycleWaveform();
+            } else if (data.type === 'PSU_TOGGLE') {
+                STATE.psuEnabled = !STATE.psuEnabled;
+                pcbLedMat.emissiveIntensity = STATE.psuEnabled ? 1.8 : 0.05;
+                renderPSUScreen();
+                renderOscilloscopeScreen(performance.now() * 0.001);
+                playClickTone(STATE.psuEnabled ? 680 : 320);
+            } else if (data.type === 'PCB_INSPECT') {
+                openDetailModal(
+                    'HARDWARE PROTOTYPE // 7.8 GHz RIS BIAS BOARD',
+                    PORTFOLIO_DATA.projects[0].title,
+                    PORTFOLIO_DATA.projects[0].details,
+                    PORTFOLIO_DATA.projects[0].tags
+                );
+                playClickTone(540);
+            } else if (data.type === 'HOBBIES_CARD') {
+                setCameraMode('HOBBIES');
+                playClickTone(420);
+            } else if (data.type === 'RETURN_LAB') {
+                setCameraMode('OVERVIEW');
+                playClickTone(500);
+            } else if (data.type === 'BOOK_ITEM') {
+                openBookModal(data.book);
+                playClickTone(480);
+            } else if (data.type === 'EXPEDITION_PHOTO') {
+                openExpeditionModal(data.expedition);
+                playClickTone(520);
+            }
+        });
+
+        window.addEventListener('wheel', (e) => {
+            if (window.__textViewOpen || !modal.classList.contains('hidden')) return;
+            if (hoveredObj && hoveredObj.userData.type === 'SCOPE_SCREEN' && STATE.maxScroll > 0) {
+                STATE.scrollOffset = Math.min(STATE.maxScroll, Math.max(0, STATE.scrollOffset + e.deltaY * 0.45));
+                renderOscilloscopeScreen(performance.now() * 0.001);
+            } else {
+                isAutoTransitioning = false;
+            }
+        }, { passive: true });
+
+        // Live FFT Spectrum Inset on Oscilloscope Home Screen
+        function drawSpectrum(time) {
+            if (STATE.activeTab !== 'HOME') return;
+            const sx = 850, sy = 326, sw = 360, sh = 210;
+            sCtx.fillStyle = 'rgba(10, 22, 34, 0.76)';
+            sCtx.fillRect(sx, sy, sw, sh);
+            sCtx.strokeStyle = 'rgba(56, 189, 248, 0.32)';
+            sCtx.lineWidth = 1.5;
+            sCtx.strokeRect(sx, sy, sw, sh);
+
+            sCtx.fillStyle = '#38bdf8';
+            sCtx.font = 'bold 14px "JetBrains Mono", monospace';
+            sCtx.fillText('LIVE FFT SPECTRUM (0–12 GHz)', sx + 16, sy + 24);
+
+            sCtx.beginPath();
+            sCtx.strokeStyle = '#fbbf24';
+            sCtx.lineWidth = 2.2;
+            const peakNorm = Math.min(0.90, Math.max(0.12, 0.65 * STATE.afgRate));
+            for (let px = 0; px <= sw - 32; px += 4) {
+                const u = px / (sw - 32);
+                const dist = Math.abs(u - peakNorm);
+                const lobe = Math.exp(-(dist * dist) / 0.0022) * 125 * STATE.amp;
+                const side = Math.exp(-(dist * dist) / 0.02) * 24 * Math.cos(dist * 75);
+                const noise = (Math.sin(u * 110 + time * 11) + Math.cos(u * 180 - time * 7)) * 3.5;
+                const val = Math.max(4, lobe + side + noise + 10);
+                const py = sy + sh - 16 - val;
+                if (px === 0) sCtx.moveTo(sx + 16 + px, py);
+                else sCtx.lineTo(sx + 16 + px, py);
+            }
+            sCtx.stroke();
+        }
+
+        // Sculpted Gull-Wing Mountain Birds Outside Window
+        const birds = [];
+        const birdMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.75, side: THREE.DoubleSide });
+        const wingShape = new THREE.Shape();
+        wingShape.moveTo(0, 0);
+        wingShape.quadraticCurveTo(0.28, 0.14, 0.62, 0.06);
+        wingShape.quadraticCurveTo(0.32, -0.05, 0, -0.08);
+        const wingGeom = new THREE.ShapeGeometry(wingShape);
+        wingGeom.rotateX(-Math.PI / 2);
+
+        for (let b = 0; b < 6; b++) {
+            const bg = new THREE.Group();
+            const body = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.28, 6), birdMat);
+            body.rotation.x = Math.PI / 2;
+            bg.add(body);
+
+            const pl = new THREE.Mesh(wingGeom, birdMat);
+            const pr = new THREE.Mesh(wingGeom, birdMat);
+            pr.scale.x = -1;
+            bg.add(pl, pr);
+
+            bg.position.set(-45 - b * 14, 11 + (b % 3) * 3.5, -55 - b * 9);
+            scene.add(bg);
+            birds.push({ group: bg, pl, pr, speed: 3.2 + (b % 3) * 0.65, phase: b * 1.4 });
+        }
+
+        // =========================================================================
+        // 10. ANIMATION LOOP, QUALITY ADAPTATION & RESIZE
+        // =========================================================================
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            composer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+
+        // ---- Realism pass (guarded so it can never stop the scene from loading) ----
+        try {
+            const aoCanvas = document.createElement('canvas');
+            aoCanvas.width = aoCanvas.height = 128;
+            const aoCtx = aoCanvas.getContext('2d');
+            const aoGrad = aoCtx.createRadialGradient(64, 64, 6, 64, 64, 64);
+            aoGrad.addColorStop(0, 'rgba(0,0,0,0.85)');
+            aoGrad.addColorStop(0.55, 'rgba(0,0,0,0.35)');
+            aoGrad.addColorStop(1, 'rgba(0,0,0,0)');
+            aoCtx.fillStyle = aoGrad;
+            aoCtx.fillRect(0, 0, 128, 128);
+            const aoMat = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(aoCanvas), transparent: true, opacity: 0.6,
+                depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, fog: false });
+            [[scopeBody, 1.22, 1.55], [afgChassis, 1.25, 1.5], [psuChassis, 1.25, 1.5], [pcbBoard, 1.3, 1.5]].forEach(([mesh, kx, kz]) => {
+                const p = mesh.geometry.parameters;
+                const blob = new THREE.Mesh(new THREE.PlaneGeometry(p.width * kx, p.depth * kz), aoMat);
+                blob.rotation.x = -Math.PI / 2;
+                blob.position.set(mesh.position.x, 0.004, mesh.position.z);
+                blob.renderOrder = 1;
+                mesh.parent.add(blob);
+            });
+
+            matChassisMetal.bumpMap = createNoiseBumpTexture(0x808080, 46, 256);
+            matChassisMetal.bumpScale = 0.02;
+            const woodRelief = agedWoodWallTex.clone();
+            woodRelief.repeat.set(2, 1);
+            woodRelief.needsUpdate = true;
+            matBenchWood.bumpMap = woodRelief;
+            matBenchWood.bumpScale = 0.02;
+
+            const gm = scopeGlassOverlay.material;
+            const base = Math.round((gm.roughness ?? 0.1) * 255);
+            const c = document.createElement('canvas');
+            c.width = c.height = 256;
+            const x = c.getContext('2d');
+            x.fillStyle = `rgb(${base},${base},${base})`;
+            x.fillRect(0, 0, 256, 256);
+            for (let i = 0; i < 26; i++) {
+                const px = Math.random() * 256, py = Math.random() * 256, r = 10 + Math.random() * 34;
+                const g = x.createRadialGradient(px, py, 0, px, py, r);
+                const v = Math.min(255, base + 40 + Math.random() * 70);
+                g.addColorStop(0, `rgba(${v},${v},${v},0.55)`);
+                g.addColorStop(1, `rgba(${v},${v},${v},0)`);
+                x.fillStyle = g;
+                x.fillRect(px - r, py - r, r * 2, r * 2);
+            }
+            gm.roughnessMap = new THREE.CanvasTexture(c);
+            gm.roughness = 1.0;
+            gm.needsUpdate = true;
+
+            const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+            scene.traverse((o) => {
+                const mats = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
+                mats.forEach((mm) => ['map', 'bumpMap', 'roughnessMap'].forEach((k) => {
+                    if (mm[k] && mm[k].anisotropy < aniso) { mm[k].anisotropy = aniso; mm[k].needsUpdate = true; }
+                }));
+            });
+        } catch (err) { console.warn('Realism pass skipped:', err); }
+
+        let lastFrameTime = performance.now();
+        let lastScopeDraw = 0;
+        let fpsFrames = 0;
+        let fpsAccum = 0;
+
+        const calmMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function animate(now) {
+            requestAnimationFrame(animate);
+            if (window.__textViewOpen) return;
+
+            const dt = Math.min(0.05, (now - lastFrameTime) * 0.001);
+            lastFrameTime = now;
+            const elapsed = now * 0.001;
+
+            // Adaptive DPR / Bloom Tiering
+            fpsFrames++;
+            fpsAccum += dt;
+            if (fpsAccum >= 2.0) {
+                const avgFps = fpsFrames / fpsAccum;
+                if (avgFps < 36 && qualityTier < QUALITY_TIERS.length - 1) {
+                    qualityTier++;
+                    renderer.setPixelRatio(QUALITY_TIERS[qualityTier].dpr);
+                    bloomPass.enabled = QUALITY_TIERS[qualityTier].bloom;
+                }
+                fpsFrames = 0;
+                fpsAccum = 0;
+            }
+
+            if (isAutoTransitioning) {
+                camera.position.lerp(desiredCamPos, 1 - Math.exp(-5.5 * dt));
+                controls.target.lerp(desiredTarget, 1 - Math.exp(-5.5 * dt));
+                if (camera.position.distanceTo(desiredCamPos) < 0.01) isAutoTransitioning = false;
+            }
+            controls.update();
+
+            // Smooth Day/Dusk Sky Interpolation
+            if (Math.abs(currentSkyT - targetSkyT) > 0.002) {
+                currentSkyT += (targetSkyT - currentSkyT) * Math.min(1, dt * 2.2);
+                skyUniforms.topColor.value.copy(skyDay.top).lerp(skyDusk.top, currentSkyT);
+                skyUniforms.horizonColor.value.copy(skyDay.hor).lerp(skyDusk.hor, currentSkyT);
+                skyUniforms.sunColor.value.copy(skyDay.sun).lerp(skyDusk.sun, currentSkyT);
+                scene.fog.color.copy(skyDay.fog).lerp(skyDusk.fog, currentSkyT);
+                scene.background.copy(scene.fog.color);
+                sunLight.intensity = THREE.MathUtils.lerp(skyDay.sunInt, skyDusk.sunInt, currentSkyT);
+                ambientLight.intensity = THREE.MathUtils.lerp(skyDay.ambInt, skyDusk.ambInt, currentSkyT);
+                sunLight.position.set(28, 36, -65).lerp(new THREE.Vector3(-34, 14, -75), currentSkyT);
+                skyUniforms.sunDirection.value.copy(sunLight.position).normalize();
+                sunLight.color.set('#fff4e0').lerp(new THREE.Color('#fdba74'), currentSkyT);
+                deskLampLight.intensity = 5.5 + 3 * currentSkyT;
+                sunBeamMat.color.set('#fffbeb').lerp(new THREE.Color('#fdba74'), currentSkyT);
+                cloudMat.color.set('#ffffff').lerp(new THREE.Color('#fed7aa'), currentSkyT);
+                requestShadowUpdate();
+            }
+
+            // Animate Clouds, Birds & Optional Snow
+            clouds.forEach((c) => {
+                c.mesh.position.x += c.speed * dt;
+                if (c.mesh.position.x > 140) c.mesh.position.x = -140;
+            });
+
+            birds.forEach((b) => {
+                b.group.position.x += b.speed * dt;
+                b.group.position.y += Math.sin(elapsed * 1.4 + b.phase) * 0.25 * dt;
+                if (b.group.position.x > 65) b.group.position.x = -65;
+                const cycle = (elapsed * 3.8 + b.phase) % (Math.PI * 2);
+                const flap = cycle < Math.PI * 1.35 ? Math.sin(cycle * 2.2) * 0.48 : 0.14;
+                b.pl.rotation.z = flap;
+                b.pr.rotation.z = -flap;
+            });
+
+            if (!calmMotion) {
+                const dp = dustGeom.attributes.position.array;
+                for (let i = 0; i < dustCount; i++) {
+                    const k = i * 3;
+                    dp[k] += Math.sin(elapsed * 0.35 + i * 1.7) * 0.06 * dt + 0.015 * dt;
+                    dp[k + 1] += (0.05 + (i % 5) * 0.018) * dt;
+                    dp[k + 2] += Math.cos(elapsed * 0.3 + i * 2.3) * 0.05 * dt;
+                    if (dp[k + 1] > 4.5) { dp[k + 1] = -1.5; dp[k] = (Math.random() - 0.5) * 14; }
+                    if (dp[k] > 7) dp[k] = -7;
+                    if (dp[k + 2] > 4.2) dp[k + 2] = -4.8; else if (dp[k + 2] < -4.8) dp[k + 2] = 4.2;
+                }
+                dustGeom.attributes.position.needsUpdate = true;
+                dustMotes.material.opacity = 0.4 + 0.12 * Math.sin(elapsed * 1.3);
+            }
+
+            if (snowEnabled) {
+                const arr = snowPoints.geometry.attributes.position.array;
+                for (let i = 0; i < snowCount; i++) {
+                    arr[i * 3 + 1] -= (1.6 + (i % 7) * 0.55) * dt;
+                    arr[i * 3] += (Math.sin(elapsed * 0.8 + i) * 0.6 + Math.sin(elapsed * 0.25) * 0.9) * dt;
+                    if (arr[i * 3 + 1] < -5) { arr[i * 3 + 1] = 19; arr[i * 3] = (Math.random() - 0.5) * 80; }
+                    if (arr[i * 3] > 40) arr[i * 3] = -40; else if (arr[i * 3] < -40) arr[i * 3] = 40;
+                }
+                snowPoints.geometry.attributes.position.needsUpdate = true;
+            }
+
+            if (STATE.hobbiesActive) {
+                astroRings.rotation.y += 0.35 * dt;
+                steamWisps.forEach((w) => {
+                    const t = (elapsed * 0.7 + w.offset) % 1;
+                    w.mesh.position.y = 0.26 + t * 0.45;
+                    w.mesh.material.opacity = (1 - t) * 0.24;
+                });
+            } else {
+                const interval = STATE.activeTab === 'HOME' ? 16 : 45;
+                if (now - lastScopeDraw >= interval) {
+                    lastScopeDraw = now;
+                    renderOscilloscopeScreen(elapsed);
+                    renderAFGScreen(elapsed);
+                }
+            }
+
+            if (!STATE.hobbiesActive) {
+                if (STATE.psuEnabled) pcbLedMat.emissiveIntensity = 1.4 + 0.5 * Math.sin(elapsed * 5);
+                if (STATE.scopeRunning) runBtn.material.emissiveIntensity = 0.65 + 0.18 * Math.sin(elapsed * 3);
+            }
+
+            if (shadowRefresh > 0) {
+                renderer.shadowMap.needsUpdate = true;
+                shadowRefresh--;
+            }
+
+            filmPass.uniforms.time.value = elapsed;
+            composer.render();
+        }
+
+        function startLab() {
+            renderOscilloscopeScreen(0);
+            renderAFGScreen(0);
+            window.__labReady = true;
+            const loader = document.getElementById('loader');
+            if (loader) {
+                loader.style.opacity = '0';
+                setTimeout(() => loader.remove(), 700);
+            }
+            requestAnimationFrame(animate);
+        }
+
+        startLab();
+    </script>
+</body>
+</html>
