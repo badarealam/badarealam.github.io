@@ -59,6 +59,50 @@
             pointer-events: none;
             transition: opacity 0.15s ease, transform 0.15s ease;
         }
+        /* Clean Edge-Docked Single-Column HUD Layout */
+        #hud-left-rail {
+            position: fixed;
+            left: 10px;
+            top: 52%;
+            transform: translateY(-50%);
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        #hud-right-rail {
+            position: fixed;
+            right: 10px;
+            top: 52%;
+            transform: translateY(-50%);
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        #hud-left-rail .rail-group,
+        #hud-right-rail .rail-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        @media (max-width: 767px) {
+            #hud-left-rail {
+                left: 6px;
+                top: 56%;
+                gap: 6px;
+            }
+            #hud-right-rail {
+                right: 6px;
+                top: 56%;
+                gap: 6px;
+            }
+            #hud-left-rail .hud-btn,
+            #hud-right-rail .hud-btn {
+                padding: 5px 8px;
+                font-size: 10px;
+            }
+        }
         ::-webkit-scrollbar {
             width: 6px;
         }
@@ -166,14 +210,14 @@
     <noscript><div style="position:fixed;inset:0;z-index:70;background:#090d12;color:#cbd5e1;padding:40px;font-family:sans-serif">This portfolio is an interactive 3D experience and needs JavaScript. Please enable it and reload.</div></noscript>
 
     <!-- Top Left Status Badge -->
-    <div class="fixed top-4 left-4 z-20 flex items-center gap-3 hud-pill px-4 py-2.5 rounded-xl">
+    <div class="fixed top-4 left-4 z-20 flex items-center gap-2.5 hud-pill px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl max-w-[calc(100vw-2rem)]">
         <span class="relative flex h-2.5 w-2.5">
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
         </span>
         <div>
-            <div class="mono text-xs font-bold tracking-wider text-slate-100">BADAR E ALAM // RF & METASURFACES LAB</div>
-            <div id="status-subtext" class="mono text-[10px] text-emerald-400">CH1: 5.80 GHz • TRIG'D • CLICK SCOPE TO INTERACT</div>
+            <div class="mono text-[11px] sm:text-xs font-bold tracking-wider text-slate-100">BADAR E ALAM // RF & METASURFACES LAB</div>
+            <div id="status-subtext" class="mono text-[9px] sm:text-[10px] text-emerald-400">CH1: 5.80 GHz • TRIG'D • CLICK SCOPE TO INTERACT</div>
         </div>
     </div>
 
@@ -187,10 +231,10 @@
     </div>
 
     <!-- Responsive Top-Right Utility Controls (Weather, Ambient Audio, Accessible Text View) -->
-    <div class="fixed z-20 top-[84px] right-4 md:top-[68px] flex items-center gap-2">
-        <button id="btn-weather" type="button" class="hud-pill hud-btn px-3 py-1.5 rounded-lg text-[11px] mono text-slate-300">WX: CLEAR</button>
-        <button id="btn-sound" type="button" class="hud-pill hud-btn px-3 py-1.5 rounded-lg text-[11px] mono text-slate-300">SOUND: OFF</button>
-        <button id="btn-textview" type="button" class="hud-pill hud-btn px-3 py-1.5 rounded-lg text-[11px] mono text-slate-300" aria-haspopup="dialog">TEXT VIEW</button>
+    <div class="fixed z-20 top-[68px] right-4 flex items-center gap-1.5 sm:gap-2">
+        <button id="btn-weather" type="button" class="hud-pill hud-btn px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg text-[10px] sm:text-[11px] mono text-slate-300">WX: CLEAR</button>
+        <button id="btn-sound" type="button" class="hud-pill hud-btn px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg text-[10px] sm:text-[11px] mono text-slate-300">SOUND: OFF</button>
+        <button id="btn-textview" type="button" class="hud-pill hud-btn px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg text-[10px] sm:text-[11px] mono text-slate-300" aria-haspopup="dialog">TEXT VIEW</button>
     </div>
 
     <!-- Plain-text version (also the fallback when WebGL / the CDN is unavailable) -->
@@ -201,47 +245,45 @@
         Inspect Instrument
     </div>
 
-    <!-- Bottom Interactive HUD Navigation Bar -->
-    <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-20 w-[95vw] max-w-5xl">
-        <div class="hud-pill rounded-2xl p-2 flex flex-wrap items-center justify-between gap-2">
-            <!-- Camera / Scene Mode Switcher -->
-            <div class="flex items-center gap-1.5 bg-slate-900/70 p-1 rounded-xl border border-slate-800">
-                <button id="btn-cam-overview" class="hud-btn active px-3 py-1.5 rounded-lg text-xs font-medium mono flex items-center gap-1.5 border border-transparent">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                    RF Lab
-                </button>
-                <button id="btn-cam-scope" class="hud-btn px-3 py-1.5 rounded-lg text-xs font-medium mono flex items-center gap-1.5 border border-transparent">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                    Focus Scope
-                </button>
-                <button id="btn-cam-hobbies" class="hud-btn px-3 py-1.5 rounded-lg text-xs font-medium mono flex items-center gap-1.5 border border-transparent text-amber-300">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-                    Hobbies Study
-                </button>
-                <button id="btn-cam-travel" class="hud-btn hidden px-3 py-1.5 rounded-lg text-xs font-medium mono flex items-center gap-1.5 border border-transparent text-emerald-300">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                    Travel Wall
-                </button>
-            </div>
+    <!-- Left Side Rail: Single-Column Camera Views & Lab Environment Controls -->
+    <div id="hud-left-rail">
+        <div class="hud-pill rounded-2xl p-1.5 rail-group">
+            <button id="btn-cam-overview" class="hud-btn active px-2.5 py-1.5 rounded-xl text-[11px] font-medium mono flex items-center gap-1.5 border border-transparent whitespace-nowrap">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                <span>RF Lab</span>
+            </button>
+            <button id="btn-cam-scope" class="hud-btn px-2.5 py-1.5 rounded-xl text-[11px] font-medium mono flex items-center gap-1.5 border border-transparent whitespace-nowrap">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                <span>Scope</span>
+            </button>
+            <button id="btn-cam-hobbies" class="hud-btn px-2.5 py-1.5 rounded-xl text-[11px] font-medium mono flex items-center gap-1.5 border border-transparent text-amber-300 whitespace-nowrap">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                <span>Study</span>
+            </button>
+            <button id="btn-cam-travel" class="hud-btn hidden px-2.5 py-1.5 rounded-xl text-[11px] font-medium mono flex items-center gap-1.5 border border-transparent text-emerald-300 whitespace-nowrap">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                <span>Wall</span>
+            </button>
+        </div>
 
-            <!-- Oscilloscope Page Softkey Shortcuts -->
-            <div id="scope-tabs-bar" class="flex items-center gap-1 overflow-x-auto transition-opacity">
-                <button data-tab="HOME" class="tab-btn hud-btn active px-3 py-1.5 rounded-lg text-xs font-medium mono border border-transparent">F1:HOME</button>
-                <button data-tab="ABOUT" class="tab-btn hud-btn px-3 py-1.5 rounded-lg text-xs font-medium mono border border-transparent">F2:ABOUT</button>
-                <button data-tab="WORK" class="tab-btn hud-btn px-3 py-1.5 rounded-lg text-xs font-medium mono border border-transparent">F3:WORK</button>
-                <button data-tab="RESEARCH" class="tab-btn hud-btn px-3 py-1.5 rounded-lg text-xs font-medium mono border border-transparent">F4:RESEARCH</button>
-                <button data-tab="CONTACT" class="tab-btn hud-btn px-3 py-1.5 rounded-lg text-xs font-medium mono border border-transparent">F5:CONTACT</button>
-            </div>
+        <div class="hud-pill rounded-2xl p-1.5 rail-group">
+            <button id="btn-waveform" class="hud-btn px-2.5 py-1.5 rounded-xl text-[10px] sm:text-[11px] font-medium mono text-amber-300 border border-amber-500/30 bg-amber-500/10 whitespace-nowrap text-left">
+                SIG: <span id="waveform-label">SINE</span>
+            </button>
+            <button id="btn-sky-mood" class="hud-btn px-2.5 py-1.5 rounded-xl text-[10px] sm:text-[11px] font-medium mono text-sky-300 border border-sky-500/30 bg-sky-500/10 whitespace-nowrap text-left">
+                SKY: <span id="sky-label">DAY</span>
+            </button>
+        </div>
+    </div>
 
-            <!-- Quick Instrument & Environment Controls -->
-            <div class="hidden sm:flex items-center gap-2">
-                <button id="btn-waveform" class="hud-btn px-3 py-1.5 rounded-lg text-xs font-medium mono text-amber-300 border border-amber-500/30 bg-amber-500/10">
-                    SIG: <span id="waveform-label">SINE</span>
-                </button>
-                <button id="btn-sky-mood" class="hud-btn px-3 py-1.5 rounded-lg text-xs font-medium mono text-sky-300 border border-sky-500/30 bg-sky-500/10">
-                    SKY: <span id="sky-label">ALPINE DAY</span>
-                </button>
-            </div>
+    <!-- Right Side Rail: Single-Column Oscilloscope Softkey Shortcuts (F1–F5) -->
+    <div id="hud-right-rail">
+        <div id="scope-tabs-bar" class="hud-pill rounded-2xl p-1.5 rail-group transition-opacity">
+            <button data-tab="HOME" class="tab-btn hud-btn active px-2.5 py-1.5 rounded-xl text-[11px] font-medium mono border border-transparent whitespace-nowrap text-left">F1:HOME</button>
+            <button data-tab="ABOUT" class="tab-btn hud-btn px-2.5 py-1.5 rounded-xl text-[11px] font-medium mono border border-transparent whitespace-nowrap text-left">F2:ABOUT</button>
+            <button data-tab="WORK" class="tab-btn hud-btn px-2.5 py-1.5 rounded-xl text-[11px] font-medium mono border border-transparent whitespace-nowrap text-left">F3:WORK</button>
+            <button data-tab="RESEARCH" class="tab-btn hud-btn px-2.5 py-1.5 rounded-xl text-[11px] font-medium mono border border-transparent whitespace-nowrap text-left">F4:RESEARCH</button>
+            <button data-tab="CONTACT" class="tab-btn hud-btn px-2.5 py-1.5 rounded-xl text-[11px] font-medium mono border border-transparent whitespace-nowrap text-left">F5:CONTACT</button>
         </div>
     </div>
 
@@ -385,12 +427,12 @@
                     title: 'Premkot — Where Winds Whisper & Pines Converse',
                     location: 'Premkot • Himalayan Mountain Sanctuary',
                     date: 'WINTER EXPEDITION',
-                    imageUrl: 'premkot-1.jpg',
+                    imageUrl: 'assets/premkot-1.jpg',
                     gallery: [
-                        { src: 'premkot-1.jpg', caption: 'Quiet footprints winding through fresh alpine powder beneath towering pines' },
-                        { src: 'premkot-2.jpg', caption: 'Standing atop the untouched snow ridge overlooking the pine-clad slopes of Premkot' },
-                        { src: 'premkot-3.jpg', caption: 'Snow-blanketed rooftops veiled in drifting winter mist' },
-                        { src: 'premkot-4.jpg', caption: 'Crimson twilight glowing behind the forested ridge at dusk' }
+                        { src: 'assets/premkot-1.jpg', caption: 'Standing atop the untouched snow ridge overlooking the pine-clad slopes of Premkot' },
+                        { src: 'assets/premkot-2.jpg', caption: 'Snow-blanketed mountain rooftops veiled in drifting winter mist' },
+                        { src: 'assets/premkot-3.jpg', caption: 'Crimson twilight glowing behind the forested ridge at dusk' },
+                        { src: 'assets/premkot-4.jpg', caption: 'Quiet footprints winding through fresh alpine powder beneath towering pines' }
                     ],
                     palette: ['#0f172a', '#1e3a8a', '#bae6fd', '#f8fafc'],
                     story: 'Nestled in the quiet lap of snow-crowned mountains, Premkot is a sanctuary where the alpine wind whispers ancient verses through tall pines, where silver-frosted trees seem to converse in the stillness, and where warm, pure-hearted people welcome every traveler like kin.'
@@ -730,7 +772,7 @@
         controls.enableDamping = true;
         controls.dampingFactor = 0.06;
         controls.minDistance = 1.45;
-        controls.maxDistance = 10.5;
+        controls.maxDistance = 14.5;
         controls.maxPolarAngle = Math.PI * 0.56;
         controls.minPolarAngle = Math.PI * 0.16;
         controls.target.set(0, 0.95, 0);
@@ -742,31 +784,52 @@
             HOBBIES: { pos: new THREE.Vector3(0.15, 1.85, 5.25), target: new THREE.Vector3(0.0, 0.65, 0.45) },
             TRAVEL: { pos: new THREE.Vector3(-1.35, 1.65, 0.85), target: new THREE.Vector3(-6.8, 1.45, 0.85) }
         };
+
+        // Scales camera distance automatically on portrait/mobile screens so horizontal FOV never crops the workbench
+        function getResponsivePreset(mode) {
+            const preset = CAM_PRESETS[mode] || CAM_PRESETS.OVERVIEW;
+            const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+            const refAspect = aspect < 1 ? 1.42 : 1.55;
+            const zoomScale = aspect < refAspect ? Math.min(2.15, Math.pow(refAspect / Math.max(0.45, aspect), 0.78)) : 1.0;
+
+            const offset = preset.pos.clone().sub(preset.target).multiplyScalar(zoomScale);
+            const target = preset.target.clone();
+            if (aspect < 1) target.y -= 0.08;
+            return {
+                pos: target.clone().add(offset),
+                target
+            };
+        }
+
+        camera.fov = window.innerWidth < window.innerHeight ? 48 : 42;
+        camera.updateProjectionMatrix();
+
         let isAutoTransitioning = true;
-        const desiredCamPos = CAM_PRESETS.OVERVIEW.pos.clone();
-        const desiredTarget = CAM_PRESETS.OVERVIEW.target.clone();
+        const initCam = getResponsivePreset('OVERVIEW');
+        camera.position.copy(initCam.pos);
+        controls.target.copy(initCam.target);
+        const desiredCamPos = initCam.pos.clone();
+        const desiredTarget = initCam.target.clone();
 
-        const ambientLight = new THREE.AmbientLight(0xbbe1fa, 0.85);
+        const ambientLight = new THREE.HemisphereLight(0xdbeafe, 0x3f2e21, 0.85);
         scene.add(ambientLight);
-        scene.add(new THREE.HemisphereLight(0xbfe3ff, 0x3a2a1c, 0.32));
 
-        const sunLight = new THREE.DirectionalLight(0xfff4e0, 2.6);
+        const sunLight = new THREE.DirectionalLight(0xfffbeb, 2.6);
         sunLight.position.set(28, 36, -65);
         sunLight.castShadow = true;
-        sunLight.shadow.mapSize.set(2048, 2048);
-        sunLight.shadow.camera.near = 1;
-        sunLight.shadow.camera.far = 160;
+        sunLight.shadow.mapSize.set(1024, 1024);
+        sunLight.shadow.camera.near = 10;
+        sunLight.shadow.camera.far = 140;
         sunLight.shadow.camera.left = -12;
         sunLight.shadow.camera.right = 12;
         sunLight.shadow.camera.top = 12;
         sunLight.shadow.camera.bottom = -12;
         sunLight.shadow.bias = -0.0005;
-        sunLight.shadow.normalBias = 0.03;
         scene.add(sunLight);
 
-        const deskLampLight = new THREE.SpotLight(0xfff7ed, 5.5, 14, Math.PI / 4, 0.55, 1.1);
-        deskLampLight.position.set(2.3, 4.1, 2.2);
-        deskLampLight.target.position.set(-0.2, 0.5, 0.4);
+        const deskLampLight = new THREE.SpotLight(0xfff3d6, 5.5, 14, Math.PI * 0.36, 0.55, 1.2);
+        deskLampLight.position.set(1.8, 3.8, 2.6);
+        deskLampLight.target.position.set(-0.1, 0.4, 0.3);
         deskLampLight.castShadow = true;
         deskLampLight.shadow.mapSize.set(1024, 1024);
         deskLampLight.shadow.normalBias = 0.02;
@@ -2511,8 +2574,8 @@
                 <div class="relative rounded-xl overflow-hidden border border-amber-500/30 bg-slate-900 mb-2">
                     <img id="exp-main-img" src="${photos[0].src}" alt="${exp.title}" onerror="this.style.display='none';document.getElementById('exp-img-fallback').style.display='flex'" class="w-full max-h-72 object-cover" />
                     <div id="exp-img-fallback" style="display:none" class="w-full h-56 flex-col items-center justify-center p-6 text-center bg-slate-900">
-                        <div class="mono text-xs text-amber-400 mb-2">Photo not found - keep premkot-1.jpg … 4.jpg in the same folder as index.html</div>
-                        <div class="text-slate-400 text-xs max-w-md">File names are case-sensitive on GitHub Pages.</div>
+                        <div class="mono text-xs text-amber-400 mb-2">PLACE IMAGES IN REPO FOLDER: assets/premkot-1.jpg … 4.jpg</div>
+                        <div class="text-slate-400 text-xs max-w-md">Or click "Preview Photos From PC" below to select your 4 Premkot images right now.</div>
                     </div>
                     <div id="exp-main-cap" class="px-3 py-1.5 bg-slate-950/85 text-amber-200/90 mono text-[11px]">${photos[0].caption}</div>
                 </div>
@@ -2689,7 +2752,7 @@
             if (btnCamTravel) btnCamTravel.classList.toggle('hidden', !inStudy);
             if (scopeTabsBar) scopeTabsBar.style.opacity = inStudy ? '0.35' : '1';
 
-            const preset = CAM_PRESETS[mode] || CAM_PRESETS.OVERVIEW;
+            const preset = getResponsivePreset(mode);
             desiredCamPos.copy(preset.pos);
             desiredTarget.copy(preset.target);
             isAutoTransitioning = true;
@@ -2743,24 +2806,24 @@
             STATE.skyMood = STATE.skyMood === 'DAY' ? 'DUSK' : 'DAY';
             targetSkyT = STATE.skyMood === 'DUSK' ? 1 : 0;
             const lbl = document.getElementById('sky-label');
-            if (lbl) lbl.textContent = STATE.skyMood === 'DUSK' ? 'MOUNTAIN DUSK' : 'ALPINE DAY';
+            if (lbl) lbl.textContent = STATE.skyMood === 'DUSK' ? 'DUSK' : 'DAY';
             playClickTone(360);
         });
 
         // Weather Snow Toggle
         let snowEnabled = false;
-        const snowCount = 560;
+        const snowCount = 260;
         const snowGeom = new THREE.BufferGeometry();
         const snowPos = new Float32Array(snowCount * 3);
         for (let i = 0; i < snowCount; i++) {
-            snowPos[i * 3] = (Math.random() - 0.5) * 80;
+            snowPos[i * 3] = (Math.random() - 0.5) * 42;
             snowPos[i * 3 + 1] = Math.random() * 24 - 4;
             snowPos[i * 3 + 2] = -8 - Math.random() * 45;
         }
         snowGeom.setAttribute('position', new THREE.BufferAttribute(snowPos, 3));
         const snowPoints = new THREE.Points(
             snowGeom,
-            new THREE.PointsMaterial({ color: 0xffffff, size: 0.3, transparent: true, opacity: 0.85, depthWrite: false })
+            new THREE.PointsMaterial({ color: 0xffffff, size: 0.14, transparent: true, opacity: 0.85, depthWrite: false })
         );
         snowPoints.visible = false;
         scene.add(snowPoints);
@@ -2797,31 +2860,7 @@
             soundOn = !soundOn;
             e.target.textContent = soundOn ? 'SOUND: ON' : 'SOUND: OFF';
             if (soundOn) playClickTone(660);
-            setAmbience(soundOn);
         });
-
-        let ambGain = null;
-        function setAmbience(on) {
-            try {
-                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                if (!ambGain) {
-                    ambGain = audioCtx.createGain(); ambGain.gain.value = 0; ambGain.connect(audioCtx.destination);
-                    const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * 2, audioCtx.sampleRate);
-                    const d = buf.getChannelData(0);
-                    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-                    const n = audioCtx.createBufferSource(); n.buffer = buf; n.loop = true;
-                    const lp = audioCtx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 380;
-                    const g = audioCtx.createGain(); g.gain.value = 0.05;
-                    n.connect(lp); lp.connect(g); g.connect(ambGain); n.start();
-                    const lfo = audioCtx.createOscillator(); lfo.frequency.value = 0.12;
-                    const lg = audioCtx.createGain(); lg.gain.value = 140; lfo.connect(lg); lg.connect(lp.frequency); lfo.start();
-                    const h = audioCtx.createOscillator(); h.frequency.value = 100;
-                    const hg = audioCtx.createGain(); hg.gain.value = 0.006; h.connect(hg); hg.connect(ambGain); h.start();
-                }
-                if (audioCtx.state === 'suspended') audioCtx.resume();
-                ambGain.gain.setTargetAtTime(on ? 0.6 : 0, audioCtx.currentTime, 0.1);
-            } catch (_) {}
-        }
 
         // =========================================================================
         // 9. RAYCASTING, KNOB DRAGGING, SCROLLING & SOARING BIRDS
@@ -2831,6 +2870,7 @@
         const tooltip = document.getElementById('tooltip');
         let hoveredObj = null;
         let draggingKnob = null;
+        let draggingScreenScroll = false;
         let dragStartY = 0;
         let pointerDownPos = { x: 0, y: 0 };
 
@@ -2852,6 +2892,13 @@
 
         window.addEventListener('pointermove', (e) => {
             if (window.__textViewOpen) return;
+            if (draggingScreenScroll) {
+                const dy = dragStartY - e.clientY;
+                dragStartY = e.clientY;
+                STATE.scrollOffset = Math.min(STATE.maxScroll, Math.max(0, STATE.scrollOffset + dy * 1.35));
+                renderOscilloscopeScreen(performance.now() * 0.001);
+                return;
+            }
             if (draggingKnob) {
                 const dy = dragStartY - e.clientY;
                 dragStartY = e.clientY;
@@ -2872,6 +2919,8 @@
                 renderOscilloscopeScreen(performance.now() * 0.001);
                 return;
             }
+
+            if (e.pointerType === 'touch') return;
 
             updatePointerNDC(e.clientX, e.clientY);
             raycaster.setFromCamera(pointer, camera);
@@ -2901,12 +2950,17 @@
                 draggingKnob = hits[0].object;
                 dragStartY = e.clientY;
                 controls.enabled = false;
+            } else if (e.pointerType === 'touch' && hits.length > 0 && hits[0].object.userData.type === 'SCOPE_SCREEN' && STATE.maxScroll > 0) {
+                draggingScreenScroll = true;
+                dragStartY = e.clientY;
+                controls.enabled = false;
             }
         });
 
         window.addEventListener('pointerup', (e) => {
-            if (draggingKnob) {
+            if (draggingKnob || draggingScreenScroll) {
                 draggingKnob = null;
+                draggingScreenScroll = false;
                 controls.enabled = true;
                 return;
             }
@@ -3046,78 +3100,24 @@
         // 10. ANIMATION LOOP, QUALITY ADAPTATION & RESIZE
         // =========================================================================
         window.addEventListener('resize', () => {
-            camera.aspect = window.innerWidth / window.innerHeight;
+            const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+            camera.aspect = aspect;
+            camera.fov = aspect < 1 ? 48 : 42;
             camera.updateProjectionMatrix();
             renderer.setSize(window.innerWidth, window.innerHeight);
             composer.setSize(window.innerWidth, window.innerHeight);
+
+            const preset = getResponsivePreset(STATE.cameraMode);
+            desiredCamPos.copy(preset.pos);
+            desiredTarget.copy(preset.target);
+            isAutoTransitioning = true;
         });
-
-
-        // ---- Realism pass (guarded so it can never stop the scene from loading) ----
-        try {
-            const aoCanvas = document.createElement('canvas');
-            aoCanvas.width = aoCanvas.height = 128;
-            const aoCtx = aoCanvas.getContext('2d');
-            const aoGrad = aoCtx.createRadialGradient(64, 64, 6, 64, 64, 64);
-            aoGrad.addColorStop(0, 'rgba(0,0,0,0.85)');
-            aoGrad.addColorStop(0.55, 'rgba(0,0,0,0.35)');
-            aoGrad.addColorStop(1, 'rgba(0,0,0,0)');
-            aoCtx.fillStyle = aoGrad;
-            aoCtx.fillRect(0, 0, 128, 128);
-            const aoMat = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(aoCanvas), transparent: true, opacity: 0.6,
-                depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, fog: false });
-            [[scopeBody, 1.22, 1.55], [afgChassis, 1.25, 1.5], [psuChassis, 1.25, 1.5], [pcbBoard, 1.3, 1.5]].forEach(([mesh, kx, kz]) => {
-                const p = mesh.geometry.parameters;
-                const blob = new THREE.Mesh(new THREE.PlaneGeometry(p.width * kx, p.depth * kz), aoMat);
-                blob.rotation.x = -Math.PI / 2;
-                blob.position.set(mesh.position.x, 0.004, mesh.position.z);
-                blob.renderOrder = 1;
-                mesh.parent.add(blob);
-            });
-
-            matChassisMetal.bumpMap = createNoiseBumpTexture(0x808080, 46, 256);
-            matChassisMetal.bumpScale = 0.02;
-            const woodRelief = agedWoodWallTex.clone();
-            woodRelief.repeat.set(2, 1);
-            woodRelief.needsUpdate = true;
-            matBenchWood.bumpMap = woodRelief;
-            matBenchWood.bumpScale = 0.02;
-
-            const gm = scopeGlassOverlay.material;
-            const base = Math.round((gm.roughness ?? 0.1) * 255);
-            const c = document.createElement('canvas');
-            c.width = c.height = 256;
-            const x = c.getContext('2d');
-            x.fillStyle = `rgb(${base},${base},${base})`;
-            x.fillRect(0, 0, 256, 256);
-            for (let i = 0; i < 26; i++) {
-                const px = Math.random() * 256, py = Math.random() * 256, r = 10 + Math.random() * 34;
-                const g = x.createRadialGradient(px, py, 0, px, py, r);
-                const v = Math.min(255, base + 40 + Math.random() * 70);
-                g.addColorStop(0, `rgba(${v},${v},${v},0.55)`);
-                g.addColorStop(1, `rgba(${v},${v},${v},0)`);
-                x.fillStyle = g;
-                x.fillRect(px - r, py - r, r * 2, r * 2);
-            }
-            gm.roughnessMap = new THREE.CanvasTexture(c);
-            gm.roughness = 1.0;
-            gm.needsUpdate = true;
-
-            const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-            scene.traverse((o) => {
-                const mats = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
-                mats.forEach((mm) => ['map', 'bumpMap', 'roughnessMap'].forEach((k) => {
-                    if (mm[k] && mm[k].anisotropy < aniso) { mm[k].anisotropy = aniso; mm[k].needsUpdate = true; }
-                }));
-            });
-        } catch (err) { console.warn('Realism pass skipped:', err); }
 
         let lastFrameTime = performance.now();
         let lastScopeDraw = 0;
         let fpsFrames = 0;
         let fpsAccum = 0;
 
-        const calmMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         function animate(now) {
             requestAnimationFrame(animate);
             if (window.__textViewOpen) return;
@@ -3157,13 +3157,6 @@
                 scene.background.copy(scene.fog.color);
                 sunLight.intensity = THREE.MathUtils.lerp(skyDay.sunInt, skyDusk.sunInt, currentSkyT);
                 ambientLight.intensity = THREE.MathUtils.lerp(skyDay.ambInt, skyDusk.ambInt, currentSkyT);
-                sunLight.position.set(28, 36, -65).lerp(new THREE.Vector3(-34, 14, -75), currentSkyT);
-                skyUniforms.sunDirection.value.copy(sunLight.position).normalize();
-                sunLight.color.set('#fff4e0').lerp(new THREE.Color('#fdba74'), currentSkyT);
-                deskLampLight.intensity = 5.5 + 3 * currentSkyT;
-                sunBeamMat.color.set('#fffbeb').lerp(new THREE.Color('#fdba74'), currentSkyT);
-                cloudMat.color.set('#ffffff').lerp(new THREE.Color('#fed7aa'), currentSkyT);
-                requestShadowUpdate();
             }
 
             // Animate Clouds, Birds & Optional Snow
@@ -3182,28 +3175,12 @@
                 b.pr.rotation.z = -flap;
             });
 
-            if (!calmMotion) {
-                const dp = dustGeom.attributes.position.array;
-                for (let i = 0; i < dustCount; i++) {
-                    const k = i * 3;
-                    dp[k] += Math.sin(elapsed * 0.35 + i * 1.7) * 0.06 * dt + 0.015 * dt;
-                    dp[k + 1] += (0.05 + (i % 5) * 0.018) * dt;
-                    dp[k + 2] += Math.cos(elapsed * 0.3 + i * 2.3) * 0.05 * dt;
-                    if (dp[k + 1] > 4.5) { dp[k + 1] = -1.5; dp[k] = (Math.random() - 0.5) * 14; }
-                    if (dp[k] > 7) dp[k] = -7;
-                    if (dp[k + 2] > 4.2) dp[k + 2] = -4.8; else if (dp[k + 2] < -4.8) dp[k + 2] = 4.2;
-                }
-                dustGeom.attributes.position.needsUpdate = true;
-                dustMotes.material.opacity = 0.4 + 0.12 * Math.sin(elapsed * 1.3);
-            }
-
             if (snowEnabled) {
                 const arr = snowPoints.geometry.attributes.position.array;
                 for (let i = 0; i < snowCount; i++) {
-                    arr[i * 3 + 1] -= (1.6 + (i % 7) * 0.55) * dt;
-                    arr[i * 3] += (Math.sin(elapsed * 0.8 + i) * 0.6 + Math.sin(elapsed * 0.25) * 0.9) * dt;
-                    if (arr[i * 3 + 1] < -5) { arr[i * 3 + 1] = 19; arr[i * 3] = (Math.random() - 0.5) * 80; }
-                    if (arr[i * 3] > 40) arr[i * 3] = -40; else if (arr[i * 3] < -40) arr[i * 3] = 40;
+                    arr[i * 3 + 1] -= 1.8 * dt;
+                    arr[i * 3] += Math.sin(elapsed + i) * 0.35 * dt;
+                    if (arr[i * 3 + 1] < -5) arr[i * 3 + 1] = 19;
                 }
                 snowPoints.geometry.attributes.position.needsUpdate = true;
             }
@@ -3222,11 +3199,6 @@
                     renderOscilloscopeScreen(elapsed);
                     renderAFGScreen(elapsed);
                 }
-            }
-
-            if (!STATE.hobbiesActive) {
-                if (STATE.psuEnabled) pcbLedMat.emissiveIntensity = 1.4 + 0.5 * Math.sin(elapsed * 5);
-                if (STATE.scopeRunning) runBtn.material.emissiveIntensity = 0.65 + 0.18 * Math.sin(elapsed * 3);
             }
 
             if (shadowRefresh > 0) {
