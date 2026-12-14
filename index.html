@@ -427,12 +427,12 @@
                     title: 'Premkot — Where Winds Whisper & Pines Converse',
                     location: 'Premkot • Himalayan Mountain Sanctuary',
                     date: 'WINTER EXPEDITION',
-                    imageUrl: 'assets/premkot-1.jpg',
+                    imageUrl: 'premkot-1.jpg',
                     gallery: [
-                        { src: 'assets/premkot-1.jpg', caption: 'Standing atop the untouched snow ridge overlooking the pine-clad slopes of Premkot' },
-                        { src: 'assets/premkot-2.jpg', caption: 'Snow-blanketed mountain rooftops veiled in drifting winter mist' },
-                        { src: 'assets/premkot-3.jpg', caption: 'Crimson twilight glowing behind the forested ridge at dusk' },
-                        { src: 'assets/premkot-4.jpg', caption: 'Quiet footprints winding through fresh alpine powder beneath towering pines' }
+                        { src: 'premkot-1.jpg', caption: 'Standing atop the untouched snow ridge overlooking the pine-clad slopes of Premkot' },
+                        { src: 'premkot-2.jpg', caption: 'Snow-blanketed mountain rooftops veiled in drifting winter mist' },
+                        { src: 'premkot-3.jpg', caption: 'Crimson twilight glowing behind the forested ridge at dusk' },
+                        { src: 'premkot-4.jpg', caption: 'Quiet footprints winding through fresh alpine powder beneath towering pines' }
                     ],
                     palette: ['#0f172a', '#1e3a8a', '#bae6fd', '#f8fafc'],
                     story: 'Nestled in the quiet lap of snow-crowned mountains, Premkot is a sanctuary where the alpine wind whispers ancient verses through tall pines, where silver-frosted trees seem to converse in the stillness, and where warm, pure-hearted people welcome every traveler like kin.'
@@ -706,14 +706,14 @@
         const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 600);
         camera.position.set(0.35, 2.35, 6.45);
 
-        const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
+        const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
 
-        const MAX_DPR = Math.min(window.devicePixelRatio || 1, isCoarsePointer ? 1.5 : 2);
+        const MAX_DPR = Math.min(window.devicePixelRatio || 1, isCoarsePointer ? 2.5 : 2.25);
         const QUALITY_TIERS = [
             { dpr: MAX_DPR, bloom: true },
-            { dpr: Math.min(MAX_DPR, 1.5), bloom: true },
-            { dpr: Math.min(MAX_DPR, 1.25), bloom: false },
-            { dpr: Math.min(MAX_DPR, 0.85), bloom: false }
+            { dpr: Math.min(MAX_DPR, 2.0), bloom: true },
+            { dpr: Math.min(MAX_DPR, 1.6), bloom: false },
+            { dpr: Math.min(MAX_DPR, 1.25), bloom: false }
         ];
         let qualityTier = 0;
 
@@ -2444,7 +2444,6 @@
         hobbiesSceneGroup.add(galleryBanner);
 
         const texLoader = new THREE.TextureLoader();
-        texLoader.setCrossOrigin('anonymous');
 
         const frameCoords = [
             { y: 2.05, z: -0.55 },
@@ -2474,17 +2473,19 @@
             const fallbackTex = createExpeditionFallbackTexture(exp);
             const photoMat = new THREE.MeshBasicMaterial({ map: fallbackTex });
 
-            lazyPhotoLoads.push(() => texLoader.load(
-                exp.imageUrl,
-                (loadedTex) => {
+            lazyPhotoLoads.push(() => {
+                const img = new Image();
+                if (exp.imageUrl.startsWith('http')) img.crossOrigin = 'anonymous';
+                img.onload = () => {
+                    const loadedTex = new THREE.Texture(img);
                     loadedTex.colorSpace = THREE.SRGBColorSpace;
                     loadedTex.anisotropy = 4;
+                    loadedTex.needsUpdate = true;
                     photoMat.map = loadedTex;
                     photoMat.needsUpdate = true;
-                },
-                undefined,
-                () => {}
-            ));
+                };
+                img.src = exp.imageUrl;
+            });
 
             const photoPlane = new THREE.Mesh(new THREE.PlaneGeometry(1.86, 1.20), photoMat);
             photoPlane.position.z = 0.055;
@@ -2550,7 +2551,7 @@
             const photos = exp.gallery && exp.gallery.length
                 ? exp.gallery
                 : [{ src: exp.imageUrl, caption: exp.title }];
-            const isLocalAsset = photos[0].src.startsWith('assets/');
+            const isLocalAsset = !photos[0].src.startsWith('http');
 
             const thumbsHtml = photos.length > 1
                 ? `<div class="grid grid-cols-4 gap-2 my-3">${photos.map((ph, i) => `
@@ -2562,7 +2563,7 @@
 
             const localLoaderHtml = isLocalAsset
                 ? `<div id="local-photo-bar" class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-xs">
-                    <span class="mono text-[11px] text-amber-200/90">Folder path: <code>assets/premkot-1.jpg … 4.jpg</code></span>
+                    <span class="mono text-[11px] text-amber-200/90">Same folder: <code>premkot-1.jpg … premkot-4.jpg</code></span>
                     <label class="cursor-pointer px-2.5 py-1 rounded bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-200 mono text-[11px]">
                         Preview Photos From PC
                         <input id="local-photo-input" type="file" accept="image/*" multiple class="hidden" />
@@ -2574,7 +2575,7 @@
                 <div class="relative rounded-xl overflow-hidden border border-amber-500/30 bg-slate-900 mb-2">
                     <img id="exp-main-img" src="${photos[0].src}" alt="${exp.title}" onerror="this.style.display='none';document.getElementById('exp-img-fallback').style.display='flex'" class="w-full max-h-72 object-cover" />
                     <div id="exp-img-fallback" style="display:none" class="w-full h-56 flex-col items-center justify-center p-6 text-center bg-slate-900">
-                        <div class="mono text-xs text-amber-400 mb-2">PLACE IMAGES IN REPO FOLDER: assets/premkot-1.jpg … 4.jpg</div>
+                        <div class="mono text-xs text-amber-400 mb-2">SAVE IMAGES IN SAME FOLDER AS index.html: premkot-1.jpg … 4.jpg</div>
                         <div class="text-slate-400 text-xs max-w-md">Or click "Preview Photos From PC" below to select your 4 Premkot images right now.</div>
                     </div>
                     <div id="exp-main-cap" class="px-3 py-1.5 bg-slate-950/85 text-amber-200/90 mono text-[11px]">${photos[0].caption}</div>
