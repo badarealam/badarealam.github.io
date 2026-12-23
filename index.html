@@ -7,8 +7,8 @@
 <meta name="description" content="Badar e Alam — Electrical & Electronic Engineer (MSEE candidate, GIKI). Electromagnetic metasurfaces, Reconfigurable Intelligent Surfaces (RIS), RF hardware, embedded systems, and edge AI.">
 <meta property="og:title" content="Badar e Alam — Electrical & RF Engineer">
 <meta property="og:description" content="Electromagnetic metasurfaces, RIS, RF hardware, embedded systems, and applied machine learning.">
-<meta name="theme-color" content="#06090d">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' rx='4' fill='%2306090d' stroke='%232ee6b6' stroke-width='2'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='12' font-weight='700' fill='%232ee6b6' text-anchor='middle'%3EBA%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0a1117">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' rx='4' fill='%230a1117' stroke='%2352dfba' stroke-width='2'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='12' font-weight='700' fill='%2352dfba' text-anchor='middle'%3EBA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -16,27 +16,29 @@
 <script type="importmap">
 {
   "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
   }
 }
 </script>
 
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js">
+<meta name="color-scheme" content="dark">
 <style>
 :root{
-  --bg:#06090d;
-  --bg-2:#0a0f15;
-  --panel:rgba(12,18,25,.80);
-  --panel-solid:#0c1219;
+  --bg:#0a1117;
+  --bg-2:#0f1922;
+  --panel:rgba(19,30,40,.80);
+  --panel-solid:#131e28;
   --line:rgba(138,170,200,.14);
   --line-2:rgba(138,170,200,.26);
-  --text:#e6ecf2;
-  --muted:#93a3b5;
-  --dim:#617084;
-  --accent:#2ee6b6;
-  --accent-soft:rgba(46,230,182,.12);
-  --copper:#e0a84e;
-  --copper-soft:rgba(224,168,78,.14);
+  --text:#e6edf2;
+  --muted:#a7b6c4;
+  --dim:#8a9bac;
+  --accent:#52dfba;
+  --accent-soft:rgba(82,223,186,.12);
+  --copper:#ecb36c;
+  --copper-soft:rgba(236,179,108,.14);
   --radius:14px;
   --maxw:1200px;
   --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -86,16 +88,16 @@ button{cursor:pointer}
   font-family:var(--mono);
   font-size:12px;
   letter-spacing:.06em;
-  color:rgba(46,230,182,.42);
-  text-shadow:0 0 18px rgba(46,230,182,.22);
+  color:rgba(82,223,186,.42);
+  text-shadow:0 0 18px rgba(82,223,186,.22);
   white-space:nowrap;
   animation:driftEq 14s ease-in-out infinite;
 }
 .eq-float span{display:block;font-size:9.5px;color:var(--dim);letter-spacing:.12em;text-transform:uppercase;margin-top:2px}
 .eq-1{top:16%;right:7%;animation-delay:0s}
-.eq-2{top:68%;right:6%;animation-delay:-4s;color:rgba(224,168,78,.45)}
+.eq-2{top:68%;right:6%;animation-delay:-4s;color:rgba(236,179,108,.45)}
 .eq-3{top:44%;left:4%;animation-delay:-8s}
-.eq-4{bottom:14%;left:6%;animation-delay:-11s;color:rgba(224,168,78,.42)}
+.eq-4{bottom:14%;left:6%;animation-delay:-11s;color:rgba(236,179,108,.42)}
 @keyframes driftEq{
   0%,100%{transform:translate3d(0,0,0)}
   50%{transform:translate3d(8px,-14px,0)}
@@ -113,7 +115,7 @@ button{cursor:pointer}
 .callout .leader{position:absolute;left:0;top:0;height:1px;width:56px;background:var(--line-2);
   transform-origin:0 0;transform:rotate(-35deg)}
 .callout .tag{position:absolute;left:46px;top:-44px;padding:4px 8px;border:1px solid var(--line-2);
-  background:rgba(6,9,13,.82);backdrop-filter:blur(6px);border-radius:4px}
+  background:rgba(10,17,23,.82);backdrop-filter:blur(6px);border-radius:4px}
 .callout .tag b{color:var(--text);font-weight:500}
 .callout.left .leader{transform:rotate(145deg)}
 .callout.left .tag{left:auto;right:46px;top:22px}
@@ -129,11 +131,11 @@ button{cursor:pointer}
 
 /* ---------- nav ---------- */
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
-.nav.scrolled{background:rgba(6,9,13,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.nav.scrolled{background:rgba(10,17,23,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line)}
 .nav-inner{max-width:var(--maxw);margin:0 auto;padding:15px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}
 .brand{display:flex;align-items:center;gap:12px;font-weight:500;letter-spacing:.01em}
 .mark{width:34px;height:34px;position:relative;display:grid;place-items:center;border:1.5px solid var(--accent);border-radius:6px;
-  font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);background:rgba(46,230,182,.05)}
+  font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);background:rgba(82,223,186,.05)}
 .mark::before,.mark::after{content:"";position:absolute;left:6px;right:6px;height:4px;
   background:repeating-linear-gradient(90deg,var(--accent) 0 2px,transparent 2px 6px)}
 .mark::before{top:-5.5px}.mark::after{bottom:-5.5px}
@@ -146,19 +148,19 @@ button{cursor:pointer}
 .hud-pill{
   display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:8px;
   font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
-  border:1px solid var(--line-2);color:var(--muted);background:rgba(10,15,21,.65);
+  border:1px solid var(--line-2);color:var(--muted);background:rgba(15,25,34,.65);
   transition:border-color .2s,color .2s,background .2s;
 }
 .hud-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--dim);transition:background .2s,box-shadow .2s}
-.hud-pill.on{border-color:rgba(46,230,182,.45);color:var(--accent);background:var(--accent-soft)}
+.hud-pill.on{border-color:rgba(82,223,186,.45);color:var(--accent);background:var(--accent-soft)}
 .hud-pill.on .dot{background:var(--accent);box-shadow:0 0 8px var(--accent)}
 
 .btn{display:inline-flex;align-items:center;gap:9px;padding:11px 20px;border-radius:8px;font-size:14px;font-weight:500;
   transition:transform .25s var(--ease),background .25s,border-color .25s,box-shadow .25s;white-space:nowrap}
 .btn svg{width:16px;height:16px;flex:none}
-.btn-primary{background:var(--accent);color:#03130e}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(46,230,182,.55)}
-.btn-ghost{border:1px solid var(--line-2);color:var(--text);background:rgba(10,15,21,.6)}
+.btn-primary{background:var(--accent);color:#05170f}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(82,223,186,.55)}
+.btn-ghost{border:1px solid var(--line-2);color:var(--text);background:rgba(15,25,34,.6)}
 .btn-ghost:hover{border-color:var(--accent);transform:translateY(-2px)}
 .btn-sm{padding:7px 13px;font-size:12.5px}
 .menu-btn{display:none;width:40px;height:40px;border:1px solid var(--line-2);border-radius:8px;place-items:center}
@@ -185,7 +187,7 @@ h2.title{font-size:clamp(2rem,4vw,2.9rem);font-weight:500;letter-spacing:-.02em;
 .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:118px 0 64px;position:relative}
 .hero .wrap{width:100%}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);
-  padding:7px 13px;border:1px solid var(--line-2);border-radius:999px;background:rgba(6,9,13,.65);margin-bottom:24px}
+  padding:7px 13px;border:1px solid var(--line-2);border-radius:999px;background:rgba(10,17,23,.65);margin-bottom:24px}
 .eyebrow .live{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);animation:pulse 2s infinite}
 @keyframes pulse{50%{opacity:.35}}
 .hero h1{font-size:clamp(3rem,7vw,5.75rem);font-weight:500;letter-spacing:-.035em;line-height:.98;margin-bottom:22px}
@@ -204,12 +206,12 @@ h2.title{font-size:clamp(2rem,4vw,2.9rem);font-weight:500;letter-spacing:-.02em;
 .wb-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
 .wb-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:6px}
 .wb-label i{width:6px;height:6px;border-radius:50%;background:var(--copper)}
-.wb-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(6,9,13,.85);padding:4px;border-radius:8px;border:1px solid var(--line)}
+.wb-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(10,17,23,.85);padding:4px;border-radius:8px;border:1px solid var(--line)}
 .wb-tab{
   padding:8px 10px;border-radius:6px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;
   color:var(--muted);text-align:center;transition:all .2s var(--ease);
 }
-.wb-tab.active{background:var(--accent-soft);color:var(--accent);border:1px solid rgba(46,230,182,.35)}
+.wb-tab.active{background:var(--accent-soft);color:var(--accent);border:1px solid rgba(82,223,186,.35)}
 .ris-controls{
   display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);
   align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
@@ -219,7 +221,7 @@ h2.title{font-size:clamp(2rem,4vw,2.9rem);font-weight:500;letter-spacing:-.02em;
 .ris-slider-wrap{display:flex;align-items:center;gap:10px;flex:1;min-width:200px}
 .ris-slider-wrap input[type=range]{flex:1;accent-color:var(--accent);cursor:pointer}
 .null-btn{
-  padding:5px 10px;border-radius:6px;border:1px solid rgba(224,168,78,.4);
+  padding:5px 10px;border-radius:6px;border:1px solid rgba(236,179,108,.4);
   color:var(--copper);background:var(--copper-soft);font-size:10.5px;letter-spacing:.06em;
   transition:all .2s;
 }
@@ -240,16 +242,16 @@ h2.title{font-size:clamp(2rem,4vw,2.9rem);font-weight:500;letter-spacing:-.02em;
 /* ---------- about + interactive cube/portrait ---------- */
 .about-grid{display:grid;grid-template-columns:340px 1fr;gap:60px;align-items:start;margin-top:44px}
 .portrait-card{position:relative;padding:16px}
-.view-switch{display:flex;gap:6px;margin-bottom:12px;background:rgba(6,9,13,.75);padding:4px;border-radius:8px;border:1px solid var(--line)}
+.view-switch{display:flex;gap:6px;margin-bottom:12px;background:rgba(10,17,23,.75);padding:4px;border-radius:8px;border:1px solid var(--line)}
 .view-switch button{flex:1;padding:6px 8px;border-radius:5px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted);transition:all .2s}
-.view-switch button.active{background:var(--accent-soft);color:var(--accent);border:1px solid rgba(46,230,182,.3)}
+.view-switch button.active{background:var(--accent-soft);color:var(--accent);border:1px solid rgba(82,223,186,.3)}
 
 .portrait-stage{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:1;border:1px solid var(--line-2);background:var(--panel-solid);display:grid;place-items:center}
 .portrait-visual{width:100%;height:100%;position:relative}
 .portrait-visual.hidden{display:none}
 
 /* Interactive 3D CSS Domain Cube (inspired by experimental prototype) */
-.cube-scene{width:100%;height:100%;display:grid;place-items:center;perspective:750px;background:radial-gradient(circle at center,rgba(46,230,182,.1),transparent 70%)}
+.cube-scene{width:100%;height:100%;display:grid;place-items:center;perspective:750px;background:radial-gradient(circle at center,rgba(82,223,186,.1),transparent 70%)}
 .domain-cube{width:154px;height:154px;position:relative;transform-style:preserve-3d;animation:spinCube 18s infinite linear}
 .cube-scene:hover .domain-cube{animation-play-state:paused}
 @keyframes spinCube{
@@ -257,11 +259,11 @@ h2.title{font-size:clamp(2rem,4vw,2.9rem);font-weight:500;letter-spacing:-.02em;
   100%{transform:rotateX(-16deg) rotateY(360deg)}
 }
 .c-face{
-  position:absolute;inset:0;border:1.5px solid rgba(46,230,182,.45);
+  position:absolute;inset:0;border:1.5px solid rgba(82,223,186,.45);
   background:rgba(10,18,26,.82);backdrop-filter:blur(6px);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
   font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--accent);
-  box-shadow:inset 0 0 24px rgba(46,230,182,.12);
+  box-shadow:inset 0 0 24px rgba(82,223,186,.12);
 }
 .c-face svg{width:34px;height:34px;stroke:var(--accent)}
 .c-face small{color:var(--muted);font-size:9.5px}
@@ -276,7 +278,7 @@ h2.title{font-size:clamp(2rem,4vw,2.9rem);font-weight:500;letter-spacing:-.02em;
 .portrait-card .c1{top:0;left:0;border-width:1.5px 0 0 1.5px}.portrait-card .c2{top:0;right:0;border-width:1.5px 1.5px 0 0}
 .portrait-card .c3{bottom:0;left:0;border-width:0 0 1.5px 1.5px}.portrait-card .c4{bottom:0;right:0;border-width:0 1.5px 1.5px 0}
 .portrait-card .meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:var(--dim);letter-spacing:.1em;margin-top:12px}
-.pec-badge{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10.5px;color:var(--copper);background:var(--copper-soft);border:1px solid rgba(224,168,78,.3);padding:3px 8px;border-radius:4px}
+.pec-badge{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10.5px;color:var(--copper);background:var(--copper-soft);border:1px solid rgba(236,179,108,.3);padding:3px 8px;border-radius:4px}
 
 .about-text p{color:var(--muted);font-size:16.5px;margin-bottom:18px}
 .about-text p:first-child{color:var(--text);font-size:19.5px;line-height:1.55}
@@ -292,7 +294,7 @@ h2.title{font-size:clamp(2rem,4vw,2.9rem);font-weight:500;letter-spacing:-.02em;
 .tilt{transform-style:preserve-3d;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease),border-color .3s;position:relative}
 .tilt.hovering{transition:transform .08s linear,border-color .3s}
 .tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
-  background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(46,230,182,.11),transparent 45%)}
+  background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(82,223,186,.11),transparent 45%)}
 .tilt.hovering::after{opacity:1}
 .skill{padding:22px;min-height:192px;display:flex;flex-direction:column}
 .skill:hover{border-color:var(--line-2)}
@@ -304,30 +306,30 @@ h2.title{font-size:clamp(2rem,4vw,2.9rem);font-weight:500;letter-spacing:-.02em;
 .soft{margin-top:24px;padding:20px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .soft h3{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:400;margin-right:6px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font-size:12.5px;padding:6px 12px;border:1px solid var(--line-2);border-radius:999px;color:var(--muted);background:rgba(6,9,13,.5)}
+.chip{font-size:12.5px;padding:6px 12px;border:1px solid var(--line-2);border-radius:999px;color:var(--muted);background:rgba(10,17,23,.5)}
 
 /* ---------- projects & filters ---------- */
 .filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:32px}
 .filter-btn{
   padding:8px 14px;border-radius:999px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;
-  border:1px solid var(--line-2);color:var(--muted);background:rgba(10,15,21,.6);transition:all .2s;
+  border:1px solid var(--line-2);color:var(--muted);background:rgba(15,25,34,.6);transition:all .2s;
 }
 .filter-btn:hover{border-color:var(--accent);color:var(--text)}
-.filter-btn.active{background:var(--accent);color:#03130e;border-color:var(--accent);font-weight:500}
+.filter-btn.active{background:var(--accent);color:#05170f;border-color:var(--accent);font-weight:500}
 
 .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:28px}
 .proj{overflow:hidden;cursor:pointer;display:flex;flex-direction:column;text-align:left;width:100%}
-.proj:hover{border-color:rgba(46,230,182,.4)}
-.proj .media{position:relative;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);background:#091018}
+.proj:hover{border-color:rgba(82,223,186,.4)}
+.proj .media{position:relative;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);background:#0d1720}
 .proj .media svg{width:100%;height:100%;transition:transform .7s var(--ease)}
 .proj:hover .media svg{transform:scale(1.03)}
-.proj .media .badge{position:absolute;left:12px;top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;padding:4px 8px;border-radius:4px;background:rgba(6,9,13,.86);color:var(--accent);border:1px solid rgba(46,230,182,.3)}
-.proj .media .count{position:absolute;right:12px;bottom:12px;font-family:var(--mono);font-size:10px;padding:4px 8px;border-radius:4px;background:rgba(6,9,13,.86);color:var(--copper);border:1px solid rgba(224,168,78,.28)}
+.proj .media .badge{position:absolute;left:12px;top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;padding:4px 8px;border-radius:4px;background:rgba(10,17,23,.86);color:var(--accent);border:1px solid rgba(82,223,186,.3)}
+.proj .media .count{position:absolute;right:12px;bottom:12px;font-family:var(--mono);font-size:10px;padding:4px 8px;border-radius:4px;background:rgba(10,17,23,.86);color:var(--copper);border:1px solid rgba(236,179,108,.28)}
 .proj .body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
 .proj h3{font-size:17.5px;font-weight:500;line-height:1.32;margin-bottom:10px}
 .proj p{font-size:13.8px;color:var(--muted);margin-bottom:18px;line-height:1.55}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
-.tag{font-family:var(--mono);font-size:10.5px;padding:3px 8px;border-radius:4px;background:var(--accent-soft);color:#9ff3dc;border:1px solid rgba(46,230,182,.18)}
+.tag{font-family:var(--mono);font-size:10.5px;padding:3px 8px;border-radius:4px;background:var(--accent-soft);color:#9ff3dc;border:1px solid rgba(82,223,186,.18)}
 .proj .open{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:13px;color:var(--accent);font-weight:500}
 .proj .open svg{width:14px;height:14px;transition:transform .3s var(--ease)}
 .proj:hover .open svg{transform:translateX(4px)}
@@ -357,7 +359,7 @@ h2.title{font-size:clamp(2rem,4vw,2.9rem);font-weight:500;letter-spacing:-.02em;
 .edu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:44px}
 .edu{padding:28px;position:relative;overflow:hidden}
 .edu .status{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid var(--line-2);color:var(--muted);margin-bottom:20px}
-.edu .status.on{color:var(--accent);border-color:rgba(46,230,182,.35)}
+.edu .status.on{color:var(--accent);border-color:rgba(82,223,186,.35)}
 .edu .status.on::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
 .edu h3{font-size:21px;font-weight:500;letter-spacing:-.01em;margin-bottom:6px}
 .edu .inst{color:var(--text);font-size:15px}
@@ -388,24 +390,24 @@ h2.title{font-size:clamp(2rem,4vw,2.9rem);font-weight:500;letter-spacing:-.02em;
 
 /* ---------- beyond the lab (hobbies & reflections) ---------- */
 .beyond-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:36px}
-.b-tab{padding:9px 16px;border-radius:8px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;border:1px solid var(--line-2);color:var(--muted);background:rgba(10,15,21,.6);transition:all .2s}
+.b-tab{padding:9px 16px;border-radius:8px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;border:1px solid var(--line-2);color:var(--muted);background:rgba(15,25,34,.6);transition:all .2s}
 .b-tab.active{border-color:var(--copper);color:var(--copper);background:var(--copper-soft)}
 .beyond-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px}
 .b-card{padding:24px;display:flex;flex-direction:column;gap:12px}
 .b-card .b-kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
 .b-card h3{font-size:17.5px;font-weight:500}
 .b-card p{font-size:14px;color:var(--muted);line-height:1.6}
-.b-quote{font-family:var(--mono);font-size:12.5px;color:var(--text);padding:12px 14px;border-left:2px solid var(--copper);background:rgba(224,168,78,.07);border-radius:0 8px 8px 0;margin-top:auto}
+.b-quote{font-family:var(--mono);font-size:12.5px;color:var(--text);padding:12px 14px;border-left:2px solid var(--copper);background:rgba(236,179,108,.07);border-radius:0 8px 8px 0;margin-top:auto}
 
 /* ---------- contact ---------- */
 .contact{padding:120px 0 90px}
 .contact-card{padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:1.1fr 1fr;gap:44px;align-items:center;position:relative;overflow:hidden}
-.contact-card::before{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(46,230,182,.14),transparent 70%);pointer-events:none}
+.contact-card::before{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(82,223,186,.14),transparent 70%);pointer-events:none}
 .contact h2{font-size:clamp(2rem,4vw,3rem);font-weight:500;letter-spacing:-.025em;line-height:1.1;margin-bottom:16px}
 .contact .sub{margin-bottom:26px}
 .links{display:flex;flex-direction:column;gap:10px}
-.link{display:flex;align-items:center;gap:16px;padding:15px 18px;border:1px solid var(--line);border-radius:10px;background:rgba(6,9,13,.55);transition:border-color .25s,transform .25s var(--ease)}
-.link:hover{border-color:rgba(46,230,182,.42);transform:translateX(4px)}
+.link{display:flex;align-items:center;gap:16px;padding:15px 18px;border:1px solid var(--line);border-radius:10px;background:rgba(10,17,23,.55);transition:border-color .25s,transform .25s var(--ease)}
+.link:hover{border-color:rgba(82,223,186,.42);transform:translateX(4px)}
 .link .li{width:38px;height:38px;border-radius:8px;display:grid;place-items:center;border:1px solid var(--line-2);color:var(--accent);flex:none}
 .link .li svg{width:18px;height:18px}
 .link .lt{flex:1;min-width:0}
@@ -421,7 +423,7 @@ footer .mono{font-family:var(--mono);font-size:11px;letter-spacing:.06em}
 /* ---------- toast notification (no alert()) ---------- */
 .toast{
   position:fixed;bottom:24px;right:24px;z-index:95;
-  padding:12px 18px;border-radius:10px;border:1px solid rgba(46,230,182,.45);
+  padding:12px 18px;border-radius:10px;border:1px solid rgba(82,223,186,.45);
   background:rgba(10,16,24,.95);backdrop-filter:blur(10px);
   font-family:var(--mono);font-size:12px;color:var(--accent);
   box-shadow:0 16px 36px -10px rgba(0,0,0,.8);
@@ -436,21 +438,21 @@ footer .mono{font-family:var(--mono);font-size:11px;letter-spacing:.06em}
 .modal-box{width:100%;max-width:1060px;max-height:calc(100vh - 48px);overflow:auto;background:var(--panel-solid);border:1px solid var(--line-2);border-radius:16px;
   transform:translateY(24px) scale(.98);transition:transform .45s var(--ease);overscroll-behavior:contain}
 .modal.open .modal-box{transform:none}
-.modal-top{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 24px;background:rgba(12,18,25,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.modal-top{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 24px;background:rgba(19,30,40,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .modal-top .k{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
 .modal-top h2{font-size:clamp(1.1rem,2.2vw,1.4rem);font-weight:500;letter-spacing:-.01em;line-height:1.25}
 .x{width:38px;height:38px;border-radius:8px;border:1px solid var(--line-2);display:grid;place-items:center;flex:none}
 .x:hover{border-color:var(--accent);color:var(--accent)}
 .x svg{width:18px;height:18px}
 .modal-body{padding:24px}
-.schematic-stage{border-radius:12px;overflow:hidden;border:1px solid var(--line-2);background:#070c12}
+.schematic-stage{border-radius:12px;overflow:hidden;border:1px solid var(--line-2);background:#0c151d}
 .schematic-stage svg{width:100%;height:auto;max-height:380px}
 .m-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;margin-top:26px}
 .m-block{margin-bottom:24px}
 .m-block h4{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:400;margin-bottom:10px;display:flex;align-items:center;gap:10px}
 .m-block h4::after{content:"";flex:1;height:1px;background:var(--line)}
 .m-block p{color:var(--muted);font-size:14.5px;line-height:1.6}
-.sw{border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin-bottom:10px;background:rgba(6,9,13,.45)}
+.sw{border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin-bottom:10px;background:rgba(10,17,23,.45)}
 .sw b{display:block;font-weight:500;font-size:14px;margin-bottom:3px;color:var(--text)}
 .sw span{color:var(--muted);font-size:13px}
 .impact{border-left:2px solid var(--accent);padding:14px 18px;background:var(--accent-soft);border-radius:0 10px 10px 0;color:var(--text);font-size:14.5px}
@@ -468,7 +470,7 @@ footer .mono{font-family:var(--mono);font-size:11px;letter-spacing:.06em}
 }
 @media (max-width:920px){
   .nav-links{position:fixed;top:66px;left:12px;right:12px;flex-direction:column;align-items:stretch;gap:0;padding:10px;
-    background:#0a0f15;border:1px solid var(--line-2);border-radius:12px;box-shadow:0 20px 40px -10px rgba(0,0,0,.75);opacity:0;visibility:hidden;transform:translateY(-8px);transition:all .25s var(--ease)}
+    background:#0f1922;border:1px solid var(--line-2);border-radius:12px;box-shadow:0 20px 40px -10px rgba(0,0,0,.75);opacity:0;visibility:hidden;transform:translateY(-8px);transition:all .25s var(--ease)}
   .nav.open .nav-links{opacity:1;visibility:visible;transform:none}
   .nav-links a{padding:11px 14px;border-radius:8px;font-size:15px}
   .nav-links a.active::after{display:none}
@@ -515,9 +517,9 @@ footer .mono{font-family:var(--mono);font-size:11px;letter-spacing:.06em}
 .modal-box.wide{max-width:1240px}
 .modal-top{z-index:6;background:var(--panel-solid)}
 .st-jump{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
-.st-jump button,.study .seg button,.study .tools button{min-height:40px;padding:0 14px;border-radius:8px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line-2);background:rgba(10,15,21,.6);transition:border-color .2s,color .2s,background .2s}
+.st-jump button,.study .seg button,.study .tools button{min-height:40px;padding:0 14px;border-radius:8px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line-2);background:rgba(15,25,34,.6);transition:border-color .2s,color .2s,background .2s}
 .st-jump button:hover,.study .seg button:hover,.study .tools button:hover{border-color:var(--accent);color:var(--text)}
-.study .seg button[aria-pressed=true],.study .tools button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);border-color:rgba(46,230,182,.4)}
+.study .seg button[aria-pressed=true],.study .tools button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);border-color:rgba(82,223,186,.4)}
 .study *{min-width:0}
 .study h4{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:400;margin-bottom:12px;display:flex;align-items:center;gap:10px}
 .study h4::after{content:"";flex:1;height:1px;background:var(--line)}
@@ -526,12 +528,12 @@ footer .mono{font-family:var(--mono);font-size:11px;letter-spacing:.06em}
 .study .sec>p{color:var(--muted);font-size:14.5px;max-width:72ch;margin-bottom:18px}
 .study .cell{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 28px;align-items:start}
 .study .cell>div:first-child{position:sticky;top:calc(var(--mt,80px) + 16px)}
-.study .view{position:relative;height:clamp(360px,54vh,540px);background:#070c12;border:1px solid var(--line-2);border-radius:12px;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.study .view{position:relative;height:clamp(360px,54vh,540px);background:#0c151d;border:1px solid var(--line-2);border-radius:12px;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .study .view:active{cursor:grabbing}
 .study .view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .study .msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--dim);font-family:var(--mono);font-size:12px}
 .study .msg[hidden],.vtag[hidden]{display:none}
-.vtag{position:absolute;left:0;top:0;pointer-events:none;font-family:var(--mono);font-size:12px;letter-spacing:.03em;padding:5px 9px;border-radius:4px;border:1px solid var(--line-2);background:rgba(6,9,13,.86);color:var(--text);white-space:nowrap}
+.vtag{position:absolute;left:0;top:0;pointer-events:none;font-family:var(--mono);font-size:12px;letter-spacing:.03em;padding:5px 9px;border-radius:4px;border:1px solid var(--line-2);background:rgba(10,17,23,.86);color:var(--text);white-space:nowrap}
 .study .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:flex-end}
 .study .tools .ctl{flex:1 1 200px}
 .study .ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:baseline;font-family:var(--mono);font-size:12px;color:var(--muted)}
@@ -545,7 +547,7 @@ footer .mono{font-family:var(--mono);font-size:11px;letter-spacing:.06em}
 .study input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:50%;background:var(--c);border:3px solid var(--panel-solid)}
 .study input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--c);border:3px solid var(--panel-solid)}
 .study .layers{border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.study .layers button{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:40px;padding:4px 12px;text-align:left;font-size:14px;border-bottom:1px solid var(--line);background:rgba(6,9,13,.45);transition:background .2s,color .2s}
+.study .layers button{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:40px;padding:4px 12px;text-align:left;font-size:14px;border-bottom:1px solid var(--line);background:rgba(10,17,23,.45);transition:background .2s,color .2s}
 .study .layers button:last-child{border-bottom:0}
 .study .layers button:hover{background:rgba(138,170,200,.08)}
 .study .layers button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent)}
@@ -554,13 +556,13 @@ footer .mono{font-family:var(--mono);font-size:11px;letter-spacing:.06em}
 .study .info{min-height:6.4em;padding:12px 2px;color:var(--muted);font-size:14px;line-height:1.6}
 .study .info b{color:var(--text);font-weight:500}
 .study .reads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
-.study .reads div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:rgba(6,9,13,.45)}
+.study .reads div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:rgba(10,17,23,.45)}
 .study .reads dt{font-family:var(--mono);font-size:11px;color:var(--dim)}
 .study .reads dd{font-size:17px;font-weight:500;font-variant-numeric:tabular-nums}
 .study .seg{display:flex;flex-wrap:wrap;gap:6px}
 .study #stB{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
 .study #stB button{padding:0}
-.study .plot{background:#070c12;border:1px solid var(--line-2);border-radius:12px;padding:10px}
+.study .plot{background:#0c151d;border:1px solid var(--line-2);border-radius:12px;padding:10px}
 .study .plot svg{display:block;width:100%;max-width:none;touch-action:pan-y}
 .study .plot text{font-family:var(--mono);font-size:12px;fill:var(--muted)}
 .study .plot .strong{fill:var(--text);font-weight:500}
@@ -585,8 +587,8 @@ footer .mono{font-family:var(--mono);font-size:11px;letter-spacing:.06em}
 .study .results td:last-child{text-align:right;color:var(--accent);font-family:var(--mono);font-size:13px;padding-left:18px}
 .study .cite{font-size:14.5px;line-height:1.55}
 .study .cite em{font-style:normal;color:var(--copper);font-family:var(--mono);font-size:12px}
-.proj .media .live3d{position:absolute;left:12px;bottom:12px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;padding:4px 8px;border-radius:4px;background:var(--accent);color:#03130e;font-weight:600}
-.pub-open{margin-top:10px;display:inline-flex;align-items:center;min-height:36px;font-size:13px;font-weight:500;color:var(--accent);text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(46,230,182,.4)}
+.proj .media .live3d{position:absolute;left:12px;bottom:12px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;padding:4px 8px;border-radius:4px;background:var(--accent);color:#05170f;font-weight:600}
+.pub-open{margin-top:10px;display:inline-flex;align-items:center;min-height:36px;font-size:13px;font-weight:500;color:var(--accent);text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgba(82,223,186,.4)}
 .pub-open:hover{text-decoration-color:var(--accent)}
 .vtag.user{background:#8ccaff;color:#0b2230;border-color:transparent}
 .vtag.threat{background:#ff8f7a;color:#35100a;border-color:transparent}
@@ -655,6 +657,34 @@ footer .mono{font-family:var(--mono);font-size:11px;letter-spacing:.06em}
 @media (max-width:380px){.nav-actions{gap:6px}.brand{gap:9px;font-size:15px}.hud-pill{padding:7px 8px}.btn-sm{padding:7px 10px}}
 /* the equations are hidden on phones, so their toggle is too */
 @media (max-width:640px){#hud-toggle{display:none}}
+
+/* ---------- third pass: legibility and speed ---------- */
+html{background:var(--bg);-webkit-tap-highlight-color:transparent}
+button,a,input,summary{touch-action:manipulation}
+#stage{opacity:0;transition:opacity .6s linear}
+/* blur behind dozens of cards is the costliest effect on the page and was barely visible: solid surfaces instead */
+.panel,.callout .tag,.workbench-bar,.c-face{backdrop-filter:none;-webkit-backdrop-filter:none}
+.panel{background:var(--panel-solid)}
+.workbench-bar{background:var(--panel-solid)}
+.rest .domain-cube,.rest .live,.rest .status::before{animation-play-state:paused!important}
+.hero-gap #gap-note{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);font-size:12px;color:var(--dim)}
+@media (max-width:920px){
+  .hero-gap{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:clamp(320px,46svh,400px)}
+  .hero-copy{max-width:none}
+  .study .view.beamview{height:min(88vw,46svh)}
+  #stage.inline{position:absolute;inset:0;pointer-events:auto;touch-action:pan-y}
+  #ris-tags.inline{position:absolute;inset:0;overflow:hidden}
+  .nav,.nav.scrolled{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .modal{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(4,8,12,.9)}
+  /* nothing below 12px on a phone */
+  .eyebrow,.wb-label,.wb-tab,.ris-controls,.null-btn,.view-switch button,.sec-head,.filter-btn,.b-tab,.b-card .b-kicker,.t-date,.sub-card .d,.pub-item .kind,.pub-item .kind .venue,.portrait-card .meta,.pec-badge,.fact dt,.spec dt,.edu dt,.edu .status,.skill .num,.soft h3,.copy,.link .lt small,.m-block h4,.modal-top .k,.tag,.proj .media .badge,.proj .media .count,.proj .media .live3d,.hud-pill,.c-face,.c-face small,.study h4,.study .plot text,.study .reads dt,.study .layers small,.study .keys,.study .results td:last-child{font-size:12px}
+  .eyebrow,.wb-label,.view-switch button,.b-card .b-kicker,.pub-item .kind,.edu .status,.modal-top .k,.soft h3,.fact dt,.link .lt small,.study h4,.m-block h4{letter-spacing:.05em}
+  .sub,.about-text p,.proj p,.t-item>p,.pub-item p,.b-card p{font-size:15.5px}
+  .about-text p:first-child{font-size:18px}
+  .bul li,.skill p,.tags .tag{line-height:1.5}
+  .skill p,.bul li,.edu dl{font-size:14.5px}
+  .proj .media svg text{font-weight:500}
+}
 </style>
 <noscript><style>.reveal{opacity:1;transform:none}#loader{display:none}</style></noscript>
 </head>
@@ -726,7 +756,7 @@ footer .mono{font-family:var(--mono);font-size:11px;letter-spacing:.06em}
         <a href="#publications" class="btn btn-ghost">Research &amp; Papers</a>
       </div>
 
-      <div class="hero-gap" id="hero-gap" aria-hidden="true"></div>
+      <div class="hero-gap" id="hero-gap" aria-hidden="true"><span id="gap-note">Loading 3D scene</span></div>
       <!-- Dual-Mode 3D Hardware Workbench Controller -->
       <div class="workbench-bar reveal d3" role="region" aria-label="3D Hardware Workbench Mode">
         <div class="wb-top">
@@ -814,23 +844,23 @@ footer .mono{font-family:var(--mono);font-size:11px;letter-spacing:.06em}
             <svg viewBox="0 0 320 320" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <radialGradient id="bgGlow" cx="50%" cy="40%" r="60%">
-                  <stop offset="0%" stop-color="#2ee6b6" stop-opacity="0.22"/>
-                  <stop offset="100%" stop-color="#091018" stop-opacity="1"/>
+                  <stop offset="0%" stop-color="#52dfba" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#0d1720" stop-opacity="1"/>
                 </radialGradient>
               </defs>
               <rect width="320" height="320" fill="url(#bgGlow)"/>
-              <g stroke="#2ee6b6" stroke-opacity="0.14" stroke-width="1">
+              <g stroke="#52dfba" stroke-opacity="0.14" stroke-width="1">
                 <circle cx="160" cy="145" r="95" fill="none"/>
                 <circle cx="160" cy="145" r="68" fill="none" stroke-dasharray="4 4"/>
                 <line x1="25" y1="145" x2="295" y2="145"/>
                 <line x1="160" y1="20" x2="160" y2="270"/>
               </g>
-              <circle cx="160" cy="118" r="34" fill="#132230" stroke="#2ee6b6" stroke-width="1.8"/>
-              <path d="M102 222 C102 182, 218 182, 218 222 Z" fill="#132230" stroke="#2ee6b6" stroke-width="1.8"/>
-              <text x="160" y="123" font-family="IBM Plex Mono, monospace" font-size="16" font-weight="600" fill="#2ee6b6" text-anchor="middle">BA</text>
-              <rect x="44" y="246" width="232" height="44" rx="6" fill="#06090d" stroke="#2ee6b6" stroke-opacity="0.35"/>
-              <text x="160" y="265" font-family="IBM Plex Mono, monospace" font-size="11" fill="#e6ecf2" text-anchor="middle">BADAR E ALAM · PEC REG.</text>
-              <text x="160" y="281" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#93a3b5" text-anchor="middle">MSEE GIKI · RF &amp; EMBEDDED</text>
+              <circle cx="160" cy="118" r="34" fill="#132230" stroke="#52dfba" stroke-width="1.8"/>
+              <path d="M102 222 C102 182, 218 182, 218 222 Z" fill="#132230" stroke="#52dfba" stroke-width="1.8"/>
+              <text x="160" y="123" font-family="IBM Plex Mono, monospace" font-size="16" font-weight="600" fill="#52dfba" text-anchor="middle">BA</text>
+              <rect x="44" y="246" width="232" height="44" rx="6" fill="#0a1117" stroke="#52dfba" stroke-opacity="0.35"/>
+              <text x="160" y="265" font-family="IBM Plex Mono, monospace" font-size="11" fill="#e6edf2" text-anchor="middle">BADAR E ALAM · PEC REG.</text>
+              <text x="160" y="281" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#a7b6c4" text-anchor="middle">MSEE GIKI · RF &amp; EMBEDDED</text>
             </svg>
           </div>
         </div>
@@ -872,7 +902,7 @@ footer .mono{font-family:var(--mono);font-size:11px;letter-spacing:.06em}
     <div class="sec-head reveal"><span class="idx">03</span>Selected Work</div>
     <h2 class="title reveal">Featured Engineering Projects</h2>
     <p class="sub reveal">Filter by domain or open any project for its architecture, hardware, and results. The RF research and controller board cards open explodable 3D models.</p>
-    <div class="filter-bar reveal" id="filter-bar" role="tablist" aria-label="Filter projects by domain">
+    <div class="filter-bar reveal" id="filter-bar" role="group" aria-label="Filter projects by domain">
       <button type="button" class="filter-btn active" data-filter="all">All Projects (08)</button>
       <button type="button" class="filter-btn" data-filter="rf">RF &amp; Metasurfaces</button>
       <button type="button" class="filter-btn" data-filter="embedded">Embedded &amp; Hardware</button>
@@ -1143,7 +1173,7 @@ footer .mono{font-family:var(--mono);font-size:11px;letter-spacing:.06em}
         <div class="plot"><svg id="pol1" role="img" aria-label="Polar plot of the reflected pattern with user and eavesdropper markers"></svg></div>
         <div>
           <div class="plot"><svg id="cut1" role="img" aria-label="Reflected pattern in decibels against angle for the three design methods"></svg>
-            <div class="keys"><span><i style="border-color:#2ee6b6"></i>Table aware</span><span><i style="border-color:#e6ecf2"></i>Rounded ideal</span><span><i style="border-color:#93a3b5;border-top-style:dotted"></i>Beam only</span></div></div>
+            <div class="keys"><span><i style="border-color:#52dfba"></i>Table aware</span><span><i style="border-color:#e6edf2"></i>Rounded ideal</span><span><i style="border-color:#a7b6c4;border-top-style:dotted"></i>Beam only</span></div></div>
           <div class="plot" style="margin-top:12px"><svg id="volt1" role="img" aria-label="Bias voltage applied to each of the 32 columns"></svg></div>
         </div>
       </div></section>
@@ -1261,7 +1291,6 @@ footer .mono{font-family:var(--mono);font-size:11px;letter-spacing:.06em}
   </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 
 <script>
 /* 32 × 32 surface, its computed pattern, user and eavesdropper drones and the base station.
@@ -1280,7 +1309,7 @@ window.makeBeamScene = T => {
   for (let i = 0; i < A - 1; i++) for (let j = 0; j < B - 1; j++) { const a = i * B + j; idx.push(a, a + B, a + 1, a + 1, a + B, a + B + 1); }
   geo.setIndex(idx); geo.setAttribute('position', new T.BufferAttribute(pos, 3)); geo.setAttribute('color', new T.BufferAttribute(col, 3));
   const row = Array.from({ length: B }, (_, j) => { const u = Math.PI * 7.8e9 / 299792458e3 * 6.5 * Math.sin((j - 30) * rad); return Math.abs(u) < 1e-6 ? 0 : 20 * Math.log10(Math.abs(Math.sin(N * u) / (N * Math.sin(u))) + 1e-4); });
-  const lobe = new T.Mesh(geo, std({ vertexColors: true, transparent: true, opacity: .93, side: T.DoubleSide, roughness: .5 })); lobe.frustumCulled = false;
+  const lobe = new T.Mesh(geo, std({ vertexColors: true, transparent: true, opacity: .93, side: T.DoubleSide, roughness: .5, forceSinglePass: true })); lobe.frustumCulled = false;
   for (let i = 0; i < A; i += 2) for (let j = 0; j < B - 2; j += 2) li.push(i * B + j, i * B + j + 2); for (let j = 0; j < B; j += 4) for (let i = 0; i < A - 1; i++) li.push(i * B + j, (i + 1) * B + j);
   const wg = new T.BufferGeometry(); wg.setAttribute('position', geo.attributes.position); wg.setIndex(li); const wire = new T.LineSegments(wg, new T.LineBasicMaterial({ color: 0x0b2721, transparent: true, opacity: .42, fog: false })); wire.frustumCulled = false; g.add(lobe, wire);
   const stops = [[0, 0x14695a], [.4, 0x2fb08c], [.68, 0xa9f2d3], [.84, 0xffe9a3], [1, 0xffa742]].map(q => [q[0], new T.Color(q[1])]), ramp = (r, K) => { let i = 0; while (i < stops.length - 2 && r > stops[i + 1][0]) i++; K.copy(stops[i][1]).lerp(stops[i + 1][1], Math.min(1, (r - stops[i][0]) / (stops[i + 1][0] - stops[i][0]))); };
@@ -1386,7 +1415,7 @@ const RIS = (() => {
   const gam = st => [st.map(s => LR[s]), st.map(s => LI[s])];
   const evalG = (gr, gi, B, E) => { const b = pwr(gr, gi, B); let m = 0; for (const e of E) m = Math.max(m, pwr(gr, gi, e)); const d = x => 10 * Math.log10(x / (N * N) + 1e-12); return { bob: d(b), eve: d(m), con: d(b) - d(m) }; };
 
-  function solve(ti, tb, te, del, full = true) {
+  function* steps(ti, tb, te, del, full = true) {
     const B = steer(ti, tb), E = []; for (let s = 0; s < ns; s++) E.push(steer(ti, te - del + 2 * del * s / (ns - 1)));
     const phi = xn.map(x => -k0 * (Math.sin(ti * rad) + Math.sin(tb * rad)) * x);
     const beam = phi.map(nearest), [b0r, b0i] = gam(beam), pref = pwr(b0r, b0i, B);
@@ -1419,13 +1448,18 @@ const RIS = (() => {
           if (bk >= 0) { const dr = LR[bk] - gr[n], di = LI[bk] - gi[n]; br += dr * B.r[n] - di * B.i[n]; bi += dr * B.i[n] + di * B.r[n]; for (let s = 0; s < ns; s++) { er[s] += dr * E[s].r[n] - di * E[s].i[n]; ei[s] += dr * E[s].i[n] + di * E[s].r[n]; } gr[n] = LR[bk]; gi[n] = LI[bk]; st[n] = bk; cur = bv; ch = true; } }
         if (!ch) break; }
       if (cur > best) { best = cur; lut = st; }
+      yield;
     }
     const pack = st => { const [r, i] = gam(st); return { st, r, i, ...evalG(r, i, B, E) }; };
     return { beam: pack(beam), near: pack(near), lut: pack(lut), B, E };
   }
+  const solve = (...a) => { const g = steps(...a); let r; do r = g.next(); while (!r.done); return r.value; };
+  // the full search, one start per frame, so sliders and scrolling never stall; returns a cancel function
+  const refine = (ti, tb, te, del, done) => { const g = steps(ti, tb, te, del, true); let id = 0; const go = () => { const r = g.next(); if (r.done) done(r.value); else id = requestAnimationFrame(go); }; id = requestAnimationFrame(go); return () => cancelAnimationFrame(id); };
   const detune = (d, eps, B, E) => { const r = [], i = []; d.st.forEach((s, n) => { const g = at(LC[s] * (1 + eps[n])), a = 10 ** (g.mag / 20); r.push(a * Math.cos(g.ph * rad)); i.push(a * Math.sin(g.ph * rad)); }); return { st: d.st, r, i, ...evalG(r, i, B, E) }; };
-  const cut = (d, ti, from = -90, to = 90, step = .5) => { const o = []; for (let t = from; t <= to + 1e-9; t += step) o.push([t, 10 * Math.log10(pwr(d.r, d.i, steer(ti, t)) / (N * N) + 1e-9)]); return o; };
-  return { N, at, cOf, vOf, solve, cut, detune, volts: d => d.st.map(s => Math.max(0, vOf(LC[s]))) };
+  const angles = new Map(); // steering terms are reused, only the column states change
+  const cut = (d, ti, from = -90, to = 90, step = .5) => { const o = []; for (let t = from; t <= to + 1e-9; t += step) { const k = ti + '/' + t; o.push([t, 10 * Math.log10(pwr(d.r, d.i, angles.get(k) || (angles.set(k, steer(ti, t)), angles.get(k))) / (N * N) + 1e-9)]); } return o; };
+  return { N, at, cOf, vOf, solve, refine, cut, detune, volts: d => d.st.map(s => Math.max(0, vOf(LC[s]))) };
 })();
 window.RIS = RIS;
 
@@ -1471,7 +1505,7 @@ window.JAM = JAM;
 const observers = new ResizeObserver(es => es.forEach(e => e.target._draw && e.target._draw()));
 function plot(id, h, draw) { const s = $(id); s._draw = () => { const w = s.clientWidth; if (!w) return; const H = typeof h === 'function' ? h(w) : h; s.setAttribute('viewBox', `0 0 ${w} ${H}`); s.style.height = H + 'px'; draw(s, w, H); }; observers.observe(s); return s; }
 const path = pts => pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('');
-const C = { lut:'#2ee6b6', near:'#e6ecf2', cop:'#e0a84e', beam:'#93a3b5', user:'#2ee6b6', threat:'#e0a84e', line:'rgba(138,170,200,.16)', fg:'#e6ecf2' };
+const C = { lut:'#52dfba', near:'#e6edf2', cop:'#ecb36c', beam:'#a7b6c4', user:'#52dfba', threat:'#ecb36c', line:'rgba(138,170,200,.16)', fg:'#e6edf2' };
 
 /* Cell A: bias against phase and loss */
 let vA = 9.3;
@@ -1482,7 +1516,7 @@ const chA = plot('#chA', 216, (s, w, h) => {
   for (const v of [0, 5, 10]) o += `<text x="${x(v)}" y="${h - 6}" text-anchor="middle">${v} V</text>`;
   o += `<text class="strong" x="50" y="16">Phase</text><text class="strong" x="50" y="141">Reflection, dB</text>`;
   o += `<path d="${path(V.map(v => [x(v), y1(RIS.at(RIS.cOf(v)).ph)]))}" fill="none" stroke="${C.lut}" stroke-width="2.5"/><path d="${path(V.map(v => [x(v), y2(RIS.at(RIS.cOf(v)).mag)]))}" fill="none" stroke="${C.cop}" stroke-width="2.5"/>`;
-  o += `<path d="M${x(vA)} 22V186" stroke="${C.fg}" stroke-width="1.5"/><circle cx="${x(vA)}" cy="${y1(g.ph)}" r="6" fill="${C.lut}" stroke="#070c12" stroke-width="2"/><circle cx="${x(vA)}" cy="${y2(g.mag)}" r="6" fill="${C.cop}" stroke="#070c12" stroke-width="2"/>`;
+  o += `<path d="M${x(vA)} 22V186" stroke="${C.fg}" stroke-width="1.5"/><circle cx="${x(vA)}" cy="${y1(g.ph)}" r="6" fill="${C.lut}" stroke="#0c151d" stroke-width="2"/><circle cx="${x(vA)}" cy="${y2(g.mag)}" r="6" fill="${C.cop}" stroke="#0c151d" stroke-width="2"/>`;
   s.innerHTML = o;
 });
 function setBias(v) { vA = +v; const c = RIS.cOf(vA), g = RIS.at(c); $('#biasA-o').textContent = vA.toFixed(1) + ' V'; $('#a-c').textContent = c.toFixed(2) + ' pF'; $('#a-p').textContent = sgn(g.ph) + '°'; $('#a-m').textContent = neg(g.mag) + ' dB'; chA._draw(); hub.set('biasA', { v: vA, ...g }); }
@@ -1496,7 +1530,7 @@ const chB = plot('#chB', 176, (s, w, h) => {
   for (const p of [100, 0, -100]) o += `<path d="M44 ${y(p)}H${w - 12}" stroke="${C.line}"/><text x="38" y="${y(p) + 5}" text-anchor="end">${neg(p, 0)}°</text>`;
   for (const c of [.1, .2, .5, 1]) o += `<text x="${x(c)}" y="${h - 6}" text-anchor="${c === 1 ? 'end' : 'middle'}">${c} pF</text>`;
   o += `<text class="strong" x="${w - 12}" y="16" text-anchor="end">Phase at 7.8 GHz</text><path d="${path(DATA.B.ph.map(a => [x(a[0]), y(a[1])]))}" fill="none" stroke="${C.lut}" stroke-width="2.5"/>`;
-  JAM.S.forEach((a, i) => { o += `<circle cx="${x(a[0])}" cy="${y(a[1])}" r="${i === sB ? 8 : 5}" fill="${i === sB ? C.cop : C.lut}" stroke="#070c12" stroke-width="2"/>`; });
+  JAM.S.forEach((a, i) => { o += `<circle cx="${x(a[0])}" cy="${y(a[1])}" r="${i === sB ? 8 : 5}" fill="${i === sB ? C.cop : C.lut}" stroke="#0c151d" stroke-width="2"/>`; });
   s.innerHTML = o;
 });
 $('#stB').innerHTML = JAM.S.map((_, i) => `<button type="button" data-s="${i}">S${i}</button>`).join('');
@@ -1511,11 +1545,11 @@ function polar(s, w, h, o) {
   if (o.sector) { const [a, b] = o.sector, p = P(a, 1.02), q = P(b, 1.02); g += `<path d="M${cx} ${cy}L${p[0]} ${p[1]}A${R * 1.02} ${R * 1.02} 0 0 1 ${q[0]} ${q[1]}Z" fill="${C.threat}" opacity=".3"/>`; }
   for (const c of o.curves) g += `<path d="${path([[cx, cy], ...c.pts.map(p => P(p[0], rr(p[1]))), [cx, cy]])}" fill="${c.fill || 'none'}" fill-opacity=".22" stroke="${c.col}" stroke-width="${c.w || 2.5}" ${c.dash ? `stroke-dasharray="${c.dash}"` : ''} stroke-linejoin="round"/>`;
   for (const r of o.rays || []) { const a = P(r.t, 1.02); g += `<path d="M${a[0]} ${a[1]}L${cx} ${cy}" stroke="${r.col}" stroke-width="2" stroke-dasharray="6 6"/>`; }
-  const n = o.cols, cw = Math.min(6, R * 1.1 / n); for (let i = 0; i < n; i++) g += `<rect x="${cx + (i - n / 2) * cw + .6}" y="${cy + 3}" width="${cw - 1.2}" height="9" fill="#e0a84e"/>`;
+  const n = o.cols, cw = Math.min(6, R * 1.1 / n); for (let i = 0; i < n; i++) g += `<rect x="${cx + (i - n / 2) * cw + .6}" y="${cy + 3}" width="${cw - 1.2}" height="9" fill="#ecb36c"/>`;
   g += `<text x="${cx}" y="${cy + 32}" text-anchor="middle">${o.base}</text>`;
   const used = [];
   for (const m of o.marks) { const a = P(m.t, 1.02), side = m.t > 38 ? 'end' : m.t < -38 ? 'start' : 'middle', tw = m.name.length * 7.3, x0 = side === 'end' ? a[0] + 12 - tw : side === 'start' ? a[0] - 12 : a[0] - tw / 2; let ly = a[1] - 18;
-    for (let k = 0; k < 4 && used.some(q => x0 < q[1] + 6 && x0 + tw > q[0] - 6 && Math.abs(ly - q[2]) < 17); k++) ly -= 17; used.push([x0, x0 + tw, ly]); g += `<g ${m.id ? `data-drag="${m.id}" style="cursor:grab;touch-action:none"` : ''}>${m.id ? `<circle cx="${a[0]}" cy="${a[1]}" r="26" fill="transparent"/>` : ''}<circle cx="${a[0]}" cy="${a[1]}" r="11" fill="${m.col}" stroke="#070c12" stroke-width="3"/><text class="strong" x="${a[0] + (side === 'end' ? 12 : side === 'start' ? -12 : 0)}" y="${ly}" text-anchor="${side}">${m.name}</text></g>`; }
+    for (let k = 0; k < 4 && used.some(q => x0 < q[1] + 6 && x0 + tw > q[0] - 6 && Math.abs(ly - q[2]) < 17); k++) ly -= 17; used.push([x0, x0 + tw, ly]); g += `<g ${m.id ? `data-drag="${m.id}" style="cursor:grab;touch-action:none"` : ''}>${m.id ? `<circle cx="${a[0]}" cy="${a[1]}" r="26" fill="transparent"/>` : ''}<circle cx="${a[0]}" cy="${a[1]}" r="11" fill="${m.col}" stroke="#0c151d" stroke-width="3"/><text class="strong" x="${a[0] + (side === 'end' ? 12 : side === 'start' ? -12 : 0)}" y="${ly}" text-anchor="${side}">${m.name}</text></g>`; }
   s.innerHTML = g; s._geo = { cx, cy };
 }
 function dragMarks(s, set) { let id = null; const mv = e => { if (!id) return; const b = s.getBoundingClientRect(), g = s._geo; set(id, Math.max(-60, Math.min(60, Math.round(Math.atan2(e.clientX - b.left - g.cx, Math.max(1, g.cy - (e.clientY - b.top))) / rad))), false); };
@@ -1536,15 +1570,16 @@ const cut1 = plot('#cut1', 236, (s, w, h) => { if (!S1.sol) return; const x = t 
   for (const t of [-60, -30, 0, 30, 60]) o += `<text x="${x(t)}" y="${h - 8}" text-anchor="middle">${neg(t, 0)}°</text>`;
   o += `<text x="46" y="28">dB</text><path d="M${x(S1.b)} 14V${h - 30}" stroke="${C.user}" stroke-width="2"/>`;
   s._c = {}; for (const k of ['beam', 'near', 'lut']) { const c = s._c[k] = RIS.cut(shown(k), S1.ti); o += `<path d="${path(c.map(p => [x(p[0]), y(p[1])]))}" fill="none" stroke="${C[k]}" stroke-width="${k === S1.mode ? 3 : 1.6}" ${k === 'beam' ? 'stroke-dasharray="2 4"' : ''} stroke-linejoin="round"/>`; }
-  if (hov1 !== null) { const i = Math.round((hov1 + 90) * 2), l = x(hov1), r = l > w - 170; o += `<path d="M${l} 14V${h - 30}" stroke="${C.fg}"/><rect x="${r ? l - 158 : l + 8}" y="18" width="150" height="82" rx="4" fill="#0c1219" stroke="rgba(138,170,200,.3)"/>`; [['Angle', neg(hov1, 1) + '°'], ['Table', neg(s._c.lut[i][1]) + ' dB'], ['Rounded', neg(s._c.near[i][1]) + ' dB'], ['Beam', neg(s._c.beam[i][1]) + ' dB']].forEach((q, j) => { o += `<text x="${(r ? l - 158 : l + 8) + 10}" y="${36 + j * 18}" style="fill:#93a3b5">${q[0]}</text><text x="${(r ? l - 158 : l + 8) + 140}" y="${36 + j * 18}" text-anchor="end" style="fill:#e6ecf2">${q[1]}</text>`; }); }
+  if (hov1 !== null) { const i = Math.round((hov1 + 90) * 2), l = x(hov1), r = l > w - 170; o += `<path d="M${l} 14V${h - 30}" stroke="${C.fg}"/><rect x="${r ? l - 158 : l + 8}" y="18" width="150" height="82" rx="4" fill="#131e28" stroke="rgba(138,170,200,.3)"/>`; [['Angle', neg(hov1, 1) + '°'], ['Table', neg(s._c.lut[i][1]) + ' dB'], ['Rounded', neg(s._c.near[i][1]) + ' dB'], ['Beam', neg(s._c.beam[i][1]) + ' dB']].forEach((q, j) => { o += `<text x="${(r ? l - 158 : l + 8) + 10}" y="${36 + j * 18}" style="fill:#a7b6c4">${q[0]}</text><text x="${(r ? l - 158 : l + 8) + 140}" y="${36 + j * 18}" text-anchor="end" style="fill:#e6edf2">${q[1]}</text>`; }); }
   s.innerHTML = o; });
 cut1.addEventListener('pointermove', e => { const b = cut1.getBoundingClientRect(), t = (e.clientX - b.left - 40) / (b.width - 50) * 180 - 90; hov1 = t < -90 || t > 90 ? null : Math.round(t * 2) / 2; cut1._draw(); });
 cut1.addEventListener('pointerleave', () => { hov1 = null; cut1._draw(); });
-const volt1 = plot('#volt1', 116, (s, w, h) => { if (!S1.sol) return; const v = RIS.volts(S1.sol[S1.mode]), bw = (w - 44) / 32; let o = `<text x="40" y="14">Volts sent to each column</text>`; for (const q of [0, 15]) o += `<text x="30" y="${h - 9 - q / 15 * 78}" text-anchor="end">${q}</text>`; o += `<path d="M36 ${h - 14}H${w - 8}" stroke="${C.line}"/>`; v.forEach((q, i) => { const H = Math.max(2, q / 15 * 78); o += `<rect x="${36 + i * bw + 1}" y="${h - 14 - H}" width="${bw - 2}" height="${H}" fill="#e0a84e"/>`; }); s.innerHTML = o; });
+const volt1 = plot('#volt1', 116, (s, w, h) => { if (!S1.sol) return; const v = RIS.volts(S1.sol[S1.mode]), bw = (w - 44) / 32; let o = `<text x="40" y="14">Volts sent to each column</text>`; for (const q of [0, 15]) o += `<text x="30" y="${h - 9 - q / 15 * 78}" text-anchor="end">${q}</text>`; o += `<path d="M36 ${h - 14}H${w - 8}" stroke="${C.line}"/>`; v.forEach((q, i) => { const H = Math.max(2, q / 15 * 78); o += `<rect x="${36 + i * bw + 1}" y="${h - 14 - H}" width="${bw - 2}" height="${H}" fill="#ecb36c"/>`; }); s.innerHTML = o; });
 function draw1() { const d = shown(S1.mode); $('#s1-big').textContent = d.con.toFixed(1) + ' dB'; $('#s1-txt').textContent = `more power reaches the user than the eavesdropper’s sector, ${label1[S1.mode]}${S1.eps ? ' and a 1% capacitance error' : ''}.` + (Math.abs(S1.b - S1.e) - S1.d < 7 ? ' They are too close together for a deep null.' : '');
   $('#s1-bo').textContent = neg(S1.b, 0) + '°'; $('#s1-eo').textContent = neg(S1.e, 0) + '°'; $('#s1-do').textContent = '±' + S1.d + '°'; pol1._draw(); cut1._draw(); volt1._draw(); hub.set('beam', { b: S1.b, e: S1.e, d: S1.d, cut: RIS.cut(d, S1.ti, -88, 88, 1), volts: RIS.volts(S1.sol[S1.mode]) }); }
 let q1 = 0, t1 = 0;
-function solve1(full) { clearTimeout(t1); if (full) { S1.sol = RIS.solve(S1.ti, S1.b, S1.e, S1.d, true); draw1(); return; } if (!q1) q1 = requestAnimationFrame(() => { q1 = 0; S1.sol = RIS.solve(S1.ti, S1.b, S1.e, S1.d, false); draw1(); }); t1 = setTimeout(() => solve1(true), 220); }
+let stop1 = null;
+function solve1(full) { clearTimeout(t1); stop1 && stop1(); if (full) { stop1 = RIS.refine(S1.ti, S1.b, S1.e, S1.d, s => { S1.sol = s; draw1(); }); return; } if (!q1) q1 = requestAnimationFrame(() => { q1 = 0; S1.sol = RIS.solve(S1.ti, S1.b, S1.e, S1.d, false); draw1(); }); t1 = setTimeout(() => solve1(true), 220); }
 const fillR = i => i.style.setProperty('--p', (i.value - i.min) / (i.max - i.min) * 100 + '%');
 for (const [id, k] of [['#s1-b', 'b'], ['#s1-e', 'e'], ['#s1-d', 'd']]) $(id).addEventListener('input', e => { S1[k] = +e.target.value; solve1(false); });
 dragMarks(pol1, (id, v, done) => { if (v !== null) { S1[id] = v; const i = $('#s1-' + id); i.value = v; fillR(i); solve1(false); } else if (done) solve1(true); });
@@ -1594,7 +1629,7 @@ for (const k in LAYERS) {
 window.pickLayer = (k, id) => pick[k](id);
 
 
-let ready = false; window.initStudies = () => { if (ready) return; ready = true; setBias(9.3); setState(3); set3(); solve1(true); $('#s2-so').textContent = neg(S2.s, 0) + '°'; $('#s2-jo').textContent = neg(S2.j, 0) + '°'; run2(false); show2(3, 128); $$('.study input[type=range]').forEach(i => { fillR(i); i.addEventListener('input', () => fillR(i)); }); };
+let ready = false; window.initStudies = () => { if (ready) return; ready = true; setBias(9.3); setState(3); set3(); S1.sol = RIS.solve(S1.ti, S1.b, S1.e, S1.d, false); draw1(); solve1(true); $('#s2-so').textContent = neg(S2.s, 0) + '°'; $('#s2-jo').textContent = neg(S2.j, 0) + '°'; run2(false); show2(3, 128); $$('.study input[type=range]').forEach(i => { fillR(i); i.addEventListener('input', () => fillR(i)); }); };
 })();
 </script>
 
@@ -1643,193 +1678,193 @@ let ready = false; window.initStudies = () => { if (ready) return; ready = true;
   const DIAGRAMS = {
     ris: `
       <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
-        <rect width="640" height="360" fill="#070d14"/>
+        <rect width="640" height="360" fill="#0d1720"/>
         <g stroke="#1b2d3e" stroke-width="1"><line x1="250" y1="80" x2="604" y2="80"/><line x1="250" y1="146" x2="604" y2="146"/><line x1="250" y1="212" x2="604" y2="212"/><line x1="250" y1="278" x2="604" y2="278"/></g>
-        <rect x="48" y="75" width="170" height="170" rx="8" fill="#0c1824" stroke="#2ee6b6" stroke-width="1.5"/>
-        <path d="M63 95h10v-5h20v5h10v30h-10v5h-20v-5h-10z" fill="#e0a84e" fill-opacity=".85"/><rect x="79" y="130" width="8" height="10" fill="#0a0f15" stroke="#2ee6b6"/><path d="M113 95h10v-5h20v5h10v30h-10v5h-20v-5h-10z" fill="#e0a84e" fill-opacity=".85"/><rect x="129" y="130" width="8" height="10" fill="#0a0f15" stroke="#2ee6b6"/><path d="M163 95h10v-5h20v5h10v30h-10v5h-20v-5h-10z" fill="#e0a84e" fill-opacity=".85"/><rect x="179" y="130" width="8" height="10" fill="#0a0f15" stroke="#2ee6b6"/><path d="M63 145h10v-5h20v5h10v30h-10v5h-20v-5h-10z" fill="#e0a84e" fill-opacity=".85"/><rect x="79" y="180" width="8" height="10" fill="#0a0f15" stroke="#2ee6b6"/><path d="M113 145h10v-5h20v5h10v30h-10v5h-20v-5h-10z" fill="#e0a84e" fill-opacity=".85"/><rect x="129" y="180" width="8" height="10" fill="#0a0f15" stroke="#2ee6b6"/><path d="M163 145h10v-5h20v5h10v30h-10v5h-20v-5h-10z" fill="#e0a84e" fill-opacity=".85"/><rect x="179" y="180" width="8" height="10" fill="#0a0f15" stroke="#2ee6b6"/><path d="M63 195h10v-5h20v5h10v30h-10v5h-20v-5h-10z" fill="#e0a84e" fill-opacity=".85"/><path d="M113 195h10v-5h20v5h10v30h-10v5h-20v-5h-10z" fill="#e0a84e" fill-opacity=".85"/><path d="M163 195h10v-5h20v5h10v30h-10v5h-20v-5h-10z" fill="#e0a84e" fill-opacity=".85"/>
-        <text x="133" y="268" font-family="IBM Plex Mono, monospace" font-size="11" fill="#2ee6b6" text-anchor="middle">7.8 GHz VARACTOR RIS</text>
-        <text x="133" y="286" font-family="IBM Plex Mono, monospace" font-size="10" fill="#93a3b5" text-anchor="middle">32 columns, one voltage each</text>
-        <rect x="421.1" y="62" width="11.8" height="222" fill="#e0a84e" fill-opacity=".2"/>
-        <path d="M253.93333333333334 284L253.9 284.0L255.9 278.0L257.9 266.0L259.8 257.0L261.8 250.0L263.8 244.5L265.7 240.2L267.7 237.0L269.7 234.8L271.6 233.5L273.6 233.3L275.6 234.2L277.5 236.5L279.5 240.7L281.5 247.3L283.4 257.7L285.4 273.7L287.4 284.0L289.3 272.2L291.3 247.0L293.3 227.7L295.2 212.6L297.2 200.2L299.2 189.8L301.1 180.9L303.1 173.2L305.1 166.6L307.0 160.8L309.0 155.9L311.0 151.8L312.9 148.5L314.9 145.9L316.9 144.3L318.8 143.6L320.8 143.9L322.8 145.4L324.7 148.4L326.7 153.4L328.7 161.1L330.6 173.3L332.6 194.4L334.6 248.7L336.5 224.4L338.5 181.1L340.5 159.1L342.4 144.5L344.4 133.9L346.4 126.0L348.3 120.1L350.3 116.1L352.3 113.7L354.2 112.9L356.2 113.8L358.2 116.7L360.1 122.2L362.1 131.2L364.1 146.3L366.0 175.2L368.0 219.6L370.0 161.1L371.9 133.1L373.9 115.8L375.9 103.7L377.8 94.8L379.8 88.1L381.8 83.1L383.7 79.6L385.7 77.4L387.7 76.3L389.6 76.4L391.6 77.5L393.6 79.7L395.5 82.9L397.5 87.3L399.5 92.8L401.4 99.5L403.4 107.6L405.4 117.1L407.3 128.4L409.3 141.6L411.3 157.2L413.2 176.0L415.2 198.8L417.2 227.8L419.1 267.3L421.1 284.0L423.1 284.0L425.0 284.0L427.0 284.0L429.0 284.0L430.9 284.0L432.9 284.0L434.9 284.0L436.8 254.1L438.8 231.0L440.8 214.5L442.7 202.3L444.7 193.5L446.7 187.3L448.6 183.5L450.6 181.8L452.6 182.2L454.5 184.8L456.5 189.6L458.5 197.2L460.4 208.3L462.4 224.6L464.4 251.0L466.3 284.0L468.3 274.1L470.3 244.9L472.2 230.9L474.2 223.7L476.2 220.6L478.1 220.6L480.1 223.0L482.1 227.5L484.0 234.0L486.0 242.1L488.0 251.6L489.9 261.8L491.9 272.0L493.9 280.4L495.8 283.8L497.8 279.2L499.8 268.8L501.7 257.0L503.7 246.3L505.7 237.2L507.6 229.8L509.6 224.0L511.6 219.8L513.5 216.9L515.5 215.4L517.5 215.1L519.4 216.0L521.4 218.3L523.4 221.8L525.3 226.9L527.3 233.8L529.3 242.9L531.2 254.8L533.2 270.6L535.2 284.0L537.1 284.0L539.1 282.7L541.1 267.3L543.0 256.1L545.0 248.1L547.0 242.3L548.9 238.3L550.9 235.5L552.9 233.9L554.8 233.1L556.8 233.1L558.8 233.7L560.7 235.0L562.7 236.8L564.7 239.0L566.6 241.8L568.6 244.9L570.6 248.5L572.5 252.4L574.5 256.7L576.5 261.4L578.4 266.4L580.4 271.8L582.4 277.6L584.3 283.8L586.3 284.0L588.3 284.0L590.2 284.0L592.2 284.0L594.2 284.0L596.1 284.0L598.1 284.0L600.1 284.0L600.0666666666666 284Z" fill="rgba(46,230,182,0.14)" stroke="#2ee6b6" stroke-width="2.2" stroke-linejoin="round"/>
-        <line x1="427" y1="96" x2="427" y2="284" stroke="#e0a84e" stroke-dasharray="4 4" stroke-width="1.5"/>
-        <rect x="446" y="96" width="156" height="42" rx="5" fill="#0d151f" stroke="#e0a84e"/>
-        <text x="524" y="114" font-family="IBM Plex Mono, monospace" font-size="10" fill="#e0a84e" text-anchor="middle">EAVESDROPPER NULL (0°)</text>
-        <text x="524" y="129" font-family="IBM Plex Mono, monospace" font-size="10" fill="#e6ecf2" text-anchor="middle">47.4 dB contrast, sim.</text>
-        <text x="387.7" y="50" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#2ee6b6" text-anchor="middle">USER BEAM (−20°)</text>
-        <text x="427" y="304" font-family="IBM Plex Mono, monospace" font-size="10" fill="#93a3b5" text-anchor="middle">Computed from the CST look-up table</text>
+        <rect x="48" y="75" width="170" height="170" rx="8" fill="#16242f" stroke="#52dfba" stroke-width="1.5"/>
+        <path d="M63 95h10v-5h20v5h10v30h-10v5h-20v-5h-10z" fill="#ecb36c" fill-opacity=".85"/><rect x="79" y="130" width="8" height="10" fill="#0f1922" stroke="#52dfba"/><path d="M113 95h10v-5h20v5h10v30h-10v5h-20v-5h-10z" fill="#ecb36c" fill-opacity=".85"/><rect x="129" y="130" width="8" height="10" fill="#0f1922" stroke="#52dfba"/><path d="M163 95h10v-5h20v5h10v30h-10v5h-20v-5h-10z" fill="#ecb36c" fill-opacity=".85"/><rect x="179" y="130" width="8" height="10" fill="#0f1922" stroke="#52dfba"/><path d="M63 145h10v-5h20v5h10v30h-10v5h-20v-5h-10z" fill="#ecb36c" fill-opacity=".85"/><rect x="79" y="180" width="8" height="10" fill="#0f1922" stroke="#52dfba"/><path d="M113 145h10v-5h20v5h10v30h-10v5h-20v-5h-10z" fill="#ecb36c" fill-opacity=".85"/><rect x="129" y="180" width="8" height="10" fill="#0f1922" stroke="#52dfba"/><path d="M163 145h10v-5h20v5h10v30h-10v5h-20v-5h-10z" fill="#ecb36c" fill-opacity=".85"/><rect x="179" y="180" width="8" height="10" fill="#0f1922" stroke="#52dfba"/><path d="M63 195h10v-5h20v5h10v30h-10v5h-20v-5h-10z" fill="#ecb36c" fill-opacity=".85"/><path d="M113 195h10v-5h20v5h10v30h-10v5h-20v-5h-10z" fill="#ecb36c" fill-opacity=".85"/><path d="M163 195h10v-5h20v5h10v30h-10v5h-20v-5h-10z" fill="#ecb36c" fill-opacity=".85"/>
+        <text x="133" y="268" font-family="IBM Plex Mono, monospace" font-size="11" fill="#52dfba" text-anchor="middle">7.8 GHz VARACTOR RIS</text>
+        <text x="133" y="286" font-family="IBM Plex Mono, monospace" font-size="10" fill="#a7b6c4" text-anchor="middle">32 columns, one voltage each</text>
+        <rect x="421.1" y="62" width="11.8" height="222" fill="#ecb36c" fill-opacity=".2"/>
+        <path d="M253.93333333333334 284L253.9 284.0L255.9 278.0L257.9 266.0L259.8 257.0L261.8 250.0L263.8 244.5L265.7 240.2L267.7 237.0L269.7 234.8L271.6 233.5L273.6 233.3L275.6 234.2L277.5 236.5L279.5 240.7L281.5 247.3L283.4 257.7L285.4 273.7L287.4 284.0L289.3 272.2L291.3 247.0L293.3 227.7L295.2 212.6L297.2 200.2L299.2 189.8L301.1 180.9L303.1 173.2L305.1 166.6L307.0 160.8L309.0 155.9L311.0 151.8L312.9 148.5L314.9 145.9L316.9 144.3L318.8 143.6L320.8 143.9L322.8 145.4L324.7 148.4L326.7 153.4L328.7 161.1L330.6 173.3L332.6 194.4L334.6 248.7L336.5 224.4L338.5 181.1L340.5 159.1L342.4 144.5L344.4 133.9L346.4 126.0L348.3 120.1L350.3 116.1L352.3 113.7L354.2 112.9L356.2 113.8L358.2 116.7L360.1 122.2L362.1 131.2L364.1 146.3L366.0 175.2L368.0 219.6L370.0 161.1L371.9 133.1L373.9 115.8L375.9 103.7L377.8 94.8L379.8 88.1L381.8 83.1L383.7 79.6L385.7 77.4L387.7 76.3L389.6 76.4L391.6 77.5L393.6 79.7L395.5 82.9L397.5 87.3L399.5 92.8L401.4 99.5L403.4 107.6L405.4 117.1L407.3 128.4L409.3 141.6L411.3 157.2L413.2 176.0L415.2 198.8L417.2 227.8L419.1 267.3L421.1 284.0L423.1 284.0L425.0 284.0L427.0 284.0L429.0 284.0L430.9 284.0L432.9 284.0L434.9 284.0L436.8 254.1L438.8 231.0L440.8 214.5L442.7 202.3L444.7 193.5L446.7 187.3L448.6 183.5L450.6 181.8L452.6 182.2L454.5 184.8L456.5 189.6L458.5 197.2L460.4 208.3L462.4 224.6L464.4 251.0L466.3 284.0L468.3 274.1L470.3 244.9L472.2 230.9L474.2 223.7L476.2 220.6L478.1 220.6L480.1 223.0L482.1 227.5L484.0 234.0L486.0 242.1L488.0 251.6L489.9 261.8L491.9 272.0L493.9 280.4L495.8 283.8L497.8 279.2L499.8 268.8L501.7 257.0L503.7 246.3L505.7 237.2L507.6 229.8L509.6 224.0L511.6 219.8L513.5 216.9L515.5 215.4L517.5 215.1L519.4 216.0L521.4 218.3L523.4 221.8L525.3 226.9L527.3 233.8L529.3 242.9L531.2 254.8L533.2 270.6L535.2 284.0L537.1 284.0L539.1 282.7L541.1 267.3L543.0 256.1L545.0 248.1L547.0 242.3L548.9 238.3L550.9 235.5L552.9 233.9L554.8 233.1L556.8 233.1L558.8 233.7L560.7 235.0L562.7 236.8L564.7 239.0L566.6 241.8L568.6 244.9L570.6 248.5L572.5 252.4L574.5 256.7L576.5 261.4L578.4 266.4L580.4 271.8L582.4 277.6L584.3 283.8L586.3 284.0L588.3 284.0L590.2 284.0L592.2 284.0L594.2 284.0L596.1 284.0L598.1 284.0L600.1 284.0L600.0666666666666 284Z" fill="rgba(82,223,186,0.14)" stroke="#52dfba" stroke-width="2.2" stroke-linejoin="round"/>
+        <line x1="427" y1="96" x2="427" y2="284" stroke="#ecb36c" stroke-dasharray="4 4" stroke-width="1.5"/>
+        <rect x="446" y="96" width="156" height="42" rx="5" fill="#0d151f" stroke="#ecb36c"/>
+        <text x="524" y="114" font-family="IBM Plex Mono, monospace" font-size="10" fill="#ecb36c" text-anchor="middle">EAVESDROPPER NULL (0°)</text>
+        <text x="524" y="129" font-family="IBM Plex Mono, monospace" font-size="10" fill="#e6edf2" text-anchor="middle">47.4 dB contrast, sim.</text>
+        <text x="387.7" y="50" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#52dfba" text-anchor="middle">USER BEAM (−20°)</text>
+        <text x="427" y="304" font-family="IBM Plex Mono, monospace" font-size="10" fill="#a7b6c4" text-anchor="middle">Computed from the CST look-up table</text>
       </svg>`,
     jammer: `
       <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
-        <rect width="640" height="360" fill="#070d14"/>
+        <rect width="640" height="360" fill="#0d1720"/>
         <g fill="none" stroke="#1b2d3e"><path d="M40 262a120 120 0 01240 0M80 262a80 80 0 01160 0M120 262a40 40 0 0180 0"/></g>
-        <path d="M160 262C118 232 92 168 108 140C128 128 152 190 160 262C170 216 176 190 184 192C190 200 176 232 160 262C196 236 226 222 232 232C232 246 196 256 160 262Z" fill="rgba(46,230,182,.16)" stroke="#2ee6b6" stroke-width="2.2" stroke-linejoin="round"/>
-        <line x1="160" y1="262" x2="222" y2="124" stroke="#e0a84e" stroke-width="1.8" stroke-dasharray="5 4"/>
-        <circle cx="98" cy="118" r="9" fill="#2ee6b6"/><text x="98" y="98" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#2ee6b6" text-anchor="middle">TRANSMITTER</text>
-        <circle cx="226" cy="116" r="9" fill="#e0a84e"/><text x="226" y="96" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#e0a84e" text-anchor="middle">JAMMER</text>
-        <g fill="#e0a84e"><rect x="88" y="268" width="7" height="11"/><rect x="97" y="268" width="7" height="11"/><rect x="106" y="268" width="7" height="11"/><rect x="115" y="268" width="7" height="11"/><rect x="124" y="268" width="7" height="11"/><rect x="133" y="268" width="7" height="11"/><rect x="142" y="268" width="7" height="11"/><rect x="151" y="268" width="7" height="11"/><rect x="160" y="268" width="7" height="11"/><rect x="169" y="268" width="7" height="11"/><rect x="178" y="268" width="7" height="11"/><rect x="187" y="268" width="7" height="11"/><rect x="196" y="268" width="7" height="11"/><rect x="205" y="268" width="7" height="11"/><rect x="214" y="268" width="7" height="11"/><rect x="223" y="268" width="7" height="11"/></g>
-        <text x="160" y="300" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#93a3b5" text-anchor="middle">16-COLUMN VARACTOR RIS</text>
-        <rect x="330" y="52" width="268" height="62" rx="7" fill="#0c1824" stroke="#93a3b5"/><text x="464" y="79" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#e6ecf2" text-anchor="middle">SENSE · 16 LEARNED PATTERNS</text><text x="464" y="98" font-family="IBM Plex Mono, monospace" font-size="10" fill="#93a3b5" text-anchor="middle">Power detector only, 2.05 ms</text>
-        <line x1="464" y1="114" x2="464" y2="144" stroke="#2ee6b6" stroke-width="2"/>
-        <rect x="330" y="144" width="268" height="62" rx="7" fill="#0c1824" stroke="#2ee6b6" stroke-width="1.6"/><text x="464" y="171" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#2ee6b6" text-anchor="middle">DECODE · NEURAL NETWORK</text><text x="464" y="190" font-family="IBM Plex Mono, monospace" font-size="10" fill="#e6ecf2" text-anchor="middle">Jammer angle to 0.60°</text>
-        <line x1="464" y1="206" x2="464" y2="236" stroke="#e0a84e" stroke-width="2"/>
-        <rect x="330" y="236" width="268" height="62" rx="7" fill="#0c1824" stroke="#e0a84e"/><text x="464" y="263" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#e0a84e" text-anchor="middle">NULL · CLOSED LOOP</text><text x="464" y="282" font-family="IBM Plex Mono, monospace" font-size="10" fill="#93a3b5" text-anchor="middle">129 readings, +17.6 dB median</text>
+        <path d="M160 262C118 232 92 168 108 140C128 128 152 190 160 262C170 216 176 190 184 192C190 200 176 232 160 262C196 236 226 222 232 232C232 246 196 256 160 262Z" fill="rgba(82,223,186,.16)" stroke="#52dfba" stroke-width="2.2" stroke-linejoin="round"/>
+        <line x1="160" y1="262" x2="222" y2="124" stroke="#ecb36c" stroke-width="1.8" stroke-dasharray="5 4"/>
+        <circle cx="98" cy="118" r="9" fill="#52dfba"/><text x="98" y="98" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#52dfba" text-anchor="middle">TRANSMITTER</text>
+        <circle cx="226" cy="116" r="9" fill="#ecb36c"/><text x="226" y="96" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#ecb36c" text-anchor="middle">JAMMER</text>
+        <g fill="#ecb36c"><rect x="88" y="268" width="7" height="11"/><rect x="97" y="268" width="7" height="11"/><rect x="106" y="268" width="7" height="11"/><rect x="115" y="268" width="7" height="11"/><rect x="124" y="268" width="7" height="11"/><rect x="133" y="268" width="7" height="11"/><rect x="142" y="268" width="7" height="11"/><rect x="151" y="268" width="7" height="11"/><rect x="160" y="268" width="7" height="11"/><rect x="169" y="268" width="7" height="11"/><rect x="178" y="268" width="7" height="11"/><rect x="187" y="268" width="7" height="11"/><rect x="196" y="268" width="7" height="11"/><rect x="205" y="268" width="7" height="11"/><rect x="214" y="268" width="7" height="11"/><rect x="223" y="268" width="7" height="11"/></g>
+        <text x="160" y="300" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#a7b6c4" text-anchor="middle">16-COLUMN VARACTOR RIS</text>
+        <rect x="330" y="52" width="268" height="62" rx="7" fill="#16242f" stroke="#a7b6c4"/><text x="464" y="79" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#e6edf2" text-anchor="middle">SENSE · 16 LEARNED PATTERNS</text><text x="464" y="98" font-family="IBM Plex Mono, monospace" font-size="10" fill="#a7b6c4" text-anchor="middle">Power detector only, 2.05 ms</text>
+        <line x1="464" y1="114" x2="464" y2="144" stroke="#52dfba" stroke-width="2"/>
+        <rect x="330" y="144" width="268" height="62" rx="7" fill="#16242f" stroke="#52dfba" stroke-width="1.6"/><text x="464" y="171" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#52dfba" text-anchor="middle">DECODE · NEURAL NETWORK</text><text x="464" y="190" font-family="IBM Plex Mono, monospace" font-size="10" fill="#e6edf2" text-anchor="middle">Jammer angle to 0.60°</text>
+        <line x1="464" y1="206" x2="464" y2="236" stroke="#ecb36c" stroke-width="2"/>
+        <rect x="330" y="236" width="268" height="62" rx="7" fill="#16242f" stroke="#ecb36c"/><text x="464" y="263" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#ecb36c" text-anchor="middle">NULL · CLOSED LOOP</text><text x="464" y="282" font-family="IBM Plex Mono, monospace" font-size="10" fill="#a7b6c4" text-anchor="middle">129 readings, +17.6 dB median</text>
       </svg>`,
     chipless: `
       <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
-        <rect width="640" height="360" fill="#070d14"/>
+        <rect width="640" height="360" fill="#0d1720"/>
         <!-- Concentric Split-Ring Resonators -->
         <g transform="translate(155,175)">
-          <circle r="92" fill="none" stroke="#e0a84e" stroke-width="4" stroke-dasharray="260 28"/>
-          <circle r="66" fill="none" stroke="#2ee6b6" stroke-width="4" stroke-dasharray="185 22" transform="rotate(180)"/>
-          <circle r="40" fill="none" stroke="#e0a84e" stroke-width="4" stroke-dasharray="110 18"/>
-          <circle r="16" fill="#0c1824" stroke="#2ee6b6" stroke-width="1.5"/>
-          <text y="122" font-family="IBM Plex Mono, monospace" font-size="11" fill="#e6ecf2" text-anchor="middle">SPLIT-RING SWEAT TAG</text>
+          <circle r="92" fill="none" stroke="#ecb36c" stroke-width="4" stroke-dasharray="260 28"/>
+          <circle r="66" fill="none" stroke="#52dfba" stroke-width="4" stroke-dasharray="185 22" transform="rotate(180)"/>
+          <circle r="40" fill="none" stroke="#ecb36c" stroke-width="4" stroke-dasharray="110 18"/>
+          <circle r="16" fill="#16242f" stroke="#52dfba" stroke-width="1.5"/>
+          <text y="122" font-family="IBM Plex Mono, monospace" font-size="11" fill="#e6edf2" text-anchor="middle">SPLIT-RING SWEAT TAG</text>
         </g>
         <!-- Backscatter S21 Frequency Shift -->
         <rect x="305" y="55" width="295" height="235" rx="8" fill="#0b131d" stroke="#1e3246"/>
-        <path d="M 325 110 L 435 110 Q 455 110 465 245 Q 475 110 495 110 L 580 110" fill="none" stroke="#2ee6b6" stroke-width="2"/>
-        <path d="M 325 110 L 375 110 Q 395 110 405 232 Q 415 110 435 110 L 580 110" fill="none" stroke="#e0a84e" stroke-width="2" stroke-dasharray="5 3"/>
-        <text x="500" y="266" font-family="IBM Plex Mono, monospace" font-size="10" fill="#2ee6b6" text-anchor="middle">f₀ (dry)</text>
-        <text x="390" y="266" font-family="IBM Plex Mono, monospace" font-size="10" fill="#e0a84e" text-anchor="middle">f₀ − Δf (sweat)</text>
-        <text x="452" y="82" font-family="IBM Plex Mono, monospace" font-size="11" fill="#93a3b5" text-anchor="middle">CHIPLESS ECHO SHIFT (CONCEPT)</text>
+        <path d="M 325 110 L 435 110 Q 455 110 465 245 Q 475 110 495 110 L 580 110" fill="none" stroke="#52dfba" stroke-width="2"/>
+        <path d="M 325 110 L 375 110 Q 395 110 405 232 Q 415 110 435 110 L 580 110" fill="none" stroke="#ecb36c" stroke-width="2" stroke-dasharray="5 3"/>
+        <text x="500" y="266" font-family="IBM Plex Mono, monospace" font-size="10" fill="#52dfba" text-anchor="middle">f₀ (dry)</text>
+        <text x="390" y="266" font-family="IBM Plex Mono, monospace" font-size="10" fill="#ecb36c" text-anchor="middle">f₀ − Δf (sweat)</text>
+        <text x="452" y="82" font-family="IBM Plex Mono, monospace" font-size="11" fill="#a7b6c4" text-anchor="middle">CHIPLESS ECHO SHIFT (CONCEPT)</text>
       </svg>`,
     smartchair: `
       <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
-        <rect width="640" height="360" fill="#070d14"/>
+        <rect width="640" height="360" fill="#0d1720"/>
         <!-- Main SoM Board -->
-        <rect x="44" y="48" width="230" height="115" rx="8" fill="#0c1824" stroke="#2ee6b6" stroke-width="1.8"/>
-        <text x="159" y="76" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#2ee6b6" text-anchor="middle">MAIN LINUX SoM BOARD</text>
-        <text x="159" y="98" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#e6ecf2" text-anchor="middle">Rockchip PX30 · Debian Linux</text>
-        <text x="159" y="118" font-family="IBM Plex Mono, monospace" font-size="10" fill="#93a3b5" text-anchor="middle">PCM1690 8-Ch Audio DAC + AMP</text>
-        <text x="159" y="138" font-family="IBM Plex Mono, monospace" font-size="10" fill="#e0a84e" text-anchor="middle">UART / I²S / Touch UI Host</text>
+        <rect x="44" y="48" width="230" height="115" rx="8" fill="#16242f" stroke="#52dfba" stroke-width="1.8"/>
+        <text x="159" y="76" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#52dfba" text-anchor="middle">MAIN LINUX SoM BOARD</text>
+        <text x="159" y="98" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#e6edf2" text-anchor="middle">Rockchip PX30 · Debian Linux</text>
+        <text x="159" y="118" font-family="IBM Plex Mono, monospace" font-size="10" fill="#a7b6c4" text-anchor="middle">PCM1690 8-Ch Audio DAC + AMP</text>
+        <text x="159" y="138" font-family="IBM Plex Mono, monospace" font-size="10" fill="#ecb36c" text-anchor="middle">UART / I²S / Touch UI Host</text>
 
         <!-- RS-485 Bus -->
-        <line x1="159" y1="163" x2="159" y2="215" stroke="#e0a84e" stroke-width="2.5"/>
-        <line x1="115" y1="215" x2="525" y2="215" stroke="#e0a84e" stroke-width="2.5"/>
-        <text x="340" y="205" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#e0a84e" text-anchor="middle">DIFFERENTIAL RS-485 INDUSTRIAL BUS</text>
+        <line x1="159" y1="163" x2="159" y2="215" stroke="#ecb36c" stroke-width="2.5"/>
+        <line x1="115" y1="215" x2="525" y2="215" stroke="#ecb36c" stroke-width="2.5"/>
+        <text x="340" y="205" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#ecb36c" text-anchor="middle">DIFFERENTIAL RS-485 INDUSTRIAL BUS</text>
 
         <!-- Master RP2040 -->
-        <rect x="44" y="238" width="165" height="82" rx="7" fill="#0c1824" stroke="#2ee6b6" stroke-width="1.4"/>
-        <line x1="126" y1="215" x2="126" y2="238" stroke="#e0a84e" stroke-width="2"/>
-        <text x="126" y="266" font-family="IBM Plex Mono, monospace" font-size="11" fill="#2ee6b6" text-anchor="middle">RP2040 MASTER</text>
-        <text x="126" y="286" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#93a3b5" text-anchor="middle">MicroPython Bus Arbiter</text>
-        <text x="126" y="303" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#93a3b5" text-anchor="middle">Telemetry &amp; Fault Watchdog</text>
+        <rect x="44" y="238" width="165" height="82" rx="7" fill="#16242f" stroke="#52dfba" stroke-width="1.4"/>
+        <line x1="126" y1="215" x2="126" y2="238" stroke="#ecb36c" stroke-width="2"/>
+        <text x="126" y="266" font-family="IBM Plex Mono, monospace" font-size="11" fill="#52dfba" text-anchor="middle">RP2040 MASTER</text>
+        <text x="126" y="286" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#a7b6c4" text-anchor="middle">MicroPython Bus Arbiter</text>
+        <text x="126" y="303" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#a7b6c4" text-anchor="middle">Telemetry &amp; Fault Watchdog</text>
 
         <!-- Slave 1 RP2350A -->
-        <rect x="236" y="238" width="175" height="82" rx="7" fill="#0c1824" stroke="#93a3b5" stroke-width="1.4"/>
-        <line x1="323" y1="215" x2="323" y2="238" stroke="#e0a84e" stroke-width="2"/>
-        <text x="323" y="266" font-family="IBM Plex Mono, monospace" font-size="11" fill="#e6ecf2" text-anchor="middle">RP2350A SLAVE 01</text>
-        <text x="323" y="286" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#93a3b5" text-anchor="middle">Linear Actuators &amp; PWM</text>
-        <text x="323" y="303" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#93a3b5" text-anchor="middle">Multi-Zone Massage Motors</text>
+        <rect x="236" y="238" width="175" height="82" rx="7" fill="#16242f" stroke="#a7b6c4" stroke-width="1.4"/>
+        <line x1="323" y1="215" x2="323" y2="238" stroke="#ecb36c" stroke-width="2"/>
+        <text x="323" y="266" font-family="IBM Plex Mono, monospace" font-size="11" fill="#e6edf2" text-anchor="middle">RP2350A SLAVE 01</text>
+        <text x="323" y="286" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#a7b6c4" text-anchor="middle">Linear Actuators &amp; PWM</text>
+        <text x="323" y="303" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#a7b6c4" text-anchor="middle">Multi-Zone Massage Motors</text>
 
         <!-- Slave 2 RP2350A -->
-        <rect x="436" y="238" width="165" height="82" rx="7" fill="#0c1824" stroke="#93a3b5" stroke-width="1.4"/>
-        <line x1="518" y1="215" x2="518" y2="238" stroke="#e0a84e" stroke-width="2"/>
-        <text x="518" y="266" font-family="IBM Plex Mono, monospace" font-size="11" fill="#e6ecf2" text-anchor="middle">RP2350A SLAVE 02</text>
-        <text x="518" y="286" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#93a3b5" text-anchor="middle">Peltier H-Bridge Cooling</text>
-        <text x="518" y="303" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#93a3b5" text-anchor="middle">Closed-Loop NTC PID</text>
+        <rect x="436" y="238" width="165" height="82" rx="7" fill="#16242f" stroke="#a7b6c4" stroke-width="1.4"/>
+        <line x1="518" y1="215" x2="518" y2="238" stroke="#ecb36c" stroke-width="2"/>
+        <text x="518" y="266" font-family="IBM Plex Mono, monospace" font-size="11" fill="#e6edf2" text-anchor="middle">RP2350A SLAVE 02</text>
+        <text x="518" y="286" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#a7b6c4" text-anchor="middle">Peltier H-Bridge Cooling</text>
+        <text x="518" y="303" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#a7b6c4" text-anchor="middle">Closed-Loop NTC PID</text>
 
         <!-- Audio Subsystem Box -->
-        <rect x="330" y="48" width="271" height="115" rx="8" fill="#0c1824" stroke="#e0a84e" stroke-width="1.4"/>
-        <line x1="274" y1="105" x2="330" y2="105" stroke="#2ee6b6" stroke-width="2"/>
-        <text x="465" y="76" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#e0a84e" text-anchor="middle">ISOLATED POWER &amp; AUDIO</text>
-        <text x="465" y="98" font-family="IBM Plex Mono, monospace" font-size="10" fill="#e6ecf2" text-anchor="middle">24V → 12V / 5V / 3.3V Synchronous Buck</text>
-        <text x="465" y="118" font-family="IBM Plex Mono, monospace" font-size="10" fill="#93a3b5" text-anchor="middle">Class-D Spatial Transducers</text>
-        <text x="465" y="138" font-family="IBM Plex Mono, monospace" font-size="10" fill="#2ee6b6" text-anchor="middle">EMI-Filtered Mixed-Signal Grounding</text>
+        <rect x="330" y="48" width="271" height="115" rx="8" fill="#16242f" stroke="#ecb36c" stroke-width="1.4"/>
+        <line x1="274" y1="105" x2="330" y2="105" stroke="#52dfba" stroke-width="2"/>
+        <text x="465" y="76" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#ecb36c" text-anchor="middle">ISOLATED POWER &amp; AUDIO</text>
+        <text x="465" y="98" font-family="IBM Plex Mono, monospace" font-size="10" fill="#e6edf2" text-anchor="middle">24V → 12V / 5V / 3.3V Synchronous Buck</text>
+        <text x="465" y="118" font-family="IBM Plex Mono, monospace" font-size="10" fill="#a7b6c4" text-anchor="middle">Class-D Spatial Transducers</text>
+        <text x="465" y="138" font-family="IBM Plex Mono, monospace" font-size="10" fill="#52dfba" text-anchor="middle">EMI-Filtered Mixed-Signal Grounding</text>
       </svg>`,
     hydro: `
       <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
-        <rect width="640" height="360" fill="#070d14"/>
+        <rect width="640" height="360" fill="#0d1720"/>
         <!-- Turbine Rotor -->
         <g transform="translate(155,175)">
-          <circle r="86" fill="#0c1824" stroke="#2ee6b6" stroke-width="1.5" stroke-dasharray="6 4"/>
-          <circle r="24" fill="#132636" stroke="#e0a84e" stroke-width="2"/>
-          <path d="M0 -24 C22 -48, 42 -68, 12 -82 C-6 -64, -12 -44, 0 -24 Z" fill="#2ee6b6" fill-opacity="0.75"/>
-          <path d="M0 -24 C22 -48, 42 -68, 12 -82 C-6 -64, -12 -44, 0 -24 Z" fill="#2ee6b6" fill-opacity="0.75" transform="rotate(90)"/>
-          <path d="M0 -24 C22 -48, 42 -68, 12 -82 C-6 -64, -12 -44, 0 -24 Z" fill="#2ee6b6" fill-opacity="0.75" transform="rotate(180)"/>
-          <path d="M0 -24 C22 -48, 42 -68, 12 -82 C-6 -64, -12 -44, 0 -24 Z" fill="#2ee6b6" fill-opacity="0.75" transform="rotate(270)"/>
-          <text y="116" font-family="IBM Plex Mono, monospace" font-size="11" fill="#93a3b5" text-anchor="middle">10×10×2.5 IN HYDRO CHASSIS</text>
+          <circle r="86" fill="#16242f" stroke="#52dfba" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <circle r="24" fill="#132636" stroke="#ecb36c" stroke-width="2"/>
+          <path d="M0 -24 C22 -48, 42 -68, 12 -82 C-6 -64, -12 -44, 0 -24 Z" fill="#52dfba" fill-opacity="0.75"/>
+          <path d="M0 -24 C22 -48, 42 -68, 12 -82 C-6 -64, -12 -44, 0 -24 Z" fill="#52dfba" fill-opacity="0.75" transform="rotate(90)"/>
+          <path d="M0 -24 C22 -48, 42 -68, 12 -82 C-6 -64, -12 -44, 0 -24 Z" fill="#52dfba" fill-opacity="0.75" transform="rotate(180)"/>
+          <path d="M0 -24 C22 -48, 42 -68, 12 -82 C-6 -64, -12 -44, 0 -24 Z" fill="#52dfba" fill-opacity="0.75" transform="rotate(270)"/>
+          <text y="116" font-family="IBM Plex Mono, monospace" font-size="11" fill="#a7b6c4" text-anchor="middle">10×10×2.5 IN HYDRO CHASSIS</text>
         </g>
         <!-- Power Conditioning Pipeline -->
-        <rect x="300" y="68" width="295" height="64" rx="7" fill="#0c1824" stroke="#e0a84e"/>
-        <text x="447" y="95" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#e0a84e" text-anchor="middle">RECTIFIER &amp; INPUT FILTER</text>
-        <text x="447" y="115" font-family="IBM Plex Mono, monospace" font-size="10" fill="#93a3b5" text-anchor="middle">Schottky Bridge + Bulk Decoupling (2V–16V)</text>
+        <rect x="300" y="68" width="295" height="64" rx="7" fill="#16242f" stroke="#ecb36c"/>
+        <text x="447" y="95" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#ecb36c" text-anchor="middle">RECTIFIER &amp; INPUT FILTER</text>
+        <text x="447" y="115" font-family="IBM Plex Mono, monospace" font-size="10" fill="#a7b6c4" text-anchor="middle">Schottky Bridge + Bulk Decoupling (2V–16V)</text>
 
-        <line x1="447" y1="132" x2="447" y2="162" stroke="#2ee6b6" stroke-width="2"/>
+        <line x1="447" y1="132" x2="447" y2="162" stroke="#52dfba" stroke-width="2"/>
 
-        <rect x="300" y="162" width="295" height="64" rx="7" fill="#0c1824" stroke="#2ee6b6" stroke-width="1.6"/>
-        <text x="447" y="189" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#2ee6b6" text-anchor="middle">TPS63070 BUCK-BOOST PCB</text>
-        <text x="447" y="209" font-family="IBM Plex Mono, monospace" font-size="10" fill="#e6ecf2" text-anchor="middle">Regulated 5.0V / 3.3V Output · 94% Peak Eff.</text>
+        <rect x="300" y="162" width="295" height="64" rx="7" fill="#16242f" stroke="#52dfba" stroke-width="1.6"/>
+        <text x="447" y="189" font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#52dfba" text-anchor="middle">TPS63070 BUCK-BOOST PCB</text>
+        <text x="447" y="209" font-family="IBM Plex Mono, monospace" font-size="10" fill="#e6edf2" text-anchor="middle">Regulated 5.0V / 3.3V Output · 94% Peak Eff.</text>
 
-        <line x1="447" y1="226" x2="447" y2="254" stroke="#2ee6b6" stroke-width="2"/>
+        <line x1="447" y1="226" x2="447" y2="254" stroke="#52dfba" stroke-width="2"/>
 
-        <rect x="300" y="254" width="295" height="50" rx="7" fill="#0c1824" stroke="#93a3b5"/>
-        <text x="447" y="284" font-family="IBM Plex Mono, monospace" font-size="11" fill="#e6ecf2" text-anchor="middle">USB / Li-Ion Storage &amp; Sensor Load</text>
+        <rect x="300" y="254" width="295" height="50" rx="7" fill="#16242f" stroke="#a7b6c4"/>
+        <text x="447" y="284" font-family="IBM Plex Mono, monospace" font-size="11" fill="#e6edf2" text-anchor="middle">USB / Li-Ion Storage &amp; Sensor Load</text>
       </svg>`,
     motor: `
       <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
-        <rect width="640" height="360" fill="#070d14"/>
+        <rect width="640" height="360" fill="#0d1720"/>
         <!-- Waveform Plot -->
         <rect x="44" y="46" width="330" height="265" rx="8" fill="#0b131d" stroke="#1e3246"/>
-        <text x="209" y="72" font-family="IBM Plex Mono, monospace" font-size="11" fill="#2ee6b6" text-anchor="middle">REAL-TIME VIBRATION &amp; THERMAL STREAM</text>
-        <polyline points="60,150 85,142 105,158 125,135 145,162 165,144 185,152 205,112 220,192 235,98 250,202 265,105 280,188 300,118 325,180 355,115" fill="none" stroke="#e0a84e" stroke-width="2"/>
-        <line x1="192" y1="86" x2="192" y2="292" stroke="#2ee6b6" stroke-dasharray="4 4"/>
-        <text x="125" y="282" font-family="IBM Plex Mono, monospace" font-size="10" fill="#2ee6b6" text-anchor="middle">NORMAL LOAD</text>
-        <text x="275" y="282" font-family="IBM Plex Mono, monospace" font-size="10" fill="#e0a84e" text-anchor="middle">FAULT ANOMALY</text>
+        <text x="209" y="72" font-family="IBM Plex Mono, monospace" font-size="11" fill="#52dfba" text-anchor="middle">REAL-TIME VIBRATION &amp; THERMAL STREAM</text>
+        <polyline points="60,150 85,142 105,158 125,135 145,162 165,144 185,152 205,112 220,192 235,98 250,202 265,105 280,188 300,118 325,180 355,115" fill="none" stroke="#ecb36c" stroke-width="2"/>
+        <line x1="192" y1="86" x2="192" y2="292" stroke="#52dfba" stroke-dasharray="4 4"/>
+        <text x="125" y="282" font-family="IBM Plex Mono, monospace" font-size="10" fill="#52dfba" text-anchor="middle">NORMAL LOAD</text>
+        <text x="275" y="282" font-family="IBM Plex Mono, monospace" font-size="10" fill="#ecb36c" text-anchor="middle">FAULT ANOMALY</text>
 
         <!-- Inference Pipeline -->
-        <rect x="400" y="46" width="196" height="74" rx="7" fill="#0c1824" stroke="#93a3b5"/>
-        <text x="498" y="76" font-family="IBM Plex Mono, monospace" font-size="11" fill="#e6ecf2" text-anchor="middle">MULTI-SENSOR DAQ</text>
-        <text x="498" y="96" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#93a3b5" text-anchor="middle">Accel + Temp + Current</text>
+        <rect x="400" y="46" width="196" height="74" rx="7" fill="#16242f" stroke="#a7b6c4"/>
+        <text x="498" y="76" font-family="IBM Plex Mono, monospace" font-size="11" fill="#e6edf2" text-anchor="middle">MULTI-SENSOR DAQ</text>
+        <text x="498" y="96" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#a7b6c4" text-anchor="middle">Accel + Temp + Current</text>
 
-        <line x1="498" y1="120" x2="498" y2="144" stroke="#2ee6b6" stroke-width="2"/>
+        <line x1="498" y1="120" x2="498" y2="144" stroke="#52dfba" stroke-width="2"/>
 
-        <rect x="400" y="144" width="196" height="76" rx="7" fill="#0c1824" stroke="#2ee6b6" stroke-width="1.6"/>
-        <text x="498" y="174" font-family="IBM Plex Mono, monospace" font-size="11" fill="#2ee6b6" text-anchor="middle">ARDUINO NANO ML</text>
-        <text x="498" y="194" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#e6ecf2" text-anchor="middle">C++ Embedded Inference</text>
+        <rect x="400" y="144" width="196" height="76" rx="7" fill="#16242f" stroke="#52dfba" stroke-width="1.6"/>
+        <text x="498" y="174" font-family="IBM Plex Mono, monospace" font-size="11" fill="#52dfba" text-anchor="middle">ARDUINO NANO ML</text>
+        <text x="498" y="194" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#e6edf2" text-anchor="middle">C++ Embedded Inference</text>
 
-        <line x1="498" y1="220" x2="498" y2="244" stroke="#e0a84e" stroke-width="2"/>
+        <line x1="498" y1="220" x2="498" y2="244" stroke="#ecb36c" stroke-width="2"/>
 
-        <rect x="400" y="244" width="196" height="67" rx="7" fill="#0c1824" stroke="#e0a84e"/>
-        <text x="498" y="272" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#e0a84e" text-anchor="middle">PREDICTIVE OUTPUT</text>
-        <text x="498" y="291" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#93a3b5" text-anchor="middle">Overload · Belt · Temp T+Δt</text>
+        <rect x="400" y="244" width="196" height="67" rx="7" fill="#16242f" stroke="#ecb36c"/>
+        <text x="498" y="272" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#ecb36c" text-anchor="middle">PREDICTIVE OUTPUT</text>
+        <text x="498" y="291" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#a7b6c4" text-anchor="middle">Overload · Belt · Temp T+Δt</text>
       </svg>`,
     medicai: `
       <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
-        <rect width="640" height="360" fill="#070d14"/>
+        <rect width="640" height="360" fill="#0d1720"/>
         <!-- Sensor Nodes -->
-        <rect x="42" y="54" width="175" height="68" rx="7" fill="#0c1824" stroke="#2ee6b6"/>
-        <text x="129" y="83" font-family="IBM Plex Mono, monospace" font-size="11" fill="#2ee6b6" text-anchor="middle">MAX30105 OPTICAL</text>
-        <text x="129" y="102" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#93a3b5" text-anchor="middle">PPG Heart Rate &amp; SpO₂</text>
+        <rect x="42" y="54" width="175" height="68" rx="7" fill="#16242f" stroke="#52dfba"/>
+        <text x="129" y="83" font-family="IBM Plex Mono, monospace" font-size="11" fill="#52dfba" text-anchor="middle">MAX30105 OPTICAL</text>
+        <text x="129" y="102" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#a7b6c4" text-anchor="middle">PPG Heart Rate &amp; SpO₂</text>
 
-        <rect x="42" y="146" width="175" height="68" rx="7" fill="#0c1824" stroke="#2ee6b6"/>
-        <text x="129" y="175" font-family="IBM Plex Mono, monospace" font-size="11" fill="#2ee6b6" text-anchor="middle">LM35 + GSR</text>
-        <text x="129" y="194" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#93a3b5" text-anchor="middle">Core Temp &amp; Moisture</text>
+        <rect x="42" y="146" width="175" height="68" rx="7" fill="#16242f" stroke="#52dfba"/>
+        <text x="129" y="175" font-family="IBM Plex Mono, monospace" font-size="11" fill="#52dfba" text-anchor="middle">LM35 + GSR</text>
+        <text x="129" y="194" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#a7b6c4" text-anchor="middle">Core Temp &amp; Moisture</text>
 
-        <rect x="42" y="238" width="175" height="68" rx="7" fill="#0c1824" stroke="#e0a84e"/>
-        <text x="129" y="267" font-family="IBM Plex Mono, monospace" font-size="11" fill="#e0a84e" text-anchor="middle">Li-Ion PMU</text>
-        <text x="129" y="286" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#93a3b5" text-anchor="middle">Low-Power Sleep Duty</text>
+        <rect x="42" y="238" width="175" height="68" rx="7" fill="#16242f" stroke="#ecb36c"/>
+        <text x="129" y="267" font-family="IBM Plex Mono, monospace" font-size="11" fill="#ecb36c" text-anchor="middle">Li-Ion PMU</text>
+        <text x="129" y="286" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#a7b6c4" text-anchor="middle">Low-Power Sleep Duty</text>
 
         <!-- Arrows to ESP32 -->
-        <path d="M217 88 L265 165 M217 180 L265 180 M217 272 L265 195" stroke="#2ee6b6" stroke-width="1.8"/>
+        <path d="M217 88 L265 165 M217 180 L265 180 M217 272 L265 195" stroke="#52dfba" stroke-width="1.8"/>
 
         <!-- ESP32 Edge Inference -->
-        <rect x="265" y="112" width="175" height="136" rx="10" fill="#0c1824" stroke="#2ee6b6" stroke-width="2"/>
-        <text x="352" y="146" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#2ee6b6" text-anchor="middle">ESP32 EDGE AI</text>
-        <text x="352" y="170" font-family="IBM Plex Mono, monospace" font-size="10" fill="#e6ecf2" text-anchor="middle">C++ Decision Tree</text>
-        <text x="352" y="190" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#93a3b5" text-anchor="middle">Zero-Latency Vitals</text>
-        <text x="352" y="210" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#e0a84e" text-anchor="middle">Anomaly Triage</text>
+        <rect x="265" y="112" width="175" height="136" rx="10" fill="#16242f" stroke="#52dfba" stroke-width="2"/>
+        <text x="352" y="146" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#52dfba" text-anchor="middle">ESP32 EDGE AI</text>
+        <text x="352" y="170" font-family="IBM Plex Mono, monospace" font-size="10" fill="#e6edf2" text-anchor="middle">C++ Decision Tree</text>
+        <text x="352" y="190" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#a7b6c4" text-anchor="middle">Zero-Latency Vitals</text>
+        <text x="352" y="210" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#ecb36c" text-anchor="middle">Anomaly Triage</text>
 
-        <line x1="440" y1="180" x2="478" y2="180" stroke="#e0a84e" stroke-width="2"/>
+        <line x1="440" y1="180" x2="478" y2="180" stroke="#ecb36c" stroke-width="2"/>
 
         <!-- Dual Cloud Sync -->
-        <rect x="478" y="96" width="124" height="72" rx="7" fill="#0c1824" stroke="#e0a84e"/>
-        <text x="540" y="127" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#e0a84e" text-anchor="middle">AIVEN MySQL</text>
-        <text x="540" y="146" font-family="IBM Plex Mono, monospace" font-size="9" fill="#93a3b5" text-anchor="middle">Structured Telemetry</text>
+        <rect x="478" y="96" width="124" height="72" rx="7" fill="#16242f" stroke="#ecb36c"/>
+        <text x="540" y="127" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#ecb36c" text-anchor="middle">AIVEN MySQL</text>
+        <text x="540" y="146" font-family="IBM Plex Mono, monospace" font-size="9" fill="#a7b6c4" text-anchor="middle">Structured Telemetry</text>
 
-        <rect x="478" y="192" width="124" height="72" rx="7" fill="#0c1824" stroke="#93a3b5"/>
-        <text x="540" y="223" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#e6ecf2" text-anchor="middle">GOOGLE SHEETS</text>
-        <text x="540" y="242" font-family="IBM Plex Mono, monospace" font-size="9" fill="#93a3b5" text-anchor="middle">Live Clinical Log</text>
+        <rect x="478" y="192" width="124" height="72" rx="7" fill="#16242f" stroke="#a7b6c4"/>
+        <text x="540" y="223" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#e6edf2" text-anchor="middle">GOOGLE SHEETS</text>
+        <text x="540" y="242" font-family="IBM Plex Mono, monospace" font-size="9" fill="#a7b6c4" text-anchor="middle">Live Clinical Log</text>
       </svg>`
   };
 
@@ -2079,8 +2114,7 @@ let ready = false; window.initStudies = () => { if (ready) return; ready = true;
   $('#filter-bar').addEventListener('click', e => {
     const btn = e.target.closest('.filter-btn');
     if (!btn) return;
-    $$('.filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    $$('.filter-btn').forEach(b => { b.classList.toggle('active', b === btn); b.setAttribute('aria-pressed', b === btn); });
     renderProjects(btn.dataset.filter);
   });
 
@@ -2133,7 +2167,7 @@ let ready = false; window.initStudies = () => { if (ready) return; ready = true;
 
   function openProject(id){
     const p = PROJECTS.find(x => x.id === id); if (!p) return;
-    lastFocus = document.activeElement;
+    if (!modal.classList.contains('open')) { lastFocus = document.activeElement; try { history.pushState({ project:id }, ''); } catch {} }
     $('#m-kicker').textContent = p.kicker;
     $('#m-title').textContent = p.title;
     parkStudy();
@@ -2168,15 +2202,22 @@ let ready = false; window.initStudies = () => { if (ready) return; ready = true;
   addEventListener('resize', () => mBox.style.setProperty('--mt', $('.modal-top').offsetHeight + 'px'));
   mBody.addEventListener('click', e => { const b = e.target.closest('[data-jump]'); if (!b) return; const t = $(`[data-sec="${b.dataset.jump}"]`, mBody); mBox.scrollTo({ top: t.getBoundingClientRect().top - mBox.getBoundingClientRect().top + mBox.scrollTop - $('.modal-top').offsetHeight - 14, behavior: reduceMotion ? 'auto' : 'smooth' }); });
   document.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) openProject(b.dataset.open); });
-  function closeModal(){
+  // the phone's Back button closes the window instead of leaving the site
+  addEventListener('popstate', () => { if (modal.classList.contains('open')) closeModal(true); });
+  // keep Tab inside the open window
+  modal.addEventListener('keydown', e => { if (e.key !== 'Tab') return; const f = $$('button,a[href],input,summary', mBox).filter(x => x.getClientRects().length && !x.disabled); if (!f.length) return; const a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } });
+  function closeModal(viaBack){
+    if (!modal.classList.contains('open')) return;
+    if (viaBack !== true && history.state && history.state.project) { history.back(); return; }
     window.__modalOpen = false;
+    setTimeout(() => window.__wakeHero && window.__wakeHero(), 60);
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden','true');
     document.body.style.overflow = '';
-    lastFocus && lastFocus.focus();
+    lastFocus && lastFocus.focus({ preventScroll:true });
   }
   $('#proj-grid').addEventListener('click', e => { const c = e.target.closest('.proj'); if (c) openProject(c.dataset.id); });
-  $('#m-close').addEventListener('click', closeModal);
+  $('#m-close').addEventListener('click', () => closeModal());
   modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
   document.addEventListener('keydown', e => {
     if (!modal.classList.contains('open')) return;
@@ -2192,6 +2233,12 @@ let ready = false; window.initStudies = () => { if (ready) return; ready = true;
   menuBtn.addEventListener('click', () => {
     const o = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o);
   });
+  const shutMenu = () => { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); };
+  document.addEventListener('pointerdown', e => { if (nav.classList.contains('open') && !nav.contains(e.target)) shutMenu(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') shutMenu(); });
+  // decorative loops rest while they are off screen
+  const rest = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('rest', !e.isIntersecting)));
+  $$('.cube-scene,.eyebrow,.edu').forEach(x => rest.observe(x));
   $$('#nav-links a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); }));
 
   const links = $$('#nav-links a[href^="#"]');
@@ -2251,8 +2298,10 @@ let ready = false; window.initStudies = () => { if (ready) return; ready = true;
   });
 
   /* ---------------- Client-Side PDF CV Generator ---------------- */
-  function generateCV(){
-    if (!window.jspdf) { showToast('PDF engine loading — please click CV again in a second.'); return; }
+  let pdfLib = null;
+  const loadPdf = () => pdfLib || (pdfLib = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'; s.onload = ok; s.onerror = () => { pdfLib = null; s.remove(); no(); }; document.head.append(s); }));
+  async function generateCV(){
+    if (!window.jspdf) { showToast('Preparing your CV'); try { await loadPdf(); } catch { showToast('The PDF tool did not load. Check your connection and try again.'); return; } }
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF({ unit:'mm', format:'a4' });
     const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M = 16;
@@ -2336,7 +2385,7 @@ let ready = false; window.initStudies = () => { if (ready) return; ready = true;
     $('#ld-bar').style.width = v+'%';
     $('#ld-pct').textContent = v+'%';
   };
-  setTimeout(window.__hideLoader, 3200);
+  setTimeout(window.__hideLoader, 900); // never hold the page back for the 3D
 })();
 </script>
 
@@ -2345,10 +2394,6 @@ let ready = false; window.initStudies = () => { if (ready) return; ready = true;
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 async function main(){
   const stage = document.getElementById('stage');
@@ -2357,28 +2402,29 @@ async function main(){
   const progress = p => window.__loaderProgress && window.__loaderProgress(p);
 
   function webglOK(){ try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } }
-  if (!webglOK()) { window.__hideLoader && window.__hideLoader(); return; }
+  const heroGap = document.getElementById('hero-gap'), gapNote = document.getElementById('gap-note');
+  if (!webglOK()) { gapNote.textContent = 'This browser has 3D graphics turned off.'; window.__hideLoader && window.__hideLoader(); return; }
 
   progress(.15);
   try { await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1000))]); } catch {}
   progress(.3);
 
-  const BG = 0x06090d;
+  const BG = 0x0a1117;
   const isSmall = () => innerWidth < 920;
   const lowPower = isSmall() || (navigator.hardwareConcurrency || 8) <= 4;
 
-  const renderer = new THREE.WebGLRenderer({ antialias:true, powerPreference:'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, lowPower ? 1.5 : 2));
-  renderer.setSize(innerWidth, innerHeight);
+  const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true, powerPreference:lowPower ? 'default' : 'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, isSmall() ? 2 : lowPower ? 1.5 : 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.autoUpdate = false; // the board is the only thing that casts shadows
   stage.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(BG);
+  const bgColor = new THREE.Color(BG);
   scene.fog = new THREE.Fog(BG, 15, 36);
 
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -2395,18 +2441,12 @@ async function main(){
   scene.add(key);
 
   const rim = new THREE.DirectionalLight(0x5fd8ff, 1.3); rim.position.set(-7, 4, -6); scene.add(rim);
-  const fill = new THREE.DirectionalLight(0x2ee6b6, 0.4); fill.position.set(6, 2, -3); scene.add(fill);
+  const fill = new THREE.DirectionalLight(0x52dfba, 0.4); fill.position.set(6, 2, -3); scene.add(fill);
   scene.add(new THREE.HemisphereLight(0x9fb4c8, 0x05070a, 0.35));
 
   /* =========================================================
      MODE A: MIXED-SIGNAL CONTROLLER PCB (BA-EE CTRL-01)
      ========================================================= */
-  const BW = 9, BD = 6, BT = 0.16, TOP = BT / 2;
-  const CW = 2048, CH = Math.round(CW * BD / BW);
-  const px = x => (x + BW / 2) / BW * CW;
-  const pz = z => (z + BD / 2) / BD * CH;
-  const S = CW / BW;
-
   const pcbGroup = new THREE.Group();
   scene.add(pcbGroup);
 
@@ -2414,6 +2454,15 @@ async function main(){
   const LIFT = { board:0, io:0.8, bus:1.3, pwr:1.75, rf:2.2, mcu:2.7 }, PART = {};
   for (const k in LIFT) { PART[k] = new THREE.Group(); pcbGroup.add(PART[k]); }
   let cur = PART.board, explodeTo = 0, explodeNow = 0;
+
+  /* Built the first time someone opens the board, so visitors who only see the beam never pay for it */
+  let pcb = null;
+  function buildPCB(){
+  const BW = 9, BD = 6, BT = 0.16, TOP = BT / 2;
+  const CW = 2048, CH = Math.round(CW * BD / BW);
+  const px = x => (x + BW / 2) / BW * CW;
+  const pz = z => (z + BD / 2) / BD * CH;
+  const S = CW / BW;
 
   const PADS = [], SILK = [];
   const pad = (x,z,w,d,round=false) => PADS.push({x,z,w,d,round});
@@ -2644,11 +2693,10 @@ async function main(){
   cur = PART.io; usbC({ x:-4.2, z:-1.25 });
   cur = PART.bus; header({ x0:-1.0, z:2.55 });
   cur = PART.io; buildPassives();
-  led({ x:3.75, z:1.5, color:0x2ee6b6, ref:'D1' });
+  led({ x:3.75, z:1.5, color:0x52dfba, ref:'D1' });
   led({ x:4.1,  z:1.5, color:0xffb020, ref:'D2' });
   silkText('BA-EE CTRL-01', -3.85, 2.62, 0.15, 'left');
   silkText('REV 2026', -3.85, 2.84, 0.12, 'left');
-  progress(.5);
 
   const PATHS = [
     [[0.35,-0.5],[1.0,-0.5],[1.35,-0.85],[1.55,-0.85]],
@@ -2726,7 +2774,6 @@ async function main(){
   }
 
   const { map, mrT } = drawBoard();
-  progress(.7);
 
   const shape = new THREE.Shape();
   (() => { const w = BW/2, d = BD/2, r = 0.35;
@@ -2768,11 +2815,11 @@ async function main(){
   const tmpV = new THREE.Vector3(), dm = new THREE.Object3D();
 
   /* CAD dimension lines */
-  const dimMat = new THREE.LineBasicMaterial({ color:0x2ee6b6, transparent:true, opacity:.45 });
+  const dimMat = new THREE.LineBasicMaterial({ color:0x52dfba, transparent:true, opacity:.45 });
   function line(pts){ const g = new THREE.BufferGeometry().setFromPoints(pts.map(p => new THREE.Vector3(...p))); return new THREE.Line(g, dimMat); }
   function label(text, pos, scale=0.9){
     const c = document.createElement('canvas'); c.width = 512; c.height = 128; const g = c.getContext('2d');
-    g.font = '500 56px "IBM Plex Mono", monospace'; g.fillStyle = '#2ee6b6'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 256, 64);
+    g.font = '500 56px "IBM Plex Mono", monospace'; g.fillStyle = '#52dfba'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 256, 64);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map:t, transparent:true, opacity:.65, depthWrite:false }));
     s.scale.set(scale*1.6, scale*0.4, 1); s.position.set(...pos); return s;
@@ -2785,47 +2832,6 @@ async function main(){
     dims.add(label('60.00 mm', [xr + 0.2, y + 0.25, 0]));
   }
 
-  /* =========================================================
-     MODE B: 7.8 GHz VARACTOR RIS — beam solved from the ICMAC 2027 cell data
-     ========================================================= */
-  let activeMode = 'pcb', beamAngleDeg = -20, nullActive = true;
-  const risGroup = new THREE.Group();
-  risGroup.visible = false;
-  scene.add(risGroup);
-  const beamScene = window.makeBeamScene(THREE);
-  risGroup.add(beamScene.group);
-  const RIS_NEAR = new THREE.Vector3(0, 11.2, 30.4), RIS_FAR = new THREE.Vector3(0, 20, 26), RIS_LOOK = new THREE.Vector3(0, 3.1, 0);
-  const risTagLayer = document.getElementById('ris-tags');
-  const risTags = beamScene.tags.map(([text, cls, get]) => { const el = document.createElement('span'); el.className = 'vtag ' + cls; el.textContent = text; risTagLayer.appendChild(el); return { el, get }; });
-  function updateBeam(full){
-    const sol = window.RIS.solve(30, beamAngleDeg, 0, 3, full), d = nullActive ? sol.lut : sol.beam;
-    beamScene.update({ b:beamAngleDeg, e:0, d:3, cut:window.RIS.cut(d, 30, -88, 88, 1), volts:window.RIS.volts(d), sector:nullActive });
-    return d.con;
-  }
-
-  /* Ground grid + glow */
-  const grid = new THREE.GridHelper(60, 60, 0x1b2a36, 0x111b24); grid.position.y = -1.15;
-  grid.material.transparent = true; grid.material.opacity = .55; scene.add(grid);
-  { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
-    const gr = g.createRadialGradient(128,128,0,128,128,128); gr.addColorStop(0,'rgba(46,230,182,.35)'); gr.addColorStop(1,'rgba(46,230,182,0)');
-    g.fillStyle = gr; g.fillRect(0,0,256,256);
-    const glow = new THREE.Mesh(new THREE.PlaneGeometry(16, 12), new THREE.MeshBasicMaterial({ map:new THREE.CanvasTexture(c), transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, opacity:.5 }));
-    glow.rotation.x = -Math.PI/2; glow.position.y = -1.14; scene.add(glow); }
-
-  progress(.88);
-
-  /* ---------------- Post-processing ---------------- */
-  let composer = null, bloom = null;
-  const RIS_EXPOSURE = 0.62;
-  if (!lowPower) {
-    composer = new EffectComposer(renderer);
-    composer.addPass(new RenderPass(scene, camera));
-    bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.72, 0.45, 0.92);
-    composer.addPass(bloom);
-    composer.addPass(new OutputPass());
-  }
-
-  /* ---------------- Callouts ---------------- */
   const CALL = [
     { obj:mcu, off:[0, 0.12, 0], html:'<b>U1</b> · RP2350A / MCU' },
     { obj:rf,  off:[-0.7, 0.2, 0.65], html:'<b>U3</b> · RF Module 2.4 GHz', left:true },
@@ -2836,18 +2842,69 @@ async function main(){
     calloutLayer.appendChild(el); return { ...c, el };
   });
 
+    pcb = { leds, pulses, pulseMesh, pointAt, TRAIL, tmpV, dm, CALL };
+  }
+
+  /* =========================================================
+     MODE B: 7.8 GHz VARACTOR RIS — beam solved from the ICMAC 2027 cell data
+     ========================================================= */
+  let activeMode = 'pcb', beamAngleDeg = -20, nullActive = true;
+  const risGroup = new THREE.Group();
+  risGroup.visible = false;
+  scene.add(risGroup);
+  const beamScene = window.makeBeamScene(THREE);
+  risGroup.add(beamScene.group);
+  const wbStatus = document.getElementById('wb-status');
+  const RIS_NEAR = new THREE.Vector3(0, 11.2, 30.4), RIS_FAR = new THREE.Vector3(0, 20, 26), RIS_LOOK = new THREE.Vector3(0, 3.1, 0);
+  const risTagLayer = document.getElementById('ris-tags');
+  const risTags = beamScene.tags.map(([text, cls, get]) => { const el = document.createElement('span'); el.className = 'vtag ' + cls; el.textContent = text; risTagLayer.appendChild(el); return { el, get }; });
+  function paintBeam(sol){
+    const d = nullActive ? sol.lut : sol.beam;
+    beamScene.update({ b:beamAngleDeg, e:0, d:3, cut:window.RIS.cut(d, 30, -88, 88, 1), volts:window.RIS.volts(d), sector:nullActive });
+    wbStatus.textContent = activeMode === 'ris' ? 'USER VS EAVESDROPPER: ' + d.con.toFixed(1) + ' dB' : wbStatus.textContent;
+    wake();
+  }
+
+  /* Ground grid + glow */
+  const grid = new THREE.GridHelper(60, 60, 0x1b2a36, 0x111b24); grid.position.y = -1.15;
+  grid.material.transparent = true; grid.material.opacity = .55; scene.add(grid);
+  { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+    const gr = g.createRadialGradient(128,128,0,128,128,128); gr.addColorStop(0,'rgba(82,223,186,.35)'); gr.addColorStop(1,'rgba(82,223,186,0)');
+    g.fillStyle = gr; g.fillRect(0,0,256,256);
+    const glow = new THREE.Mesh(new THREE.PlaneGeometry(16, 12), new THREE.MeshBasicMaterial({ map:new THREE.CanvasTexture(c), transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, opacity:.5 }));
+    glow.rotation.x = -Math.PI/2; glow.position.y = -1.14; scene.add(glow); }
+
+  progress(.88);
+
+  /* ---------------- Post-processing ---------------- */
+  const RIS_EXPOSURE = 0.62;
+  let composer = null;
+  async function loadBloom(){
+    if (lowPower || composer) return;
+    const [{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }] = await Promise.all(['EffectComposer','RenderPass','UnrealBloomPass','OutputPass'].map(n => import(`three/addons/postprocessing/${n}.js`)));
+    const c = new EffectComposer(renderer);
+    c.addPass(new RenderPass(scene, camera));
+    c.addPass(new UnrealBloomPass(new THREE.Vector2(VW, VH), 0.72, 0.45, 0.92));
+    c.addPass(new OutputPass());
+    c.setSize(VW, VH);
+    composer = c;
+  }
+
   /* ---------------- Workbench Mode & RIS Controls ---------------- */
 
   const wbTabs = document.querySelectorAll('.wb-tab');
   const risControls = document.getElementById('ris-controls');
-  const wbStatus = document.getElementById('wb-status');
   const figCap = document.getElementById('fig-cap');
   const beamSlider = document.getElementById('beam-slider');
   const beamVal = document.getElementById('beam-val');
   const nullToggle = document.getElementById('null-toggle');
 
-  let beamQueued = false;
-  function showBeam(full){ if (beamQueued) return; beamQueued = true; requestAnimationFrame(() => { beamQueued = false; const con = updateBeam(full); if (activeMode === 'ris') wbStatus.textContent = 'USER VS EAVESDROPPER: ' + con.toFixed(1) + ' dB'; }); }
+  let beamQueued = false, stopRefine = null;
+  function showBeam(full){
+    stopRefine && stopRefine();
+    if (!beamQueued) { beamQueued = true; requestAnimationFrame(() => { beamQueued = false; paintBeam(window.RIS.solve(30, beamAngleDeg, 0, 3, false)); }); }
+    if (full) stopRefine = window.RIS.refine(30, beamAngleDeg, 0, 3, paintBeam);
+  }
   wbTabs.forEach(tab => {
     tab.addEventListener('click', () => {
       wbTabs.forEach(t => t.classList.remove('active'));
@@ -2858,8 +2915,11 @@ async function main(){
       risGroup.visible = isRis;
       calloutLayer.style.display = isRis ? 'none' : 'block';
       risControls.classList.toggle('show', isRis);
-      document.getElementById('pcb-controls').classList.toggle('show', !isRis); document.getElementById('physics-hud').classList.toggle('ris', isRis); risTagLayer.style.display = isRis ? 'block' : 'none'; renderer.toneMapping = isRis ? THREE.LinearToneMapping : THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = isRis ? RIS_EXPOSURE : 1.05; if (bloom) bloom.strength = isRis ? 0.12 : 0.72;
-      if (isRis) showBeam(true); else wbStatus.textContent = 'BOARD: BA-EE CTRL-01';
+      document.getElementById('pcb-controls').classList.toggle('show', !isRis); document.getElementById('physics-hud').classList.toggle('ris', isRis); risTagLayer.style.display = isRis ? 'block' : 'none'; renderer.toneMapping = isRis ? THREE.LinearToneMapping : THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = isRis ? RIS_EXPOSURE : 1.05;
+      if (isRis) showBeam(true);
+      else if (pcb) wbStatus.textContent = 'BOARD: BA-EE CTRL-01';
+      else { wbStatus.textContent = 'LOADING BOARD'; requestAnimationFrame(() => setTimeout(() => { if (!pcb) buildPCB(); renderer.shadowMap.needsUpdate = true; if (activeMode === 'pcb') wbStatus.textContent = 'BOARD: BA-EE CTRL-01'; loadBloom().catch(() => {}); wake(); }, 0)); }
+      wake();
       figCap.innerHTML = isRis
         ? '<b>FIG. 01</b> — 7.8 GHz Varactor RIS, 32 × 32 cells<br>Beam solved from CST data · 34 dB scale'
         : '<b>FIG. 02</b> — Mixed-signal controller board<br>Real-time WebGL render · PBR';
@@ -2874,7 +2934,7 @@ async function main(){
 
   beamSlider.addEventListener('change', () => showBeam(true));
   const explode = document.getElementById('explode-slider'), explodeBtn = document.getElementById('explode-toggle'), explodeVal = document.getElementById('explode-val');
-  const setExplode = v => { explodeTo = v / 100; explode.value = v; explodeVal.textContent = v < 3 ? 'Assembled' : v + '%'; explodeBtn.classList.toggle('active', v >= 3); explodeBtn.textContent = v >= 3 ? 'REASSEMBLE' : 'PULL APART'; };
+  const setExplode = v => { explodeTo = v / 100; explode.value = v; explodeVal.textContent = v < 3 ? 'Assembled' : v + '%'; explodeBtn.classList.toggle('active', v >= 3); explodeBtn.textContent = v >= 3 ? 'REASSEMBLE' : 'PULL APART'; wake(); };
   explode.addEventListener('input', e => setExplode(Number(e.target.value)));
   explodeBtn.addEventListener('click', () => setExplode(explodeTo > 0 ? 0 : 80));
   nullToggle.addEventListener('click', () => {
@@ -2889,65 +2949,107 @@ async function main(){
   const CAM_NEAR = new THREE.Vector3(1.1, 12.6, 18.4);
   const CAM_FAR  = new THREE.Vector3(0, 20, 10);
   const LOOK = new THREE.Vector3(0, -0.3, 0);
-  let camK = 1;
-  let mouse = { x:0, y:0 }, sm = { x:0, y:0, rot:-0.5 };
-  addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = e.clientY / innerHeight * 2 - 1; }, { passive:true });
+  let camK = 1, VW = 0, VH = 0, small = null, turn = 0, turnTo = 0;
+  const mouse = { x:0, y:0 }, sm = { x:0, y:0, rot:-0.5 };
+  // touch has no hover, so only a real mouse drives the parallax
+  addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || small) return; mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = e.clientY / innerHeight * 2 - 1; }, { passive:true });
 
-  const heroGap = document.getElementById('hero-gap');
-  // on phones the scene fades with its own slot on the page, whatever the screen height
-  const gapFade = () => Math.max(0, Math.min(1, (heroGap.getBoundingClientRect().bottom - 40) / 150));
-  function applyViewOffset(heroP){
-    const w = innerWidth, h = innerHeight;
-    if (isSmall()) { const g = heroGap.getBoundingClientRect(); camera.setViewOffset(w, h, 0, h / 2 - (g.top + g.height * (activeMode === 'ris' ? .59 : .52)), w, h); }
-    else camera.setViewOffset(w, h, -w * 0.235 * (1 - heroP), -h * 0.02 * (1 - heroP), w, h);
-  }
+  /* Desktop: the scene is a fixed backdrop. Phones and tablets: it sits in its own slot in the page,
+     so it scrolls natively, draws far fewer pixels and ignores the browser's sliding address bar. */
+  const stageHome = document.createComment('stage'), tagHome = document.createComment('ris-tags');
+  stage.before(stageHome); risTagLayer.before(tagHome);
   function resize(){
-    camera.aspect = innerWidth / innerHeight;
+    const s = isSmall();
+    if (s !== small) {
+      small = s;
+      if (s) heroGap.append(stage, risTagLayer); else { stageHome.after(stage); tagHome.after(risTagLayer); }
+      stage.classList.toggle('inline', s); risTagLayer.classList.toggle('inline', s);
+      scene.background = s ? null : bgColor;
+      stage.style.opacity = '1'; mouse.x = mouse.y = 0;
+      renderer.setPixelRatio(sharpness());
+      VW = 0;
+    }
+    const w = s ? heroGap.clientWidth : innerWidth, h = s ? heroGap.clientHeight : innerHeight;
+    if (!w || !h || (w === VW && h === VH)) return;
+    VW = w; VH = h;
+    camera.aspect = w / h;
     camK = Math.min(2.4, Math.max(1, 1.5 / camera.aspect));
-    scene.fog.near = 20 * camK; scene.fog.far = 46 * camK;
-    renderer.setSize(innerWidth, innerHeight);
-    composer && composer.setSize(innerWidth, innerHeight);
-    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+    composer && composer.setSize(w, h);
+    for (const q of risTags) { q.w = q.el.offsetWidth; q.h = q.el.offsetHeight; }
+    maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    wake();
   }
-  addEventListener('resize', resize);
+  let maxScroll = 1, resizeTimer = 0;
+  addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(resize, 120); });
+  new ResizeObserver(() => { maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight); }).observe(document.body);
 
-  const clock = new THREE.Clock();
-  let visible = true;
-  document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible) clock.getDelta(); });
-  const ndc = new THREE.Vector3(), wp = new THREE.Vector3();
+  // on phones, swipe sideways across the scene to turn it; up and down still scrolls the page
+  { let px = null;
+    stage.addEventListener('pointerdown', e => { if (small) px = e.clientX; });
+    stage.addEventListener('pointermove', e => { if (px === null) return; turnTo = Math.max(-1.3, Math.min(1.3, turnTo + (e.clientX - px) * 0.008)); px = e.clientX; wake(); });
+    for (const n of ['pointerup', 'pointercancel', 'pointerleave']) stage.addEventListener(n, () => { px = null; }); }
 
-  function frame(){
+  const clock = new THREE.Clock(), ndc = new THREE.Vector3(), wp = new THREE.Vector3();
+  let running = false, gapSeen = true, lastDraw = 0, settled = 0, quality = 1, slow = 0;
+  const sharpness = () => Math.min(devicePixelRatio, small ? 2 : lowPower ? 1.5 : 2) * quality;
+  // weak GPU: if frames keep arriving late, draw at a lower resolution instead of stuttering
+  function watchSpeed(gap){
+    if (gap > 400) return;
+    slow = gap > 52 ? slow + 1 : Math.max(0, slow - 1);
+    if (slow > 8 && sharpness() * 0.75 >= 0.75) { slow = 0; quality *= 0.75; renderer.setPixelRatio(sharpness()); renderer.setSize(VW, VH); composer && composer.setPixelRatio(sharpness()); }
+  }
+  const mayRun = () => !document.hidden && !window.__modalOpen && (!small || gapSeen);
+  function wake(){ settled = 0; if (!running && mayRun() && VW) { running = true; clock.getDelta(); requestAnimationFrame(frame); } }
+  window.__wakeHero = wake;
+  document.addEventListener('visibilitychange', wake);
+  addEventListener('scroll', () => { if (!small) wake(); }, { passive:true });
+  new IntersectionObserver(es => { gapSeen = es[0].isIntersecting; wake(); }, { rootMargin:'60px' }).observe(heroGap);
+  renderer.domElement.addEventListener('webglcontextrestored', () => { renderer.shadowMap.needsUpdate = true; wake(); });
+
+  function frame(now){
+    if (!mayRun()) { running = false; return; }
+    const heroP = small ? 0 : Math.min(1, scrollY / innerHeight);
+    // ambient motion on a phone looks the same at 30 frames a second and uses half the battery
+    if (small && now - lastDraw < 30 && Math.abs(turnTo - turn) < 0.002) { requestAnimationFrame(frame); return; }
+    watchSpeed(now - lastDraw);
+    lastDraw = now;
+    const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime, inRis = activeMode === 'ris';
+
+    const targetRot = -0.5 + (reduceMotion ? 0 : (small ? 0 : scrollY / maxScroll * 1.5) + Math.sin(t * 0.15) * 0.05);
+    const ease = 1 - Math.exp(-dt * 3.7), before = sm.rot;
+    sm.rot += (targetRot - sm.rot) * ease;
+    sm.x += (mouse.x - sm.x) * ease; sm.y += (mouse.y - sm.y) * ease;
+    turn += (turnTo - turn) * (1 - Math.exp(-dt * 12));
+    // past the hero the scene is only a faint backdrop: draw while it still moves, then rest until the next scroll
+    if (heroP >= 1) { settled = Math.abs(sm.rot - before) < 0.0004 ? settled + 1 : 0; if (settled > 20) { running = false; return; } }
     requestAnimationFrame(frame);
-    if (!visible || window.__modalOpen) return;
-    if (isSmall() && heroGap.getBoundingClientRect().bottom < 0) { stage.style.opacity = 0; return; }
-    const dt = Math.min(clock.getDelta(), 0.05);
-    const t = clock.elapsedTime;
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    const heroP = Math.min(1, scrollY / innerHeight);
-    const pageP = scrollY / maxScroll;
 
-    stage.style.opacity = (isSmall() ? gapFade() : 1 - heroP * 0.85).toFixed(3);
-
-    const targetRot = -0.5 + (reduceMotion ? 0 : pageP * 1.5 + Math.sin(t * 0.15) * 0.05);
-    sm.rot += (targetRot - sm.rot) * 0.06;
-    sm.x += (mouse.x - sm.x) * 0.05; sm.y += (mouse.y - sm.y) * 0.05;
-
-    const rotY = sm.rot + (reduceMotion ? 0 : sm.x * 0.12);
-    const rotX = reduceMotion ? 0 : sm.y * 0.05;
+    if (!small) stage.style.opacity = (1 - heroP * 0.85).toFixed(3);
+    const rotY = sm.rot + turn + (reduceMotion ? 0 : sm.x * 0.12), rotX = reduceMotion ? 0 : sm.y * 0.05;
     pcbGroup.rotation.set(rotX, rotY, 0);
     risGroup.rotation.set(rotX, rotY + 0.18, 0);
-    explodeNow += (explodeTo - explodeNow) * (reduceMotion ? 1 : Math.min(1, dt * 5));
-    for (const k in LIFT) PART[k].position.y = LIFT[k] * explodeNow;
+    if (Math.abs(explodeTo - explodeNow) > 0.0005) {
+      explodeNow += (explodeTo - explodeNow) * (reduceMotion ? 1 : Math.min(1, dt * 5));
+      for (const k in LIFT) PART[k].position.y = LIFT[k] * explodeNow;
+      renderer.shadowMap.needsUpdate = true;
+    }
+    if (!inRis) renderer.shadowMap.needsUpdate = true;
 
-    const inRis = activeMode === 'ris', look = inRis ? RIS_LOOK : LOOK;
-    camera.position.lerpVectors(inRis ? RIS_NEAR : CAM_NEAR, inRis ? RIS_FAR : CAM_FAR, isSmall() ? 0 : heroP).sub(look).multiplyScalar(camK * (inRis && isSmall() ? (innerWidth > innerHeight ? 0.98 : 0.8) : 1)).add(look);
-    if (!inRis) camera.position.y += explodeNow * 1.2 * camK;
+    const look = inRis ? RIS_LOOK : LOOK, near = inRis ? RIS_NEAR : CAM_NEAR;
+    // phones: stand just far enough back for the whole scene to fit its slot
+    const k = small ? (inRis ? Math.max(28 / camera.aspect, 25) / 31.5 : Math.max((21.5 + explodeNow * 2) / camera.aspect, 17 + explodeNow * 7) / 22.5) : camK;
+    scene.fog.near = 20 * k; scene.fog.far = 46 * k;
+    camera.position.lerpVectors(near, inRis ? RIS_FAR : CAM_FAR, heroP).sub(look).multiplyScalar(k).add(look);
+    if (!inRis) camera.position.y += explodeNow * 1.2 * k;
     camera.lookAt(look);
-    applyViewOffset(heroP);
+    if (small) camera.setViewOffset(VW, VH, 0, -VH * (inRis ? 0.075 : explodeNow * 0.1), VW, VH);
+    else camera.setViewOffset(VW, VH, -VW * 0.235 * (1 - heroP), -VH * 0.02 * (1 - heroP), VW, VH);
     camera.updateProjectionMatrix();
 
-    if (activeMode === 'pcb') {
-      let k = 0;
+    if (!inRis && pcb) {
+      const { leds, pulses, pulseMesh, pointAt, TRAIL, tmpV, dm, CALL } = pcb;
+      let n = 0;
       for (const p of pulses){
         const cycle = p.d.L + p.gap;
         const head = ((reduceMotion ? p.off : p.off + t * p.speed) % cycle);
@@ -2955,7 +3057,7 @@ async function main(){
           const s = head - j * 0.045;
           if (s < 0 || s > p.d.L) { dm.scale.setScalar(0); }
           else { pointAt(p.d, s, tmpV); dm.position.copy(tmpV); dm.scale.setScalar(1 - j / TRAIL); }
-          dm.updateMatrix(); pulseMesh.setMatrixAt(k++, dm.matrix);
+          dm.updateMatrix(); pulseMesh.setMatrixAt(n++, dm.matrix);
         }
       }
       pulseMesh.instanceMatrix.needsUpdate = true;
@@ -2965,39 +3067,38 @@ async function main(){
       const act = (Math.sin(t * 17) > 0.3 && Math.sin(t * 1.3) > -0.2) ? 1 : 0.1;
       leds[1].mat.emissiveIntensity = act * 3; leds[1].glow.intensity = act * 0.6;
 
-      const cOp = isSmall() ? 0 : Math.max(0, 1 - heroP * 3);
-      for (const c of CALL){
+      const cOp = small ? 0 : Math.max(0, 1 - heroP * 3);
+      calloutLayer.style.opacity = cOp.toFixed(2);
+      if (cOp > 0) for (const c of CALL){
         c.obj.getWorldPosition(wp); wp.x += c.off[0]; wp.y += c.off[1]; wp.z += c.off[2];
         ndc.copy(wp).project(camera);
-        const sx = (ndc.x + 1) / 2 * innerWidth, sy = (1 - ndc.y) / 2 * innerHeight;
-        c.el.style.transform = `translate(${sx.toFixed(1)}px, ${sy.toFixed(1)}px)`;
-        c.el.style.opacity = cOp.toFixed(2);
+        c.el.style.transform = `translate(${((ndc.x + 1) / 2 * VW).toFixed(1)}px, ${((1 - ndc.y) / 2 * VH).toFixed(1)}px)`;
       }
-    } else {
+    } else if (inRis) {
       beamScene.tick(t, reduceMotion);
-      const tOp = isSmall() ? gapFade() : Math.max(0, 1 - heroP * 3), used = [];
-      for (const q of risTags) {
+      const tOp = Math.max(0, 1 - heroP * 3), used = [];
+      risTagLayer.style.opacity = tOp.toFixed(2);
+      if (tOp > 0) for (const q of risTags) {
         ndc.copy(q.get()).project(camera);
-        const W = q.el.offsetWidth, H = q.el.offsetHeight, x = Math.min(innerWidth - W - 6, Math.max(6, (ndc.x + 1) / 2 * innerWidth - W / 2));
-        let y = (1 - ndc.y) / 2 * innerHeight - H;
-        for (let k = 0; k < 3 && used.some(u => x < u[0] + u[2] + 4 && x + W + 4 > u[0] && Math.abs(y - u[1]) < H + 2); k++) y -= H / 2 + 2;
+        const W = q.w || (q.w = q.el.offsetWidth), Hh = q.h || (q.h = q.el.offsetHeight), x = Math.min(VW - W - 6, Math.max(6, (ndc.x + 1) / 2 * VW - W / 2));
+        let y = (1 - ndc.y) / 2 * VH - Hh;
+        for (let m = 0; m < 3 && used.some(u => x < u[0] + u[2] + 4 && x + W + 4 > u[0] && Math.abs(y - u[1]) < Hh + 2); m++) y -= Hh / 2 + 2;
         used.push([x, y, W]);
-        q.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
-        q.el.style.opacity = tOp.toFixed(2);
+        q.el.style.transform = `translate(${x.toFixed(1)}px, ${Math.max(2, y).toFixed(1)}px)`;
       }
     }
 
-    (composer && heroP < 1) ? composer.render(dt) : renderer.render(scene, camera);
+    (composer && !inRis && heroP < 1) ? composer.render(dt) : renderer.render(scene, camera);
+    if (gapNote.isConnected) gapNote.remove();
   }
 
-  document.querySelector('.wb-tab[data-mode=ris]').click();
   resize();
-  frame();
+  document.querySelector('.wb-tab[data-mode=ris]').click();
   progress(1);
   setTimeout(() => window.__hideLoader && window.__hideLoader(), 140);
 }
 
-main().catch(err => { console.warn('3D scene fallback:', err); window.__hideLoader && window.__hideLoader(); });
+main().catch(err => { console.warn('3D scene fallback:', err); const n = document.getElementById('gap-note'); if (n) n.textContent = 'The 3D scene did not load. Everything else on the page works.'; window.__hideLoader && window.__hideLoader(); });
 </script>
 <script type="module">
 /* 3D models for the research studies. They load on first open and share one WebGL context. */
@@ -3007,18 +3108,19 @@ const fail = m => views.forEach(v => { const p = v.querySelector('.msg'); p.hidd
 let T, R = null, begun = false;
 async function boot() {
 
-for (const u of ['three', 'https://unpkg.com/three@0.160.0/build/three.module.js']) { try { T = await import(u); break; } catch { /* try the next host */ } }
+for (const u of ['three', 'https://unpkg.com/three@0.160.0/build/three.module.min.js']) { try { T = await import(u); break; } catch { /* try the next host */ } }
 if (!T) fail('The 3D library did not load. The layer details and plots still work.');
 else { try { R = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch { fail('This browser has 3D graphics turned off. The layer details and plots still work.'); } }
 if (R) start();
 }
-window.startStudyViews = () => { if (!begun) { begun = true; boot(); } };
+window.startStudyViews = () => { if (!begun) { begun = true; boot(); } else window.__wakeStudies && window.__wakeStudies(); };
 
 function start() {
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches, rad = Math.PI / 180;
 R.setClearColor(0, 0); R.toneMapping = T.LinearToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
-let RW = 0, RH = 0;
+let RW = 0, RH = 0, sharp = 1, late = 0;
 
+const coarse = matchMedia('(pointer: coarse)').matches; // phones: ambient motion at half rate
 /* soft studio light for the metals */
 const env = (() => { const s = new T.Scene(); s.add(new T.Mesh(new T.BoxGeometry(20, 20, 20), new T.MeshBasicMaterial({ color: 0x9aa39b, side: T.BackSide })));
   for (const [x, y, z, w, h, d, i] of [[-5, 9.5, -5.5, 7, .2, 5, 6.5], [-9.5, 3, 3, .2, 6, 5, 3.4], [9.5, 2, -4, .2, 5, 6, 3], [3, 1, 9.5, 7, 4, .2, 2.2], [0, -9.8, 0, 18, .2, 18, .5]]) { const m = new T.Mesh(new T.BoxGeometry(w, h, d), new T.MeshBasicMaterial({ color: new T.Color(i, i * .97, i * .9) })); m.position.set(x, y, z); s.add(m); }
@@ -3044,12 +3146,12 @@ class View {
     this.id = id; this.el = document.querySelector(`[data-view="${id}"]`); this.cv = this.el.querySelector('canvas'); this.cx = this.cv.getContext('2d');
     this.o = o; this.scene = new T.Scene(); this.scene.environment = env;  this.cam = new T.PerspectiveCamera(28, 1, .1, 400);
     this.root = new T.Group(); this.scene.add(this.root);
-    const k = new T.DirectionalLight(0xfff6e8, 1.5); const s = o.r; k.position.set(-s * .9, s * 2.2, s * 1.1); k.castShadow = true; k.shadow.mapSize.set(1024, 1024); Object.assign(k.shadow.camera, { left: -s * 1.3, right: s * 1.3, top: s * 1.3, bottom: -s * 1.3, near: .1, far: s * 6 }); k.shadow.bias = -.0006; k.shadow.normalBias = .02 * s / 6; k.shadow.radius = 4; this.scene.add(k, new T.HemisphereLight(0xffffff, 0x2a4038, .3));
-    this.yaw = this.ty = o.yaw; this.pitch = this.tp = o.pitch; this.zoom = 1; this.e = 0; this.te = 0; this.parts = {}; this.tags = []; this.dirty = 2; this.vis = false; this.sel = null; this.seen = false; this.look = new T.Vector3();
+    const k = new T.DirectionalLight(0xfff6e8, 1.5); const s = o.r; k.position.set(-s * .9, s * 2.2, s * 1.1); k.castShadow = !o.flat; k.shadow.mapSize.set(1024, 1024); Object.assign(k.shadow.camera, { left: -s * 1.3, right: s * 1.3, top: s * 1.3, bottom: -s * 1.3, near: .1, far: s * 6 }); k.shadow.bias = -.0006; k.shadow.normalBias = .02 * s / 6; k.shadow.radius = 4; this.scene.add(k, new T.HemisphereLight(0xffffff, 0x2a4038, .3));
+    this.yaw = this.ty = o.yaw; this.pitch = this.tp = o.pitch; this.zoom = 1; this.e = 0; this.te = 0; this.parts = {}; this.tags = []; this.dirty = 2; this.vis = false; this.odd = false; this.sel = null; this.seen = false; this.look = new T.Vector3();
     this.bind(); new ResizeObserver(() => { this.size(); this.dirty = 2; }).observe(this.el); this.size();
     new IntersectionObserver(es => { this.vis = es[0].isIntersecting; this.dirty = 2; if (this.vis && !this.seen) { this.seen = true; this.el.querySelector('.msg').hidden = true; if (still) this.e = this.te; } }, { rootMargin: '80px' }).observe(this.el);
   }
-  size() { const d = Math.max(1.5, Math.min(devicePixelRatio || 1, 2)); this.w = this.el.clientWidth || 1; this.h = this.el.clientHeight || 1; this.pw = Math.round(this.w * d); this.ph = Math.round(this.h * d); this.cv.width = this.pw; this.cv.height = this.ph; }
+  size() { const d = Math.max(1.5, Math.min(devicePixelRatio || 1, 2)) * sharp; this.w = this.el.clientWidth || 1; this.h = this.el.clientHeight || 1; this.pw = Math.round(this.w * d); this.ph = Math.round(this.h * d); this.cv.width = this.pw; this.cv.height = this.ph; }
   part(id, rank, h = 0) { const g = new T.Group(); g.userData = { id, rank, h }; this.parts[id] = g; this.root.add(g); g.position.y = h; return g; }
   finish() { for (const id in this.parts) this.parts[id].traverse(m => { if (m.isMesh) { m.userData.pid = id; const f = x => { const c = x.clone(); c.userData = { o: x.opacity, t: x.transparent }; return c; }; const seen = this.parts[id].userData.mats ||= new Map(); const g = x => { if (!seen.has(x)) seen.set(x, f(x)); return seen.get(x); }; m.material = Array.isArray(m.material) ? m.material.map(g) : g(m.material); } }); return this; }
   select(id) { this.sel = id; for (const k in this.parts) for (const m of this.parts[k].userData.mats.values()) { const off = id && k !== id; m.transparent = off || m.userData.t; m.opacity = off ? Math.min(.13, m.userData.o) : m.userData.o; m.depthWrite = !off && (m.userData.dw ?? true); if (m.emissive && !m.userData.keep) { m.emissive.setHex(id === k ? 0x3a2408 : 0); } m.needsUpdate = true; } this.dirty = 2; }
@@ -3066,7 +3168,7 @@ class View {
   }
   step(t, dt) {
     const f = 1 - Math.exp(-dt * 9), d = Math.abs(this.ty - this.yaw) + Math.abs(this.tp - this.pitch) + Math.abs(this.te - this.e); if (d > .0006) { this.yaw += (this.ty - this.yaw) * f; this.pitch += (this.tp - this.pitch) * f; this.e += (this.te - this.e) * (1 - Math.exp(-dt * 5)); this.dirty = 2; }
-    if (this.tick && this.tick(t, dt)) this.dirty = 2;
+    if (this.tick && (!coarse || (this.odd = !this.odd)) && this.tick(t, dt)) this.dirty = Math.max(this.dirty, 1);
     if (this.dirty <= 0) return; this.dirty--;
     if (this.spread) this.spread(this.e);
     const o = this.o, a = this.w / this.h, r = (o.r + (o.rx || 0) * this.e) / this.zoom, dist = r / Math.sin(this.cam.fov * rad / 2) / Math.min(1, a * (o.fit || 1)); this.look.set(...(o.at || [0, 0, 0])); if (o.ay) this.look.y += o.ay * this.e;
@@ -3099,7 +3201,7 @@ const stretch = (m, y0, y1) => { for (const q of [m, ...(m.twins || [])]) { q.sc
   const W = 3.05, t = 1.5, l1 = v.part('l1', 3, H.l1);
   l1.add(slab(shape([[-W, -p], [W, -p], [W, .875], [t, .875], [t, 1.525], [-t, 1.525], [-t, .875], [-W, .875]]), cu, metal(COPPER)), slab(shape([[-W, p], [-W, 2.375], [-t, 2.375], [-t, 1.725], [t, 1.725], [t, 2.375], [W, 2.375], [W, p]]), cu, metal(COPPER)));
   const d = v.part('var', 3.9, H.var); d.add(box(.41, .26, .76, matte(0x27343d, 1, .35), 0, .19, -q), box(.36, .07, .2, metal(0xe6d9b8), 0, .035, -q + .26), box(.36, .07, .2, metal(0xe6d9b8), 0, .035, -q - .26));
-  const glow = new T.Mesh(new T.PlaneGeometry(4.4, 1.7), new T.MeshBasicMaterial({ map: glowTex, color: 0x2ee6b6, transparent: true, depthWrite: false, blending: T.AdditiveBlending })); glow.rotation.x = -Math.PI / 2; glow.position.set(0, H.l1 + cu + .02, -q); v.root.add(glow);
+  const glow = new T.Mesh(new T.PlaneGeometry(4.4, 1.7), new T.MeshBasicMaterial({ map: glowTex, color: 0x52dfba, transparent: true, depthWrite: false, blending: T.AdditiveBlending })); glow.rotation.x = -Math.PI / 2; glow.position.set(0, H.l1 + cu + .02, -q); v.root.add(glow);
   const vg = v.part('via', 0, 0), rodA = rod(.15, 1, metal(0xa7632c, .4), 0, 0, q); vg.add(rodA);
   v.finish(); v.neighbours(6.5, ['l4', 'c2', 'l3', 'pp', 'l2', 'c1', 'l1', 'var', 'via']);
   v.spread = lift(v); v.extra = e => { stretch(rodA, l4.position.y + cu, l1.position.y + cu); glow.position.y = l1.position.y + cu + .03; };
@@ -3158,7 +3260,7 @@ const ringSlots = (s, x, y, a, b, gap, turn) => { const h = new T.Path(), g = Ma
   const M = new T.Object3D(), beads = w => { bs.forEach((b, i) => { const r = rAt(b[0]) * .955, th = b[1] / r, on = i / N < w / 100; M.position.set(b[0], top + r * Math.cos(th), -r * Math.sin(th)); M.scale.set(b[2], on ? b[2] * .7 : 0, b[2]); if (!on) M.scale.setScalar(0); M.updateMatrix(); bead.setMatrixAt(i, M.matrix); }); bead.instanceMatrix.needsUpdate = true; };
   // reader
   const rd = new T.Group(); rd.position.set(0, 4.35, 0); const body = matte(0xcfc8b2, 1, .5), dark = matte(0x14332b, 1, .5); { const s = new T.Shape(); s.absarc(0, 0, 1.15, 0, Math.PI * 2); rd.add(rod(1.15, .42, body, 0, 0, 0, 48), rod(.98, .06, metal(COPPER), 0, -.23, 0, 48)); const h = box(.62, .5, 2.6, body, 0, .12, 0); h.geometry = new T.CapsuleGeometry(.34, 2.3, 8, 20); h.rotation.set(0, 0, .42 - Math.PI / 2); h.position.set(2.2, .72, 0); rd.add(h, rod(.24, .04, dark, 0, .23, 0, 32)); } g.add(rd);
-  const mk = col => { const a = []; for (let i = 0; i < 4; i++) { const m = new T.Mesh(new T.TorusGeometry(1, .022, 8, 64), new T.MeshBasicMaterial({ color: col, transparent: true, depthWrite: false })); m.rotation.x = Math.PI / 2; g.add(m); a.push(m); } return a; }, dn = mk(0x2ee6b6), upw = mk(0xe0a84e), y1 = 4.0;
+  const mk = col => { const a = []; for (let i = 0; i < 4; i++) { const m = new T.Mesh(new T.TorusGeometry(1, .022, 8, 64), new T.MeshBasicMaterial({ color: col, transparent: true, depthWrite: false })); m.rotation.x = Math.PI / 2; g.add(m); a.push(m); } return a; }, dn = mk(0x52dfba), upw = mk(0xecb36c), y1 = 4.0;
   v.tick = t => { const s = still ? .3 : t * .32; dn.forEach((m, i) => { const q = (s + i / 4) % 1; m.position.set(-.06, y1 + (ty - y1) * q, 0); m.scale.setScalar(.92 - .34 * q); m.material.opacity = Math.sin(q * Math.PI) * .9; }); upw.forEach((m, i) => { const q = (s + .12 + i / 4) % 1; m.position.set(.06, ty + (y1 - ty) * q, 0); m.scale.setScalar(.3 + .5 * q); m.material.opacity = Math.sin(q * Math.PI) * .75; }); return !still; };
   const w = new T.Vector3(); v.tag('Reader', '', () => w.set(-.9, 5.15, 0)); v.tag('Tag', '', () => w.set(-1.75, ty + .3, 0)); all.arm = v;
   hub.on('sweat', s => { beads(s.w); well.visible = s.w > 2; well.material.opacity = .15 + .6 * s.w / 100; v.dirty = 2; });
@@ -3166,7 +3268,7 @@ const ringSlots = (s, x, y, a, b, gap, turn) => { const h = new T.Path(), g = Ma
 
 /* ---------- beam scene, linked to the scenario sliders ---------- */
 (() => {
-  const v = new View('beam', { r: 6.1, yaw: .5, pitch: .24, at: [.1, 3.9, 0], fit: .84, minP: .06 }), s = window.makeBeamScene(T); v.ty = .32; v.root.add(s.group);
+  const v = new View('beam', { r: 6.1, yaw: .5, pitch: .24, at: [.1, 3.9, 0], fit: .84, minP: .06, flat: true }), s = window.makeBeamScene(T); v.ty = .32; v.root.add(s.group);
   for (const t of s.tags) v.tag(...t); hub.on('beam', q => { s.update(q); v.dirty = 2; }); v.tick = t => { s.tick(t, still); return !still; }; all.beam = v;
 })();
 
@@ -3410,7 +3512,7 @@ const ringSlots = (s, x, y, a, b, gap, turn) => { const h = new T.Path(), g = Ma
   cur = P.usb; usbC({ x:-4.2, z:-1.25 });
   cur = P.bus; header({ x0:-1.0, z:2.55 });
   cur = P.usb; buildPassives();
-  led({ x:3.75, z:1.5, color:0x2ee6b6, ref:'D1' });
+  led({ x:3.75, z:1.5, color:0x52dfba, ref:'D1' });
   cur = P.usb; led({ x:4.1,  z:1.5, color:0xffb020, ref:'D2' });
   silkText('BA-EE CTRL-01', -3.85, 2.62, 0.15, 'left');
   silkText('REV 2026', -3.85, 2.84, 0.12, 'left');
@@ -3515,7 +3617,9 @@ const ringSlots = (s, x, y, a, b, gap, turn) => { const h = new T.Path(), g = Ma
 
 /* ---------- loop: draw only what is on screen and changed ---------- */
 let last = performance.now(); window.__views = all;
-function frame(now) { const dt = Math.min(.05, (now - last) / 1000); last = now; if (!document.hidden && window.__modalOpen) for (const k in all) { const v = all[k]; if (v.vis) v.step(now / 1000, dt); } if (!window.__hold) requestAnimationFrame(frame); }
+function frame(now) { const gap = now - last, dt = Math.min(.05, gap / 1000); last = now; if (gap < 400) { late = gap > 52 ? late + 1 : Math.max(0, late - 1); if (late > 10 && sharp > .6) { late = 0; sharp *= .75; for (const k in all) { all[k].size(); all[k].dirty = 2; } } } if (!document.hidden && window.__modalOpen) for (const k in all) { const v = all[k]; if (v.vis) v.step(now / 1000, dt); } if (window.__modalOpen && !window.__hold) requestAnimationFrame(frame); else looping = false; }
+let looping = true;
+window.__wakeStudies = () => { for (const k in all) all[k].dirty = 2; if (!looping) { looping = true; last = performance.now(); requestAnimationFrame(frame); } };
 window.__frame = frame; requestAnimationFrame(frame);
 }
 </script>
